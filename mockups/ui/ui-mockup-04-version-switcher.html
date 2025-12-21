@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmberDocs - Version Switcher UI Mockup</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --purple: #8B5CF6;
+            --amber: #F59E0B;
+            --bg: #0F172A;
+            --surface: #1E293B;
+            --surface-hover: #334155;
+            --border: #334155;
+            --text: #F1F5F9;
+            --text-secondary: #CBD5E1;
+            --text-tertiary: #94A3B8;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header with Version Trigger */
+        .demo-header {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .version-trigger {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        .version-trigger:hover {
+            border-color: var(--purple);
+            background: var(--surface-hover);
+        }
+
+        .version-badge {
+            background: linear-gradient(135deg, var(--purple), var(--amber));
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Version Modal */
+        .backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 1000;
+        }
+
+        .version-modal {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            width: 100%;
+            max-width: 600px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+        }
+
+        .modal-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .close-button {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            padding: 6px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .modal-content {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        /* Version List */
+        .version-list {
+            padding: 16px;
+        }
+
+        .version-item {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .version-item:hover {
+            border-color: var(--purple);
+            background: var(--surface);
+        }
+
+        .version-item.active {
+            border-color: var(--purple);
+            background: rgba(139, 92, 246, 0.1);
+        }
+
+        .version-info {
+            flex: 1;
+        }
+
+        .version-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .version-number {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .version-tag {
+            background: var(--purple);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .version-tag.stable {
+            background: #10B981;
+        }
+
+        .version-tag.beta {
+            background: var(--amber);
+        }
+
+        .version-tag.deprecated {
+            background: #EF4444;
+        }
+
+        .version-meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 13px;
+            color: var(--text-tertiary);
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .version-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-button {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .action-button:hover {
+            background: var(--surface-hover);
+            color: var(--text);
+        }
+
+        .action-button.primary {
+            background: var(--purple);
+            border-color: var(--purple);
+            color: white;
+        }
+
+        .action-button.primary:hover {
+            background: #7C3AED;
+        }
+
+        .check-icon {
+            color: var(--purple);
+            font-weight: 700;
+        }
+
+        /* Changelog Preview */
+        .changelog-preview {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 6px;
+            padding: 12px;
+            margin-top: 12px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .changelog-title {
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .changelog-list {
+            list-style: none;
+            color: var(--text-secondary);
+        }
+
+        .changelog-list li {
+            padding-left: 16px;
+            position: relative;
+            margin-bottom: 4px;
+        }
+
+        .changelog-list li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--purple);
+        }
+
+        /* Comparison Section */
+        .comparison-section {
+            padding: 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        .comparison-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 12px;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .comparison-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .comparison-card:hover {
+            border-color: var(--purple);
+        }
+
+        .comparison-card-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .comparison-card-version {
+            font-size: 12px;
+            color: var(--text-tertiary);
+            font-family: 'JetBrains Mono', monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="demo-header">
+            <h2 style="color: var(--text);">Documentation</h2>
+            <button class="version-trigger">
+                <span>Version:</span>
+                <span class="version-badge">v2.1.0</span>
+                <span>▼</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Version Modal -->
+    <div class="backdrop">
+        <div class="version-modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Switch Version</h3>
+                <button class="close-button">ESC</button>
+            </div>
+
+            <div class="modal-content">
+                <div class="version-list">
+                    <!-- Current/Latest Version -->
+                    <div class="version-item active">
+                        <div class="version-info">
+                            <div class="version-header">
+                                <span class="version-number">v2.1.0</span>
+                                <span class="version-tag stable">Latest</span>
+                            </div>
+                            <div class="version-meta">
+                                <div class="meta-item">
+                                    <span>📅</span>
+                                    <span>Dec 15, 2024</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span>📦</span>
+                                    <span>Stable</span>
+                                </div>
+                            </div>
+                            <div class="changelog-preview">
+                                <div class="changelog-title">What's new</div>
+                                <ul class="changelog-list">
+                                    <li>Added AI-powered semantic search</li>
+                                    <li>Improved mobile navigation</li>
+                                    <li>Fixed version comparison bugs</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="version-actions">
+                            <span class="check-icon">✓</span>
+                        </div>
+                    </div>
+
+                    <!-- Previous Versions -->
+                    <div class="version-item">
+                        <div class="version-info">
+                            <div class="version-header">
+                                <span class="version-number">v2.0.5</span>
+                                <span class="version-tag stable">Stable</span>
+                            </div>
+                            <div class="version-meta">
+                                <div class="meta-item">
+                                    <span>📅</span>
+                                    <span>Nov 28, 2024</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span>📦</span>
+                                    <span>Stable</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="version-actions">
+                            <button class="action-button">View</button>
+                            <button class="action-button primary">Switch</button>
+                        </div>
+                    </div>
+
+                    <!-- Beta Version -->
+                    <div class="version-item">
+                        <div class="version-info">
+                            <div class="version-header">
+                                <span class="version-number">v2.2.0-beta.1</span>
+                                <span class="version-tag beta">Beta</span>
+                            </div>
+                            <div class="version-meta">
+                                <div class="meta-item">
+                                    <span>📅</span>
+                                    <span>Dec 18, 2024</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span>⚠️</span>
+                                    <span>Experimental</span>
+                                </div>
+                            </div>
+                            <div class="changelog-preview">
+                                <div class="changelog-title">Preview features</div>
+                                <ul class="changelog-list">
+                                    <li>Plugin marketplace integration</li>
+                                    <li>Multi-language support</li>
+                                    <li>PDF export functionality</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="version-actions">
+                            <button class="action-button">View</button>
+                            <button class="action-button">Try</button>
+                        </div>
+                    </div>
+
+                    <!-- Older Version -->
+                    <div class="version-item">
+                        <div class="version-info">
+                            <div class="version-header">
+                                <span class="version-number">v1.9.2</span>
+                            </div>
+                            <div class="version-meta">
+                                <div class="meta-item">
+                                    <span>📅</span>
+                                    <span>Oct 10, 2024</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="version-actions">
+                            <button class="action-button">View</button>
+                            <button class="action-button">Switch</button>
+                        </div>
+                    </div>
+
+                    <!-- Deprecated Version -->
+                    <div class="version-item">
+                        <div class="version-info">
+                            <div class="version-header">
+                                <span class="version-number">v1.5.0</span>
+                                <span class="version-tag deprecated">Deprecated</span>
+                            </div>
+                            <div class="version-meta">
+                                <div class="meta-item">
+                                    <span>📅</span>
+                                    <span>Jun 15, 2024</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span>⚠️</span>
+                                    <span>No longer supported</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="version-actions">
+                            <button class="action-button">View</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comparison Tools -->
+                <div class="comparison-section">
+                    <div class="comparison-title">Compare Versions</div>
+                    <div class="comparison-grid">
+                        <div class="comparison-card">
+                            <div class="comparison-card-title">Compare with</div>
+                            <div class="comparison-card-version">v2.0.5</div>
+                        </div>
+                        <div class="comparison-card">
+                            <div class="comparison-card-title">View changelog</div>
+                            <div class="comparison-card-version">All versions</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

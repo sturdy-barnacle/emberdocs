@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmberDocs - Component Library Reference</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --purple: #8B5CF6;
+            --amber: #F59E0B;
+            --bg: #0F172A;
+            --surface: #1E293B;
+            --surface-hover: #334155;
+            --border: #334155;
+            --text: #F1F5F9;
+            --text-secondary: #CBD5E1;
+            --text-tertiary: #94A3B8;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 48px 32px;
+        }
+
+        h1 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, var(--purple), var(--amber));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 48px;
+        }
+
+        /* Component Section */
+        .component-section {
+            margin-bottom: 64px;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .section-description {
+            font-size: 15px;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+        }
+
+        /* Showcase Grid */
+        .showcase {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 32px;
+            margin-bottom: 24px;
+        }
+
+        .showcase-grid {
+            display: grid;
+            gap: 24px;
+        }
+
+        .showcase-item {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .showcase-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-block;
+            border: none;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--purple);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #7C3AED;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--purple);
+            border: 2px solid var(--purple);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(139, 92, 246, 0.1);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-secondary);
+            border: none;
+        }
+
+        .btn-ghost:hover {
+            color: var(--text);
+            background: var(--surface-hover);
+        }
+
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 14px;
+        }
+
+        .btn-lg {
+            padding: 16px 32px;
+            font-size: 18px;
+        }
+
+        /* Input Fields */
+        .input {
+            background: var(--bg);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-size: 16px;
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            transition: border-color 0.2s;
+            width: 100%;
+        }
+
+        .input:focus {
+            outline: none;
+            border-color: var(--purple);
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+        }
+
+        .input::placeholder {
+            color: var(--text-tertiary);
+        }
+
+        .input-sm {
+            padding: 8px 12px;
+            font-size: 14px;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.2s;
+        }
+
+        .card:hover {
+            border-color: var(--purple);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .card-description {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .badge-primary {
+            background: var(--purple);
+            color: white;
+        }
+
+        .badge-success {
+            background: #10B981;
+            color: white;
+        }
+
+        .badge-warning {
+            background: var(--amber);
+            color: var(--bg);
+        }
+
+        .badge-error {
+            background: #EF4444;
+            color: white;
+        }
+
+        .badge-outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        /* Alerts */
+        .alert {
+            padding: 16px;
+            border-radius: 8px;
+            border-left: 4px solid;
+            margin-bottom: 16px;
+        }
+
+        .alert-info {
+            background: rgba(59, 130, 246, 0.1);
+            border-color: #3B82F6;
+            color: #93C5FD;
+        }
+
+        .alert-success {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: #10B981;
+            color: #6EE7B7;
+        }
+
+        .alert-warning {
+            background: rgba(245, 158, 11, 0.1);
+            border-color: var(--amber);
+            color: #FCD34D;
+        }
+
+        .alert-error {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: #EF4444;
+            color: #FCA5A5;
+        }
+
+        .alert-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        /* Code Blocks */
+        .code-inline {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 2px 6px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            color: var(--amber);
+        }
+
+        .code-block {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            margin: 16px 0;
+        }
+
+        .code-header {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .code-language {
+            font-size: 12px;
+            color: var(--text-tertiary);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .code-copy-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .code-content {
+            padding: 16px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+
+        /* Loading States */
+        .spinner {
+            border: 3px solid var(--border);
+            border-top-color: var(--purple);
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .skeleton {
+            background: linear-gradient(
+                90deg,
+                var(--surface) 25%,
+                var(--surface-hover) 50%,
+                var(--surface) 75%
+            );
+            background-size: 200% 100%;
+            animation: loading 1.5s ease-in-out infinite;
+            border-radius: 4px;
+        }
+
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .skeleton-text {
+            height: 16px;
+            margin-bottom: 8px;
+        }
+
+        .skeleton-title {
+            height: 24px;
+            width: 60%;
+            margin-bottom: 16px;
+        }
+
+        /* Toggle Switch */
+        .toggle {
+            position: relative;
+            width: 48px;
+            height: 24px;
+            background: var(--border);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .toggle.active {
+            background: var(--purple);
+        }
+
+        .toggle-slider {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            transition: transform 0.3s;
+        }
+
+        .toggle.active .toggle-slider {
+            transform: translateX(24px);
+        }
+
+        /* Navigation Items */
+        .nav-item {
+            display: block;
+            padding: 10px 16px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-left: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .nav-item:hover {
+            color: var(--text);
+            background: rgba(139, 92, 246, 0.1);
+        }
+
+        .nav-item.active {
+            color: var(--purple);
+            background: rgba(139, 92, 246, 0.1);
+            border-left-color: var(--purple);
+            font-weight: 500;
+        }
+
+        /* Color Palette */
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+        }
+
+        .color-swatch {
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .color-preview {
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .color-info {
+            background: var(--surface);
+            padding: 12px;
+        }
+
+        .color-name {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .color-value {
+            font-size: 11px;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--text-tertiary);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>EmberDocs Component Library</h1>
+        <p class="subtitle">Complete UI component reference for building EmberDocs interfaces</p>
+
+        <!-- Colors -->
+        <div class="component-section">
+            <h2 class="section-title">Color Palette</h2>
+            <p class="section-description">Core brand colors and semantic color system</p>
+            
+            <div class="showcase">
+                <div class="color-grid">
+                    <div class="color-swatch">
+                        <div class="color-preview" style="background: #8B5CF6;">Purple</div>
+                        <div class="color-info">
+                            <div class="color-name">Primary</div>
+                            <div class="color-value">#8B5CF6</div>
+                        </div>
+                    </div>
+                    <div class="color-swatch">
+                        <div class="color-preview" style="background: #F59E0B;">Amber</div>
+                        <div class="color-info">
+                            <div class="color-name">Accent</div>
+                            <div class="color-value">#F59E0B</div>
+                        </div>
+                    </div>
+                    <div class="color-swatch">
+                        <div class="color-preview" style="background: #0F172A;">Dark BG</div>
+                        <div class="color-info">
+                            <div class="color-name">Background</div>
+                            <div class="color-value">#0F172A</div>
+                        </div>
+                    </div>
+                    <div class="color-swatch">
+                        <div class="color-preview" style="background: #1E293B;">Surface</div>
+                        <div class="color-info">
+                            <div class="color-name">Surface</div>
+                            <div class="color-value">#1E293B</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="component-section">
+            <h2 class="section-title">Buttons</h2>
+            <p class="section-description">Interactive button components with multiple variants and sizes</p>
+            
+            <div class="showcase">
+                <div class="showcase-grid">
+                    <div class="showcase-item">
+                        <div class="showcase-label">Primary</div>
+                        <div>
+                            <button class="btn btn-primary btn-sm">Small</button>
+                            <button class="btn btn-primary">Default</button>
+                            <button class="btn btn-primary btn-lg">Large</button>
+                        </div>
+                    </div>
+                    
+                    <div class="showcase-item">
+                        <div class="showcase-label">Secondary</div>
+                        <div>
+                            <button class="btn btn-secondary btn-sm">Small</button>
+                            <button class="btn btn-secondary">Default</button>
+                            <button class="btn btn-secondary btn-lg">Large</button>
+                        </div>
+                    </div>
+                    
+                    <div class="showcase-item">
+                        <div class="showcase-label">Ghost</div>
+                        <div>
+                            <button class="btn btn-ghost btn-sm">Small</button>
+                            <button class="btn btn-ghost">Default</button>
+                            <button class="btn btn-ghost btn-lg">Large</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Inputs -->
+        <div class="component-section">
+            <h2 class="section-title">Form Inputs</h2>
+            <p class="section-description">Text inputs and form controls</p>
+            
+            <div class="showcase">
+                <div class="showcase-grid" style="grid-template-columns: 1fr 1fr; gap: 24px;">
+                    <div class="showcase-item">
+                        <div class="showcase-label">Default Input</div>
+                        <input type="text" class="input" placeholder="Enter text...">
+                    </div>
+                    
+                    <div class="showcase-item">
+                        <div class="showcase-label">Small Input</div>
+                        <input type="text" class="input input-sm" placeholder="Small input...">
+                    </div>
+                    
+                    <div class="showcase-item">
+                        <div class="showcase-label">Focused State</div>
+                        <input type="text" class="input" placeholder="Click to focus" autofocus>
+                    </div>
+                    
+                    <div class="showcase-item">
+                        <div class="showcase-label">With Icon</div>
+                        <div style="position: relative;">
+                            <input type="text" class="input" placeholder="Search..." style="padding-left: 40px;">
+                            <svg style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; color: var(--text-tertiary);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cards -->
+        <div class="component-section">
+            <h2 class="section-title">Cards</h2>
+            <p class="section-description">Container components for content grouping</p>
+            
+            <div class="showcase">
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;">
+                    <div class="card">
+                        <div class="card-title">Feature Card</div>
+                        <div class="card-description">
+                            Cards provide a flexible container for content with hover effects and borders.
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">Interactive</div>
+                        <div class="card-description">
+                            Hover over cards to see the elevation and border color change.
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">Customizable</div>
+                        <div class="card-description">
+                            Easily customize padding, borders, and hover states for your needs.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Badges -->
+        <div class="component-section">
+            <h2 class="section-title">Badges</h2>
+            <p class="section-description">Status indicators and labels</p>
+            
+            <div class="showcase">
+                <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                    <span class="badge badge-primary">Primary</span>
+                    <span class="badge badge-success">Success</span>
+                    <span class="badge badge-warning">Warning</span>
+                    <span class="badge badge-error">Error</span>
+                    <span class="badge badge-outline">Outline</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alerts -->
+        <div class="component-section">
+            <h2 class="section-title">Alerts</h2>
+            <p class="section-description">Notification and message components</p>
+            
+            <div class="showcase">
+                <div class="alert alert-info">
+                    <div class="alert-title">Info</div>
+                    <div>This is an informational message for the user.</div>
+                </div>
+                
+                <div class="alert alert-success">
+                    <div class="alert-title">Success</div>
+                    <div>Your changes have been saved successfully.</div>
+                </div>
+                
+                <div class="alert alert-warning">
+                    <div class="alert-title">Warning</div>
+                    <div>Please review your changes before proceeding.</div>
+                </div>
+                
+                <div class="alert alert-error">
+                    <div class="alert-title">Error</div>
+                    <div>An error occurred while processing your request.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Code Display -->
+        <div class="component-section">
+            <h2 class="section-title">Code Display</h2>
+            <p class="section-description">Inline and block code components</p>
+            
+            <div class="showcase">
+                <div class="showcase-item">
+                    <div class="showcase-label">Inline Code</div>
+                    <p style="color: var(--text-secondary);">
+                        Install with <code class="code-inline">npm install emberdocs</code> to get started.
+                    </p>
+                </div>
+                
+                <div class="showcase-item" style="margin-top: 24px;">
+                    <div class="showcase-label">Code Block</div>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-language">javascript</span>
+                            <button class="code-copy-btn">Copy</button>
+                        </div>
+                        <div class="code-content">
+import { createDocs } from '@emberdocs/core';
+
+const docs = createDocs({
+  title: 'My Documentation',
+  theme: 'dark'
+});
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading States -->
+        <div class="component-section">
+            <h2 class="section-title">Loading States</h2>
+            <p class="section-description">Spinners and skeleton loaders</p>
+            
+            <div class="showcase">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px;">
+                    <div class="showcase-item">
+                        <div class="showcase-label">Spinner</div>
+                        <div class="spinner"></div>
+                    </div>
+                    
+                    <div class="showcase-item">
+                        <div class="showcase-label">Skeleton Loader</div>
+                        <div>
+                            <div class="skeleton skeleton-title"></div>
+                            <div class="skeleton skeleton-text"></div>
+                            <div class="skeleton skeleton-text"></div>
+                            <div class="skeleton skeleton-text" style="width: 80%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toggle Switch -->
+        <div class="component-section">
+            <h2 class="section-title">Toggle Switch</h2>
+            <p class="section-description">On/off toggle controls</p>
+            
+            <div class="showcase">
+                <div style="display: flex; gap: 24px; align-items: center;">
+                    <div class="toggle">
+                        <div class="toggle-slider"></div>
+                    </div>
+                    <div class="toggle active">
+                        <div class="toggle-slider"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Items -->
+        <div class="component-section">
+            <h2 class="section-title">Navigation Items</h2>
+            <p class="section-description">Sidebar and menu navigation styles</p>
+            
+            <div class="showcase">
+                <div style="max-width: 300px;">
+                    <a href="#" class="nav-item">Getting Started</a>
+                    <a href="#" class="nav-item active">Installation</a>
+                    <a href="#" class="nav-item">Configuration</a>
+                    <a href="#" class="nav-item">Deployment</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

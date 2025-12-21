@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmberDocs - Landing Page Mockup 3: Feature Grid</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --purple: #8B5CF6;
+            --amber: #F59E0B;
+            --bg: #FFFFFF;
+            --surface: #F9FAFB;
+            --border: #E5E7EB;
+            --text: #111827;
+            --text-secondary: #6B7280;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background: var(--bg);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        header {
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 20px;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--text);
+        }
+
+        .logo-mark {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--purple), var(--amber));
+            border-radius: 6px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--purple);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #7C3AED;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--purple);
+            border: 2px solid var(--purple);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 0 60px;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+        }
+
+        /* Feature Grid */
+        .features {
+            padding: 60px 0 80px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .feature-large {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 40px;
+            transition: all 0.3s;
+        }
+
+        .feature-large:hover {
+            border-color: var(--purple);
+            box-shadow: 0 8px 24px rgba(139, 92, 246, 0.15);
+            transform: translateY(-4px);
+        }
+
+        .feature-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--purple), var(--amber));
+            color: white;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 18px;
+            line-height: 40px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .feature-large h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .feature-large p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .feature-code {
+            background: #1E293B;
+            color: #E2E8F0;
+            padding: 16px;
+            border-radius: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: 16px;
+        }
+
+        .feature-visual {
+            background: linear-gradient(135deg, #F5F3FF 0%, #FEF3C7 100%);
+            height: 120px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-top: 16px;
+        }
+
+        .feature-list li {
+            padding: 8px 0;
+            padding-left: 28px;
+            position: relative;
+            color: var(--text-secondary);
+        }
+
+        .feature-list li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--purple);
+            font-weight: 700;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, var(--purple), var(--amber));
+            padding: 80px 0;
+            text-align: center;
+            color: white;
+        }
+
+        .cta h2 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .cta p {
+            font-size: 20px;
+            margin-bottom: 32px;
+            opacity: 0.95;
+        }
+
+        .cta .btn-primary {
+            background: white;
+            color: var(--purple);
+        }
+
+        .cta .btn-primary:hover {
+            background: #F9FAFB;
+        }
+
+        footer {
+            padding: 40px 0;
+            text-align: center;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">
+                    <div class="logo-mark"></div>
+                    EmberDocs
+                </a>
+                <a href="#" class="btn btn-primary">Get Started</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>Documentation that doesn't suck</h1>
+                <p>The simplest way to create beautiful, fast, maintainable documentation. Built for indie developers who want results, not complexity.</p>
+                <div class="hero-cta">
+                    <a href="#" class="btn btn-primary">Get Started Free</a>
+                    <a href="#" class="btn btn-secondary">View Demo</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="container">
+                <div class="feature-grid">
+                    <div class="feature-large">
+                        <div class="feature-number">01</div>
+                        <h3>Zero Configuration</h3>
+                        <p>Drop markdown files in a folder and you're done. EmberDocs handles everything: navigation generation, search indexing, syntax highlighting, and deployment.</p>
+                        <div class="feature-code">
+npx emberdocs init my-docs
+cd my-docs && npm run dev
+# ✓ Your docs are live</div>
+                    </div>
+
+                    <div class="feature-large">
+                        <div class="feature-number">02</div>
+                        <h3>Blazing Fast Search</h3>
+                        <p>Client-side FlexSearch returns results in under 50ms. No external services, no tracking, works offline. Optional AI semantic search for natural language queries.</p>
+                        <div class="feature-visual">⚡</div>
+                    </div>
+
+                    <div class="feature-large">
+                        <div class="feature-number">03</div>
+                        <h3>Git-Native Versioning</h3>
+                        <p>Create a git tag, get versioned docs automatically. No manual version management, no separate builds, no configuration files.</p>
+                        <ul class="feature-list">
+                            <li>Auto-detect versions from tags</li>
+                            <li>Generate changelog from commits</li>
+                            <li>Compare versions visually</li>
+                            <li>Symlink latest automatically</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-large">
+                        <div class="feature-number">04</div>
+                        <h3>Deploy Anywhere</h3>
+                        <p>Works as a standalone site, React component, or embeddable widget. One codebase, multiple deployment modes.</p>
+                        <ul class="feature-list">
+                            <li>Static export for GitHub Pages</li>
+                            <li>Vercel Edge Functions</li>
+                            <li>Docker containers</li>
+                            <li>Drop-in component for Next.js</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-large">
+                        <div class="feature-number">05</div>
+                        <h3>Privacy by Default</h3>
+                        <p>No analytics, no cookies, no tracking. Client-side search means queries never leave the user's device. GDPR compliant out of the box.</p>
+                        <div class="feature-visual">🔒</div>
+                    </div>
+
+                    <div class="feature-large">
+                        <div class="feature-number">06</div>
+                        <h3>Free to Self-Host</h3>
+                        <p>Source-available framework. Free to use, self-install, and self-host on your infrastructure. No limits on pages or traffic.</p>
+                        <ul class="feature-list">
+                            <li>Unlimited pages and traffic</li>
+                            <li>Self-hosted on your infrastructure</li>
+                            <li>Premium managed hosting available</li>
+                            <li>Plugin SDK under GPLv3</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta">
+            <div class="container">
+                <h2>Ready to build better docs?</h2>
+                <p>Get started in 30 seconds. No credit card required.</p>
+                <a href="#" class="btn btn-primary">npx emberdocs init →</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>EmberDocs • Free self-hosted documentation framework</p>
+        </div>
+    </footer>
+</body>
+</html>
