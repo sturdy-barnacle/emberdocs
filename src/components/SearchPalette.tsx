@@ -15,6 +15,16 @@ interface SearchData {
   };
 }
 
+interface RecentSearch {
+  query: string;
+  path: string;
+  title: string;
+  timestamp: number;
+}
+
+const RECENT_SEARCHES_KEY = 'emberdocs-recent-searches';
+const MAX_RECENT_SEARCHES = 5;
+
 export function SearchPalette(): JSX.Element {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
@@ -22,10 +32,48 @@ export function SearchPalette(): JSX.Element {
   const [searchData, setSearchData] = useState<SearchData | null>(null);
   const [flexIndex, setFlexIndex] = useState<any>(null);
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const [recentSearches, setRecentSearches] = useState<RecentSearch[]>([]);
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const previousActiveElement = useRef<HTMLElement | null>(null);
+
+  // Load recent searches from localStorage
+  useEffect(() => {
+    try {
+      const stored = localStorage.getItem(RECENT_SEARCHES_KEY);
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        setRecentSearches(parsed);
+      }
+    } catch (error) {
+      console.error('Failed to load recent searches:', error);
+    }
+  }, []);
+
+  // Save recent search to localStorage
+  const saveRecentSearch = (searchQuery: string, path: string, title: string) => {
+    if (!searchQuery.trim()) return;
+
+    const newSearch: RecentSearch = {
+      query: searchQuery,
+      path,
+      title,
+      timestamp: Date.now(),
+    };
+
+    const updated = [
+      newSearch,
+      ...recentSearches.filter((s) => s.path !== path),
+    ].slice(0, MAX_RECENT_SEARCHES);
+
+    setRecentSearches(updated);
+    try {
+      localStorage.setItem(RECENT_SEARCHES_KEY, JSON.stringify(updated));
+    } catch (error) {
+      console.error('Failed to save recent search:', error);
+    }
+  };
 
   // Load search index on mount and build FlexSearch index
   useEffect(() => {
@@ -125,7 +173,9 @@ export function SearchPalette(): JSX.Element {
         }, 0);
       } else if (e.key === 'Enter' && results[selectedIndex]) {
         e.preventDefault();
-        router.push(results[selectedIndex].path as any);
+        const result = results[selectedIndex];
+        saveRecentSearch(query, result.path, result.title);
+        router.push(result.path as any);
         setOpen(false);
         setQuery('');
       }
@@ -275,6 +325,44 @@ export function SearchPalette(): JSX.Element {
           />
         </div>
 
+        {!query && recentSearches.length > 0 && (
+          <div className="p-4">
+            <h3 className="text-xs font-semibold text-[var(--muted)] uppercase mb-3">
+              Recent Searches
+            </h3>
+            <div className="space-y-1">
+              {recentSearches.map((recent, idx) => (
+                <button
+                  key={idx}
+                  onClick={() => {
+                    router.push(recent.path as any);
+                    setOpen(false);
+                  }}
+                  className="w-full text-left px-3 py-2 rounded-lg hover:bg-[var(--surface)] transition-colors group"
+                >
+                  <div className="flex items-center gap-2">
+                    <svg
+                      className="w-4 h-4 text-[var(--muted)]"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <circle cx="11" cy="11" r="8" />
+                      <path d="M21 21l-4.35-4.35" />
+                    </svg>
+                    <span className="text-sm text-[var(--text)] group-hover:text-[var(--accent)]">
+                      {recent.query}
+                    </span>
+                    <span className="text-xs text-[var(--muted)] ml-auto">
+                      {recent.title}
+                    </span>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
         {results.length > 0 && (
           <div
             id="search-results"
@@ -286,6 +374,7 @@ export function SearchPalette(): JSX.Element {
                 key={result.id}
                 data-result-index={idx}
                 onClick={() => {
+                  saveRecentSearch(query, result.path, result.title);
                   router.push(result.path as any);
                   setOpen(false);
                   setQuery('');
@@ -298,7 +387,12 @@ export function SearchPalette(): JSX.Element {
                 role="option"
                 aria-selected={idx === selectedIndex}
               >
-                <h4 className="font-medium text-[var(--text)] mb-1">{result.title}</h4>
+                <div className="flex items-start justify-between gap-2 mb-1">
+                  <h4 className="font-medium text-[var(--text)]">{result.title}</h4>
+                  <span className="text-xs text-[var(--muted)] shrink-0 mt-0.5">
+                    {result.path.split('/').slice(2, -1).join(' › ') || 'Docs'}
+                  </span>
+                </div>
                 <p className="text-sm text-[var(--muted)] line-clamp-2">{result.excerpt}</p>
               </button>
             ))}
