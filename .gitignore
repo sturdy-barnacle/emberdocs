@@ -1,0 +1,14 @@
+.DS_Store
+node_modules
+.next
+out
+dist
+coverage
+.env.local
+.env.production
+.env.development
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+public/search-index.json

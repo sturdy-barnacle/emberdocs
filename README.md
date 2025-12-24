@@ -67,7 +67,8 @@ emberdocs/
 │   ├── emberdocs-database-schema.md
 │   ├── emberdocs-api-spec.md
 │   ├── emberdocs-roadmap.md
-│   ├── MVP-TO-V1-ROADMAP.md       # Phased development plan
+│   ├── planning/                  # Phase plans (e.g., mvp_phase01of02.md)
+│   ├── progress/                  # Daily progress logs
 │   ├── USER-STORIES.md            # User stories & personas
 │   └── EMBERDOCS-LICENSING.md
 ├── brand/                         # 🎨 Brand & design system
@@ -89,7 +90,7 @@ emberdocs/
 - **[Technical Specification](docs/emberdocs-technical-spec.md)** - Complete technical overview
 - **[Database Schema](docs/emberdocs-database-schema.md)** - Data models and storage
 - **[API Specification](docs/emberdocs-api-spec.md)** - REST and GraphQL endpoints
-- **[MVP to v1 Roadmap](docs/MVP-TO-V1-ROADMAP.md)** - Phased development plan
+- **[Roadmap](docs/emberdocs-roadmap.md)** - Phased development plan
 - **[User Stories](docs/USER-STORIES.md)** - User personas and stories
 
 ### For Designers
@@ -149,7 +150,7 @@ Multi-version support, advanced search, mobile navigation, and CLI tool.
 ### **v1.0** (Weeks 13-16)
 Plugin SDK, performance optimization, component library, and hosted service.
 
-👉 **[View Detailed Roadmap](docs/MVP-TO-V1-ROADMAP.md)**
+👉 **[View Detailed Roadmap](docs/emberdocs-roadmap.md)**
 
 ---
 
@@ -168,7 +169,7 @@ See **[EMBERDOCS-LICENSING.md](docs/EMBERDOCS-LICENSING.md)** for details.
 We welcome contributions! Here's how to get started:
 
 1. **Read the docs** - Start with [PROJECT-OVERVIEW.md](docs/PROJECT-OVERVIEW.md)
-2. **Review the roadmap** - Check [MVP-TO-V1-ROADMAP.md](docs/MVP-TO-V1-ROADMAP.md)
+2. **Review the roadmap** - Check [emberdocs-roadmap.md](docs/emberdocs-roadmap.md)
 3. **Pick a user story** - See [USER-STORIES.md](docs/USER-STORIES.md)
 4. **Fork & submit PR** - Follow our coding standards
 
