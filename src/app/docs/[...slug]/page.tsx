@@ -6,6 +6,7 @@ import remarkGfm from 'remark-gfm';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { TableOfContents } from '@/components/TableOfContents';
 import { Sidebar } from '@/components/Sidebar';
+import { MobileNav } from '@/components/MobileNav';
 import { CodeBlock } from '@/components/CodeBlock';
 import { NavigationFooter } from '@/components/NavigationFooter';
 import { parseMarkdown } from '@/lib/content';
@@ -55,12 +56,15 @@ export default async function DocPage({ params }: PageProps) {
 
   return (
     <div className="flex min-h-screen">
-      {/* Sidebar Navigation */}
+      {/* Mobile Navigation Drawer */}
+      <MobileNav items={navRoots} />
+
+      {/* Sidebar Navigation - Desktop only */}
       <Sidebar items={navRoots} />
 
       {/* Main Content */}
       <div className="flex-1">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
           <Breadcrumbs items={breadcrumbs} />
 
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_240px] gap-8">
