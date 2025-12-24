@@ -1,4 +1,4 @@
-import { readFileSync } from 'fs';
+import { readFileSync, statSync } from 'fs';
 import { join } from 'path';
 import { notFound } from 'next/navigation';
 import ReactMarkdown from 'react-markdown';
@@ -13,6 +13,16 @@ import { parseMarkdown } from '@/lib/content';
 import { discoverDocuments, buildNavigationTree } from '@/lib/navigation';
 import { getPrevNextDocs } from '@/lib/nav-helpers';
 import type { BreadcrumbItem } from '@/lib/types';
+
+/**
+ * Calculate reading time estimate based on word count
+ * Average reading speed: 200-250 words per minute
+ */
+function calculateReadingTime(text: string): number {
+  const wordsPerMinute = 225;
+  const wordCount = text.trim().split(/\s+/).length;
+  return Math.ceil(wordCount / wordsPerMinute);
+}
 
 interface PageProps {
   params: Promise<{
@@ -34,6 +44,13 @@ export default async function DocPage({ params }: PageProps) {
   }
 
   const { frontmatter, body, toc } = parseMarkdown(content);
+
+  // Calculate reading time
+  const readingTime = calculateReadingTime(body);
+
+  // Get file last modified time
+  const stats = statSync(docPath);
+  const lastModified = stats.mtime;
 
   // Generate navigation
   const navNodes = discoverDocuments(docsRoot);
@@ -71,15 +88,35 @@ export default async function DocPage({ params }: PageProps) {
         <article className="prose prose-invert max-w-none">
           <h1 className="text-4xl font-bold mb-4 text-[var(--text)]">{frontmatter.title}</h1>
 
-          {frontmatter.date && (
-            <p className="text-sm text-[var(--muted)] mb-6">
-              {new Date(frontmatter.date).toLocaleDateString('en-US', {
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric',
-              })}
-            </p>
-          )}
+          {/* Reading Metadata */}
+          <div className="flex flex-wrap items-center gap-4 text-sm text-[var(--muted)] mb-6 pb-4 border-b border-[var(--border)]">
+            <div className="flex items-center gap-1.5">
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>{readingTime} min read</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              <span>
+                Updated {new Date(lastModified).toLocaleDateString('en-US', {
+                  year: 'numeric',
+                  month: 'short',
+                  day: 'numeric',
+                })}
+              </span>
+            </div>
+            {frontmatter.author && (
+              <div className="flex items-center gap-1.5">
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                </svg>
+                <span>{frontmatter.author}</span>
+              </div>
+            )}
+          </div>
 
           <div className="prose prose-invert max-w-none text-[var(--text)]">
             <ReactMarkdown
