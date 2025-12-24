@@ -2,10 +2,17 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import FlexSearch from 'flexsearch';
 import type { SearchResult } from '@/lib/types';
 
 interface SearchData {
   documents: Record<string, any>;
+  index?: any;
+  metadata?: {
+    buildTime: number;
+    documentCount: number;
+    indexedWords?: number;
+  };
 }
 
 export function SearchPalette(): JSX.Element {
@@ -13,18 +20,52 @@ export function SearchPalette(): JSX.Element {
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<SearchResult[]>([]);
   const [searchData, setSearchData] = useState<SearchData | null>(null);
+  const [flexIndex, setFlexIndex] = useState<any>(null);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const previousActiveElement = useRef<HTMLElement | null>(null);
 
-  // Load search index on mount
+  // Load search index on mount and build FlexSearch index
   useEffect(() => {
     fetch('/search-index.json')
       .then((res) => res.json())
       .then((data) => {
         setSearchData(data);
+
+        // Build FlexSearch index from documents
+        if (data.documents) {
+          try {
+            const index = new FlexSearch.Document({
+              document: {
+                id: 'id',
+                index: ['title', 'body', 'headings'],
+                store: ['id', 'title', 'path', 'excerpt'],
+              },
+              tokenize: 'forward',
+              resolution: 9,
+              context: true,
+            });
+
+            // Add all documents to the index
+            Object.values(data.documents).forEach((doc: any) => {
+              index.add({
+                id: doc.id,
+                title: doc.title,
+                body: doc.body,
+                headings: (doc.headings || []).join(' '),
+                path: doc.path,
+                excerpt: doc.excerpt || '',
+              });
+            });
+
+            setFlexIndex(index);
+            console.log(`FlexSearch index built with ${Object.keys(data.documents).length} documents`);
+          } catch (error) {
+            console.error('Failed to build FlexSearch index:', error);
+          }
+        }
       })
       .catch((err) => console.error('Failed to load search index:', err));
   }, []);
@@ -94,7 +135,7 @@ export function SearchPalette(): JSX.Element {
     return () => window.removeEventListener('keydown', handleKey);
   }, [open, results, selectedIndex, router]);
 
-  // Simple search implementation (client-side text matching)
+  // FlexSearch implementation with fallback
   useEffect(() => {
     if (!searchData || !query.trim()) {
       setResults([]);
@@ -102,37 +143,105 @@ export function SearchPalette(): JSX.Element {
       return;
     }
 
-    const queryLower = query.toLowerCase();
-    const matched: SearchResult[] = [];
+    const performSearch = async () => {
+      const startTime = performance.now();
 
-    // Search through documents
-    Object.entries(searchData.documents).forEach(([, doc]: [string, any]) => {
-      const title = (doc.title || '').toLowerCase();
-      const body = (doc.body || '').toLowerCase();
-      const titleMatch = title.includes(queryLower);
-      const bodyMatch = body.includes(queryLower);
+      // Use FlexSearch if available, otherwise fallback to simple search
+      if (flexIndex) {
+        try {
+          const searchResults = flexIndex.search(query, {
+            limit: 20,
+            enrich: true,
+          });
 
-      if (titleMatch || bodyMatch) {
-        const titleIndex = title.indexOf(queryLower);
-        const score = titleMatch ? 1.5 : 1.0;
-        const startIndex = Math.max(0, titleIndex - 50);
-        const excerpt = (doc.body || '').substring(startIndex, startIndex + 150).trim();
+          // FlexSearch returns results grouped by field, combine and deduplicate
+          const resultMap = new Map<string, { doc: any; score: number }>();
 
-        matched.push({
-          id: doc.id || doc.path,
-          title: doc.title,
-          path: doc.path,
-          excerpt: excerpt || (doc.body || '').substring(0, 150),
-          score,
-        });
+          searchResults.forEach((fieldResult: any) => {
+            if (fieldResult.result) {
+              fieldResult.result.forEach((item: any) => {
+                const docId = item.id;
+                const fieldName = fieldResult.field;
+
+                // Calculate score based on which field matched
+                let fieldScore = 1;
+                if (fieldName === 'title') fieldScore = 3; // Title matches most important
+                else if (fieldName === 'headings') fieldScore = 2; // Headings second
+                else if (fieldName === 'body') fieldScore = 1; // Body third
+
+                const existing = resultMap.get(docId);
+                if (existing) {
+                  // Combine scores if document matched multiple fields
+                  existing.score += fieldScore;
+                } else {
+                  resultMap.set(docId, { doc: item.doc, score: fieldScore });
+                }
+              });
+            }
+          });
+
+          // Convert to SearchResult format and sort by score
+          const matched: SearchResult[] = Array.from(resultMap.entries())
+            .map(([id, { doc, score }]) => {
+              const document = searchData.documents[id];
+              return {
+                id,
+                title: doc.title || document?.title || 'Untitled',
+                path: doc.path || document?.path || '',
+                excerpt: doc.excerpt || document?.excerpt || '',
+                score,
+              };
+            })
+            .sort((a, b) => b.score - a.score)
+            .slice(0, 10);
+
+          const endTime = performance.now();
+          console.log(`FlexSearch query took ${(endTime - startTime).toFixed(2)}ms`);
+
+          setResults(matched);
+          setSelectedIndex(0);
+        } catch (error) {
+          console.error('FlexSearch query failed:', error);
+          fallbackSearch();
+        }
+      } else {
+        fallbackSearch();
       }
-    });
+    };
 
-    // Sort by relevance
-    matched.sort((a, b) => b.score - a.score);
-    setResults(matched.slice(0, 10));
-    setSelectedIndex(0);
-  }, [query, searchData]);
+    const fallbackSearch = () => {
+      const queryLower = query.toLowerCase();
+      const matched: SearchResult[] = [];
+
+      Object.entries(searchData.documents).forEach(([, doc]: [string, any]) => {
+        const title = (doc.title || '').toLowerCase();
+        const body = (doc.body || '').toLowerCase();
+        const titleMatch = title.includes(queryLower);
+        const bodyMatch = body.includes(queryLower);
+
+        if (titleMatch || bodyMatch) {
+          const titleIndex = title.indexOf(queryLower);
+          const score = titleMatch ? 1.5 : 1.0;
+          const startIndex = Math.max(0, titleIndex - 50);
+          const excerpt = (doc.body || '').substring(startIndex, startIndex + 150).trim();
+
+          matched.push({
+            id: doc.id || doc.path,
+            title: doc.title,
+            path: doc.path,
+            excerpt: excerpt || (doc.body || '').substring(0, 150),
+            score,
+          });
+        }
+      });
+
+      matched.sort((a, b) => b.score - a.score);
+      setResults(matched.slice(0, 10));
+      setSelectedIndex(0);
+    };
+
+    performSearch();
+  }, [query, searchData, flexIndex]);
 
   if (!open) return <></>;
 
