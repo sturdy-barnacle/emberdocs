@@ -6,16 +6,16 @@ export default function HomePage() {
       <header className="landing-header">
         <div className="landing-container">
           <nav className="landing-nav">
-            <a href="#" className="landing-logo">
+            <a href="/" className="landing-logo">
               <div className="logo-mark"></div>
               EmberDocs
             </a>
             <ul className="nav-links">
               <li><a href="#features">Features</a></li>
-              <li><a href="#docs">Docs</a></li>
-              <li><a href="#github">GitHub</a></li>
+              <li><a href="/docs/getting-started/introduction">Docs</a></li>
+              <li><a href="https://github.com/sturdy-barnacle/emberdocs" target="_blank" rel="noopener noreferrer">GitHub</a></li>
             </ul>
-            <a href="#" className="btn btn-primary">Get Started →</a>
+            <a href="/docs/getting-started/introduction" className="btn btn-primary">Get Started →</a>
           </nav>
         </div>
       </header>
