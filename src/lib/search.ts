@@ -1,5 +1,7 @@
 import { readFileSync, readdirSync, statSync, writeFileSync, mkdirSync } from 'fs';
 import { join } from 'path';
+import FlexSearch from 'flexsearch';
+import { EMBERDOCS_BASE_ROUTE } from './config';
 import type { SearchDocument, SearchIndex, SearchResult } from './types';
 
 function parseMarkdownFrontmatter(content: string): Record<string, any> {
@@ -113,14 +115,16 @@ export async function buildSearchIndex(docsPath: string): Promise<SearchIndex> {
       const plainBody = stripMarkdown(body);
       const headings = extractHeadings(body);
 
-      documents[file.slug] = {
+      const doc: SearchDocument = {
         id: file.slug,
-        path: `/docs/${file.slug}`,
+        path: `${EMBERDOCS_BASE_ROUTE}/${file.slug}`,
         title: frontmatter.title || 'Untitled',
         body: plainBody,
         excerpt: getExcerpt(plainBody, 200),
         headings: headings.length > 0 ? headings : undefined,
       };
+
+      documents[file.slug] = doc;
     } catch (error) {
       console.error(`Error processing file ${file.path}:`, error);
     }
@@ -134,7 +138,7 @@ export async function buildSearchIndex(docsPath: string): Promise<SearchIndex> {
 
   return {
     documents,
-    index: {}, // Placeholder for future FlexSearch index
+    index: undefined, // FlexSearch index will be built on client-side
     metadata: {
       buildTime: Date.now(),
       documentCount: Object.keys(documents).length,
@@ -154,19 +158,33 @@ export async function saveIndexToFile(filePath: string, index: SearchIndex): Pro
   }
 }
 
+/**
+ * Query search - now only used for server-side, client uses FlexSearch directly
+ * Falls back to simple search since server-side doesn't need FlexSearch
+ */
 export function querySearchIndex(
   index: SearchIndex,
   documents: Record<string, SearchDocument>,
   query: string,
   limit: number = 10
 ): SearchResult[] {
-  // Handle empty or whitespace-only queries
   const trimmedQuery = query.trim();
   if (!trimmedQuery) {
     return [];
   }
 
-  const queryLower = trimmedQuery.toLowerCase();
+  return simpleFallbackSearch(documents, trimmedQuery, limit);
+}
+
+/**
+ * Simple fallback search for when FlexSearch is not available
+ */
+function simpleFallbackSearch(
+  documents: Record<string, SearchDocument>,
+  query: string,
+  limit: number
+): SearchResult[] {
+  const queryLower = query.toLowerCase();
   const results: SearchResult[] = [];
 
   for (const [slug, doc] of Object.entries(documents)) {
@@ -176,21 +194,20 @@ export function querySearchIndex(
     if (titleMatch || bodyMatch) {
       let score = 0;
 
-      // Score title matches higher
       if (titleMatch) {
         const titleIndex = doc.title.toLowerCase().indexOf(queryLower);
-        score += titleIndex === 0 ? 3 : 2; // Even higher if at start
+        score += titleIndex === 0 ? 3 : 2;
       }
 
-      // Score body matches lower but still valuable
       if (bodyMatch) {
         const bodyIndex = doc.body.toLowerCase().indexOf(queryLower);
         score += bodyIndex === 0 ? 1.5 : 1;
       }
 
-      // Count occurrences (additional scoring)
-      const titleOccurrences = (doc.title.toLowerCase().match(new RegExp(queryLower, 'g')) || []).length;
-      const bodyOccurrences = (doc.body.toLowerCase().match(new RegExp(queryLower, 'g')) || []).length;
+      const titleOccurrences = (doc.title.toLowerCase().match(new RegExp(queryLower, 'g')) || [])
+        .length;
+      const bodyOccurrences = (doc.body.toLowerCase().match(new RegExp(queryLower, 'g')) || [])
+        .length;
       score += titleOccurrences * 0.5 + bodyOccurrences * 0.1;
 
       results.push({
@@ -203,9 +220,7 @@ export function querySearchIndex(
     }
   }
 
-  // Sort by relevance score (highest first)
   results.sort((a, b) => b.score - a.score);
-
   return results.slice(0, limit);
 }
 

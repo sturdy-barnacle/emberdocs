@@ -9,16 +9,16 @@ export function Breadcrumbs({ items }: BreadcrumbsProps): JSX.Element | null {
   if (items.length === 0) return null;
 
   return (
-    <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm mb-6">
+    <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm mb-8 text-[var(--text-tertiary)]">
       {items.map((item, idx) => (
         <div key={item.href} className="flex items-center gap-2">
-          {idx > 0 && <span className="text-[var(--muted)]">/</span>}
+          {idx > 0 && <span className="text-[var(--border)]">→</span>}
           {idx === items.length - 1 ? (
-            <span className="font-medium text-[var(--text)]">{item.label}</span>
+            <span>{item.label}</span>
           ) : (
             <Link
               href={item.href as any}
-              className="text-[var(--muted)] hover:text-[var(--accent)] transition-colors"
+              className="hover:text-[var(--purple)] transition-colors no-underline"
             >
               {item.label}
             </Link>

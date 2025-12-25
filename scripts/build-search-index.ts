@@ -1,10 +1,11 @@
 import { buildSearchIndex, saveIndexToFile } from '../src/lib/search';
+import { EMBERDOCS_CONTENT_DIR } from '../src/lib/config';
 import { join } from 'path';
 
 async function main() {
   console.log('🔍 Building search index...');
 
-  const docsPath = join(process.cwd(), 'docs/examples');
+  const docsPath = join(process.cwd(), EMBERDOCS_CONTENT_DIR);
   const index = await buildSearchIndex(docsPath);
 
   const outputPath = join(process.cwd(), 'public/search-index.json');

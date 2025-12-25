@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react';
 import Link from 'next/link';
+import { EMBERDOCS_BASE_ROUTE } from '@/lib/config';
 
 interface ErrorProps {
   error: Error & { digest?: string };
@@ -15,7 +16,7 @@ export default function DocError({ error, reset }: ErrorProps): JSX.Element {
       stack: error.stack,
       digest: error.digest,
       timestamp: new Date().toISOString(),
-      location: '/docs',
+      location: EMBERDOCS_BASE_ROUTE,
     });
   }, [error]);
 

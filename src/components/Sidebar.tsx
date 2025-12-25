@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { EMBERDOCS_BASE_ROUTE } from '@/lib/config';
 import type { NavigationNode } from '@/lib/types';
 
 interface SidebarProps {
@@ -16,7 +17,8 @@ export function Sidebar({ items }: SidebarProps): JSX.Element {
   // Auto-expand folders containing current path
   useEffect(() => {
     const newExpanded = new Set<string>();
-    const currentPath = pathname.replace(/^\/docs\/?/, '');
+    const basePathRegex = new RegExp(`^${EMBERDOCS_BASE_ROUTE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\/?`);
+    const currentPath = pathname.replace(basePathRegex, '');
 
     const expandPath = (nodes: NavigationNode[]) => {
       for (const node of nodes) {
@@ -48,7 +50,8 @@ export function Sidebar({ items }: SidebarProps): JSX.Element {
   };
 
   const isActive = (path: string): boolean => {
-    return pathname === `/docs${path}` || pathname === `/docs${path}/`;
+    const fullPath = `${EMBERDOCS_BASE_ROUTE}${path}`;
+    return pathname === fullPath || pathname === `${fullPath}/`;
   };
 
   const renderNode = (node: NavigationNode, level: number = 0): JSX.Element => {
@@ -62,10 +65,13 @@ export function Sidebar({ items }: SidebarProps): JSX.Element {
           <button
             onClick={() => toggleFolder(node.id)}
             className={`
-              w-full text-left px-4 py-2 rounded transition-colors flex items-center gap-2
-              ${isCurrentlyActive ? 'bg-[var(--surface)] text-[var(--accent)]' : 'hover:bg-[var(--surface-hover)]'}
+              w-full text-left transition-all flex items-center gap-2 leading-[1.5]
+              ${isCurrentlyActive
+                ? 'text-[var(--purple)] bg-[rgba(139,92,246,0.1)] border-l-2 border-[var(--purple)] font-medium'
+                : 'text-[var(--text-tertiary)] hover:text-[var(--text)] hover:bg-[rgba(139,92,246,0.1)]'
+              }
             `}
-            style={{ paddingLeft: `${12 + level * 16}px` }}
+            style={{ paddingLeft: level > 0 ? `${24 + level * 16}px` : '24px', paddingRight: '24px', paddingTop: '8px', paddingBottom: '8px', fontSize: '14px' }}
           >
             <span className="inline-block w-4">
               {node.children && node.children.length > 0 && (
@@ -79,19 +85,25 @@ export function Sidebar({ items }: SidebarProps): JSX.Element {
                 </svg>
               )}
             </span>
-            <span className="flex-1 text-sm font-medium">{node.title}</span>
+            <span className="flex-1">{node.title}</span>
           </button>
         ) : (
           <Link
-            href={`/docs${node.path}` as any}
+            href={`${EMBERDOCS_BASE_ROUTE}${node.path}` as any}
             className={`
-              block px-4 py-2 rounded text-sm transition-colors
+              block transition-all border-l-2 leading-[1.5]
               ${isCurrentlyActive
-                ? 'bg-[var(--surface)] text-[var(--accent)] font-medium'
-                : 'text-[var(--text)] hover:bg-[var(--surface-hover)]'
+                ? 'text-[var(--purple)] bg-[rgba(139,92,246,0.1)] border-[var(--purple)] font-medium'
+                : 'text-[var(--text-tertiary)] border-transparent hover:text-[var(--text)] hover:bg-[rgba(139,92,246,0.1)]'
               }
             `}
-            style={{ paddingLeft: `${12 + level * 16}px` }}
+            style={{ 
+              paddingLeft: level > 0 ? `${40 + level * 16}px` : '24px',
+              paddingRight: '24px',
+              paddingTop: '8px',
+              paddingBottom: '8px',
+              fontSize: level > 0 ? '13px' : '14px',
+            }}
           >
             {node.title}
           </Link>
@@ -106,21 +118,43 @@ export function Sidebar({ items }: SidebarProps): JSX.Element {
     );
   };
 
+  const renderSection = (node: NavigationNode): JSX.Element => {
+    if (node.type === 'folder' && node.children && node.children.length > 0) {
+      return (
+        <div key={node.id} className="mb-6">
+          <div className="text-[12px] font-semibold text-[var(--text-tertiary)] uppercase tracking-wider px-6 mb-2" style={{ letterSpacing: '0.05em' }}>
+            {node.title}
+          </div>
+          <nav>
+            <ul className="list-none">
+              {node.children.map((child) => (
+                <li key={child.id} className="mb-0.5">
+                  {renderNode(child)}
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      );
+    }
+    return <div key={node.id}>{renderNode(node)}</div>;
+  };
+
   return (
-    <nav
-      className="hidden lg:block bg-[var(--surface)] border-r border-[var(--border)] overflow-y-auto sticky"
-      style={{
-        position: 'sticky',
-        top: '64px',
-        height: 'calc(100vh - 64px)',
-        width: '280px',
-        paddingTop: '24px',
-        paddingBottom: '24px',
-      }}
-    >
-      <div className="space-y-1">
-        {items.map((node) => renderNode(node))}
+    <aside className="hidden lg:block bg-[var(--surface)] border-r border-[var(--border)] overflow-y-auto sticky w-[280px]">
+      <div
+        style={{
+          position: 'sticky',
+          top: '64px',
+          height: 'calc(100vh - 64px)',
+          paddingTop: '24px',
+          paddingBottom: '24px',
+        }}
+      >
+        <div className="space-y-6">
+          {items.map((node) => renderSection(node))}
+        </div>
       </div>
-    </nav>
+    </aside>
   );
 }
