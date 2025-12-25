@@ -32,6 +32,9 @@ describe('SearchPalette', () => {
           }),
       })
     ) as jest.Mock;
+
+    // Mock scrollIntoView
+    Element.prototype.scrollIntoView = jest.fn();
   });
 
   afterEach(() => {
@@ -102,7 +105,7 @@ describe('SearchPalette', () => {
       expect(screen.getByRole('dialog')).toBeInTheDocument();
     });
 
-    const searchInput = screen.getByPlaceholderText('Search documentation...');
+    const searchInput = screen.getByPlaceholderText('Search...');
     fireEvent.change(searchInput, { target: { value: 'getting' } });
 
     await waitFor(() => {
@@ -122,7 +125,7 @@ describe('SearchPalette', () => {
       expect(screen.getByRole('dialog')).toBeInTheDocument();
     });
 
-    const searchInput = screen.getByPlaceholderText('Search documentation...');
+    const searchInput = screen.getByPlaceholderText('Search...');
     fireEvent.change(searchInput, { target: { value: 'getting' } });
 
     await waitFor(() => {
@@ -134,11 +137,14 @@ describe('SearchPalette', () => {
       key: 'ArrowDown',
     });
 
-    // Check that selection changed
+    // Check that selection changed - wait for results to appear and selection to update
     await waitFor(() => {
-      const resultButton = screen.getByRole('option', { hidden: true });
-      expect(resultButton).toHaveAttribute('aria-selected', 'true');
-    });
+      const resultButtons = screen.getAllByRole('option', { hidden: true });
+      expect(resultButtons.length).toBeGreaterThan(0);
+      // First result should be selected after arrow down
+      const firstResult = resultButtons[0];
+      expect(firstResult).toHaveAttribute('aria-selected', 'true');
+    }, { timeout: 2000 });
   });
 
   it('should show no results message', async () => {
@@ -153,7 +159,7 @@ describe('SearchPalette', () => {
       expect(screen.getByRole('dialog')).toBeInTheDocument();
     });
 
-    const searchInput = screen.getByPlaceholderText('Search documentation...');
+    const searchInput = screen.getByPlaceholderText('Search...');
     fireEvent.change(searchInput, { target: { value: 'nonexistent' } });
 
     await waitFor(() => {

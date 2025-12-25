@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync, statSync, writeFileSync, mkdirSync } from 'fs';
 import { join } from 'path';
 import FlexSearch from 'flexsearch';
+import { EMBERDOCS_BASE_ROUTE } from './config';
 import type { SearchDocument, SearchIndex, SearchResult } from './types';
 
 function parseMarkdownFrontmatter(content: string): Record<string, any> {
@@ -116,7 +117,7 @@ export async function buildSearchIndex(docsPath: string): Promise<SearchIndex> {
 
       const doc: SearchDocument = {
         id: file.slug,
-        path: `/docs/${file.slug}`,
+        path: `${EMBERDOCS_BASE_ROUTE}/${file.slug}`,
         title: frontmatter.title || 'Untitled',
         body: plainBody,
         excerpt: getExcerpt(plainBody, 200),

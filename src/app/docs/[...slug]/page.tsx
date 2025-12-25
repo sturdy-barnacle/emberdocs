@@ -12,6 +12,7 @@ import { NavigationFooter } from '@/components/NavigationFooter';
 import { parseMarkdown } from '@/lib/content';
 import { discoverDocuments, buildNavigationTree } from '@/lib/navigation';
 import { getPrevNextDocs } from '@/lib/nav-helpers';
+import { EMBERDOCS_CONTENT_DIR, EMBERDOCS_BASE_ROUTE } from '@/lib/config';
 import type { BreadcrumbItem } from '@/lib/types';
 
 /**
@@ -33,8 +34,8 @@ interface PageProps {
 export default async function DocPage({ params }: PageProps) {
   const { slug: slugArray } = await params;
   const slug = slugArray?.join('/') || '';
-  const docPath = join(process.cwd(), 'docs/examples', `${slug}.md`);
-  const docsRoot = join(process.cwd(), 'docs/examples');
+  const docPath = join(process.cwd(), EMBERDOCS_CONTENT_DIR, `${slug}.md`);
+  const docsRoot = join(process.cwd(), EMBERDOCS_CONTENT_DIR);
 
   let content: string;
   try {
@@ -60,9 +61,9 @@ export default async function DocPage({ params }: PageProps) {
   const docCurrentPath = `/${slug.replace(/\.md$/, '')}`;
   const { prev, next } = getPrevNextDocs(docCurrentPath, navRoots);
 
-  const breadcrumbs: BreadcrumbItem[] = [{ href: '/docs', label: 'Docs' }];
+  const breadcrumbs: BreadcrumbItem[] = [{ href: EMBERDOCS_BASE_ROUTE, label: 'Docs' }];
   const pathParts = slug.split('/');
-  let currentPath = '/docs';
+  let currentPath = EMBERDOCS_BASE_ROUTE;
   for (let i = 0; i < pathParts.length - 1; i++) {
     currentPath += '/' + pathParts[i];
     breadcrumbs.push({
@@ -76,32 +77,30 @@ export default async function DocPage({ params }: PageProps) {
       {/* Mobile Navigation Drawer */}
       <MobileNav items={navRoots} />
 
-      {/* Sidebar Navigation - Desktop only */}
-      <Sidebar items={navRoots} />
+      {/* 3-Column Layout: Sidebar + Content + TOC */}
+      {/* Desktop (>1200px): 3 columns, Tablet (768-1200px): 2 columns, Mobile (<768px): 1 column */}
+      <div className="flex-1 grid grid-cols-1 lg:grid-cols-[280px_1fr] xl:grid-cols-[280px_1fr_240px] max-w-[1920px] mx-auto w-full" style={{ minHeight: 'calc(100vh - 64px)' }}>
+        {/* Sidebar Navigation - Hidden on mobile */}
+        <Sidebar items={navRoots} />
 
-      {/* Main Content */}
-      <div className="flex-1">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        {/* Main Content */}
+        <main className="content-area max-w-[900px] mx-auto lg:mx-0">
           <Breadcrumbs items={breadcrumbs} />
 
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_240px] gap-8">
-        <article className="prose prose-invert max-w-none">
-          <h1 className="text-4xl font-bold mb-4 text-[var(--text)]">{frontmatter.title}</h1>
+          <h1 className="text-[42px] font-bold tracking-[-0.02em] mb-4 text-[var(--text)]" style={{ lineHeight: '1.2' }}>
+            {frontmatter.title}
+          </h1>
 
           {/* Reading Metadata */}
-          <div className="flex flex-wrap items-center gap-4 text-sm text-[var(--muted)] mb-6 pb-4 border-b border-[var(--border)]">
+          <div className="flex items-center gap-6 mb-8 pb-8 border-b border-[var(--border)] text-[14px] text-[var(--text-tertiary)]">
             <div className="flex items-center gap-1.5">
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
+              <span>📖</span>
               <span>{readingTime} min read</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-              </svg>
+              <span>📅</span>
               <span>
-                Updated {new Date(lastModified).toLocaleDateString('en-US', {
+                Last updated: {new Date(lastModified).toLocaleDateString('en-US', {
                   year: 'numeric',
                   month: 'short',
                   day: 'numeric',
@@ -110,63 +109,67 @@ export default async function DocPage({ params }: PageProps) {
             </div>
             {frontmatter.author && (
               <div className="flex items-center gap-1.5">
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                </svg>
+                <span>👤</span>
                 <span>{frontmatter.author}</span>
               </div>
             )}
           </div>
 
-          <div className="prose prose-invert max-w-none text-[var(--text)]">
-            <ReactMarkdown
-              remarkPlugins={[remarkGfm]}
-              components={{
-                code({ node, inline, className, children, ...props }: any) {
-                  const match = /language-(\w+)/.exec(className || '');
-                  const language = match ? match[1] : 'text';
+          <div className="prose prose-invert max-w-none">
+            <div className="text-[var(--text-secondary)] leading-relaxed">
+              <ReactMarkdown
+                remarkPlugins={[remarkGfm]}
+                components={{
+                  code({ node, inline, className, children, ...props }: any) {
+                    const match = /language-(\w+)/.exec(className || '');
+                    const language = match ? match[1] : 'text';
 
-                  if (inline) {
+                    if (inline) {
+                      return (
+                        <code className="bg-[var(--code-bg)] border border-[var(--border)] rounded px-1.5 py-0.5 text-sm font-code text-[var(--amber)]" {...props}>
+                          {children}
+                        </code>
+                      );
+                    }
+
                     return (
-                      <code className="bg-[var(--surface)] px-1.5 py-0.5 rounded text-sm" {...props}>
-                        {children}
-                      </code>
+                      <CodeBlock
+                        code={String(children).replace(/\n$/, '')}
+                        language={language}
+                      />
                     );
-                  }
-
-                  return (
-                    <CodeBlock
-                      code={String(children).replace(/\n$/, '')}
-                      language={language}
-                    />
-                  );
-                },
-                h1: ({ node, ...props }: any) => <h1 id={getTitleSlug(props.children?.[0])} className="scroll-mt-20" {...props} />,
-                h2: ({ node, ...props }: any) => <h2 id={getTitleSlug(props.children?.[0])} className="scroll-mt-20" {...props} />,
-                h3: ({ node, ...props }: any) => <h3 id={getTitleSlug(props.children?.[0])} className="scroll-mt-20" {...props} />,
-                h4: ({ node, ...props }: any) => <h4 id={getTitleSlug(props.children?.[0])} className="scroll-mt-20" {...props} />,
-                h5: ({ node, ...props }: any) => <h5 id={getTitleSlug(props.children?.[0])} className="scroll-mt-20" {...props} />,
-                h6: ({ node, ...props }: any) => <h6 id={getTitleSlug(props.children?.[0])} className="scroll-mt-20" {...props} />,
-                a: ({ node, ...props }: any) => (
-                  <a className="text-[var(--accent)] hover:underline" {...props} />
-                ),
-              }}
-            >
-              {body}
-            </ReactMarkdown>
-          </div>
-        </article>
-
-            {toc.length > 0 && (
-              <aside className="hidden lg:block">
-                <TableOfContents toc={toc} />
-              </aside>
-            )}
+                  },
+                  // Skip markdown h1 to avoid duplicate with page title
+                  h1: () => null,
+                  h2: ({ node, ...props }: any) => <h2 id={getTitleSlug(props.children?.[0])} className="scroll-mt-20 text-[30px] font-bold mt-12 mb-4 text-[var(--text)]" {...props} />,
+                  h3: ({ node, ...props }: any) => <h3 id={getTitleSlug(props.children?.[0])} className="scroll-mt-20 text-[24px] font-semibold text-[var(--text)]" style={{ marginTop: '32px', marginBottom: '12px' }} {...props} />,
+                  h4: ({ node, ...props }: any) => <h4 id={getTitleSlug(props.children?.[0])} className="scroll-mt-20 text-xl font-semibold mt-6 mb-2 text-[var(--text)]" {...props} />,
+                  h5: ({ node, ...props }: any) => <h5 id={getTitleSlug(props.children?.[0])} className="scroll-mt-20 text-lg font-semibold mt-4 mb-2 text-[var(--text)]" {...props} />,
+                  h6: ({ node, ...props }: any) => <h6 id={getTitleSlug(props.children?.[0])} className="scroll-mt-20 text-base font-semibold mt-4 mb-2 text-[var(--text)]" {...props} />,
+                  p: ({ node, ...props }: any) => <p className="mb-4 text-[var(--text-secondary)]" style={{ lineHeight: '1.7', fontWeight: 400 }} {...props} />,
+                  ul: ({ node, ...props }: any) => <ul className="mb-4 text-[var(--text-secondary)]" style={{ paddingLeft: '24px' }} {...props} />,
+                  ol: ({ node, ...props }: any) => <ol className="mb-4 text-[var(--text-secondary)]" style={{ paddingLeft: '24px' }} {...props} />,
+                  li: ({ node, ...props }: any) => <li className="mb-2 text-[var(--text-secondary)]" {...props} />,
+                  a: ({ node, ...props }: any) => (
+                    <a className="text-[var(--purple)] hover:underline" {...props} />
+                  ),
+                }}
+              >
+                {body}
+              </ReactMarkdown>
+            </div>
           </div>
 
           {/* Navigation Footer */}
           <NavigationFooter prev={prev} next={next} />
-        </div>
+        </main>
+
+        {/* Table of Contents - Hidden below 1200px to match mockup */}
+        {toc.length > 0 && (
+          <aside className="hidden xl:block">
+            <TableOfContents toc={toc} />
+          </aside>
+        )}
       </div>
     </div>
   );
@@ -206,7 +209,7 @@ export async function generateStaticParams() {
     return files;
   }
 
-  const docsPath = join(process.cwd(), 'docs/examples');
+  const docsPath = join(process.cwd(), EMBERDOCS_CONTENT_DIR);
   const files = getFiles(docsPath);
 
   return files.map(slug => ({

@@ -19,14 +19,47 @@ cd emberdocs
 # Install dependencies
 npm install
 
-# Set up environment variables
+# Set up environment variables (optional)
 cp .env.example .env.local
+
+# Build search index
+npm run build:search
 
 # Run development server
 npm run dev
 ```
 
 Visit `http://localhost:3000` to see your documentation site.
+
+### Custom Documentation Content Directory
+
+By default, EmberDocs uses `docs/examples/` for documentation files. You can customize this by setting `EMBERDOCS_CONTENT_DIR` in `.env.local`:
+
+```bash
+# In .env.local
+EMBERDOCS_CONTENT_DIR=docs/content  # Files stored in docs/content/ folder
+```
+
+After changing the directory, rebuild the search index:
+```bash
+npm run build:search
+```
+
+### Custom Documentation Base Route
+
+By default, documentation pages are served at `/docs/*`. You can change this URL prefix by setting `EMBERDOCS_BASE_ROUTE` in `.env.local`:
+
+```bash
+# In .env.local
+EMBERDOCS_BASE_ROUTE=/documentation  # URLs: /documentation/getting-started/intro
+EMBERDOCS_BASE_ROUTE=/help           # URLs: /help/getting-started/intro
+```
+
+**Example:** Use different directory and URL:
+```bash
+EMBERDOCS_CONTENT_DIR=content              # Files in content/ folder
+EMBERDOCS_BASE_ROUTE=/documentation        # URLs at /documentation/*
+```
 
 ---
 

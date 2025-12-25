@@ -37,18 +37,19 @@ export function CodeBlock({ code, language }: CodeBlockProps): JSX.Element {
   };
 
   return (
-    <div className="relative my-6 rounded-lg overflow-hidden border border-[var(--border)]">
-      <div className="flex items-center justify-between px-4 py-2 bg-[var(--surface)] border-b border-[var(--border)]">
-        <span className="text-xs font-mono text-[var(--muted)] uppercase">{language}</span>
+    <div className="my-6 rounded-[8px] overflow-hidden border border-[var(--border)] bg-[var(--code-bg)]">
+      <div className="flex items-center justify-between bg-[rgba(0,0,0,0.2)] border-b border-[var(--border)]" style={{ padding: '12px 16px' }}>
+        <span className="text-xs font-code text-[var(--text-tertiary)]">{language}</span>
         <button
           onClick={copyCode}
-          className="text-xs px-3 py-1 rounded hover:bg-[var(--bg)] transition-colors text-[var(--text)]"
+          className="text-xs rounded border border-[var(--border)] bg-transparent text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text)] transition-all cursor-pointer"
+          style={{ padding: '4px 12px' }}
           aria-label="Copy code to clipboard"
         >
-          {copied ? '✓ Copied' : 'Copy'}
+          {copied ? 'Copied' : 'Copy'}
         </button>
       </div>
-      <pre className="overflow-x-auto p-4 bg-[#2d2d2d] m-0">
+      <pre className="overflow-x-auto m-0 font-code text-sm" style={{ padding: '16px', lineHeight: '1.6' }}>
         <code ref={codeRef} className={`language-${language}`}>
           {code}
         </code>

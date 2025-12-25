@@ -23,16 +23,16 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="flex flex-col min-h-screen">
+      <body className="flex flex-col min-h-screen bg-[var(--bg)] text-[var(--text)]">
         <Header />
 
-        <main className="flex-1 container mx-auto px-4 py-8">
+        <main className="flex-1">
           {children}
         </main>
 
-        <footer className="border-t border-[var(--border)] mt-20 bg-[var(--surface)]">
-          <div className="container mx-auto px-4 py-8 text-sm text-[var(--muted)] text-center">
-            EmberDocs v0.0.0 • Built with Next.js, TypeScript, and Tailwind CSS
+        <footer className="border-t border-[var(--border)] py-15 text-center">
+          <div className="max-w-[1280px] mx-auto px-8">
+            <p className="text-[var(--text-secondary)]">EmberDocs - Free self-hosted documentation framework</p>
           </div>
         </footer>
 

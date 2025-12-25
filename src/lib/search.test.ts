@@ -100,9 +100,12 @@ This comprehensive guide covers all available React and ReactDOM APIs.`
     it('should build search index from documents', async () => {
       const result = await buildSearchIndex(testDir);
 
-      expect(result.index).toBeDefined();
+      // Index is undefined because FlexSearch is built client-side
+      expect(result.index).toBeUndefined();
       expect(result.documents).toBeDefined();
       expect(Object.keys(result.documents).length).toBeGreaterThan(0);
+      expect(result.metadata).toBeDefined();
+      expect(result.metadata.documentCount).toBeGreaterThan(0);
     });
 
     it('should create SearchDocument entries for each markdown file', async () => {
@@ -340,7 +343,10 @@ This is a document without a title in frontmatter.`
       const serialized = serializeIndex(result);
       const parsed = JSON.parse(serialized) as SerializedSearchIndex;
 
-      expect(parsed.index).toBeDefined();
+      // Index is undefined because FlexSearch is built client-side
+      expect(parsed.index).toBeUndefined();
+      expect(parsed.documents).toBeDefined();
+      expect(parsed.metadata).toBeDefined();
     });
   });
 
@@ -350,8 +356,11 @@ This is a document without a title in frontmatter.`
       const serialized = serializeIndex(built);
       const deserialized = deserializeIndex(serialized);
 
-      expect(deserialized.index).toBeDefined();
+      // Index is undefined because FlexSearch is built client-side
+      expect(deserialized.index).toBeUndefined();
       expect(deserialized.documents).toBeDefined();
+      expect(deserialized.metadata).toBeDefined();
+      expect(deserialized.metadata.documentCount).toBeGreaterThan(0);
     });
 
     it('should restore search functionality after deserialize', async () => {
@@ -359,6 +368,7 @@ This is a document without a title in frontmatter.`
       const serialized = serializeIndex(built);
       const deserialized = deserializeIndex(serialized);
 
+      // Index is undefined, but querySearchIndex uses simpleFallbackSearch which works with just documents
       const results = querySearchIndex(deserialized.index, deserialized.documents, 'React');
 
       expect(results.length).toBeGreaterThan(0);

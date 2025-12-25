@@ -1,99 +1,157 @@
 import Link from 'next/link';
+import { EMBERDOCS_BASE_ROUTE } from '@/lib/config';
 
-const featureList = [
-  {
-    title: 'Git-native docs',
-    detail: 'Version routes from git tags with zero manual config.',
-    icon: '🏷️'
-  },
-  {
-    title: 'Instant search',
-    detail: 'Client-side search with ⌘K launcher and fast ranking.',
-    icon: '⚡'
-  },
-  {
-    title: 'DX-first',
-    detail: 'Next.js, TypeScript, Tailwind, and sensible defaults.',
-    icon: '🛠️'
-  }
+const stats = [
+  { number: '<50ms', label: 'Search latency' },
+  { number: '30s', label: 'Setup time' },
+  { number: '100%', label: 'Free OSS' },
+];
+
+const techStack = [
+  { name: 'Next.js 14', description: 'App Router, Edge Functions' },
+  { name: 'TypeScript', description: 'Full type safety' },
+  { name: 'FlexSearch', description: 'Client-side, <50ms' },
+  { name: 'Tailwind CSS', description: 'Utility-first styling' },
 ];
 
 export default function HomePage() {
   return (
-    <main className="page">
+    <main className="min-h-screen">
       {/* Hero Section */}
-      <div className="flex flex-col items-center text-center mb-16">
-        <div className="pill mb-4">EmberDocs • Modern Documentation Framework</div>
-        <h1 className="text-5xl sm:text-6xl font-bold mb-6 text-[var(--text)] bg-gradient-to-r from-[var(--accent)] to-[var(--accent-secondary)] bg-clip-text text-transparent">
-          EmberDocs
-        </h1>
-        <p className="text-xl text-[var(--muted)] mb-8 max-w-2xl">
-          Beautiful, fast documentation with git-native versioning, instant search, and
-          developer-focused design. Built for teams who ship.
+      <section className="py-[100px] max-w-[1280px] mx-auto px-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-[60px] items-center">
+          {/* Hero Content */}
+          <div>
+            <h1 className="text-[48px] font-bold tracking-[-0.02em] mb-5" style={{ lineHeight: '1.2' }}>
+              Build docs that<br/>
+              <span className="bg-gradient-to-br from-[var(--purple)] to-[var(--amber)] bg-clip-text text-transparent">
+                developers actually use
+              </span>
+            </h1>
+            <p className="text-lg text-[var(--text-secondary)] mb-8" style={{ lineHeight: '1.6' }}>
+              Zero-config documentation framework for indie developers. Beautiful, fast, and maintainable. Deploy in 30 seconds, customize when you need to.
+            </p>
+            <Link
+              href={`${EMBERDOCS_BASE_ROUTE}/getting-started/introduction` as any}
+              className="inline-block px-6 py-3 bg-[var(--purple)] text-white rounded-[8px] font-semibold hover:translate-y-[-1px] hover:shadow-[0_4px_12px_rgba(139,92,246,0.4)] transition-all duration-200 text-base"
+            >
+              npx emberdocs init →
+            </Link>
+            {/* Stats */}
+            <div className="flex gap-8 mt-10">
+              {stats.map((stat, idx) => (
+                <div key={idx} className="border-l-2 border-[var(--purple)] pl-4">
+                  <div className="text-[32px] font-bold text-[var(--purple)] block">
+                    {stat.number}
+                  </div>
+                  <div className="text-sm text-[var(--text-secondary)]">
+                    {stat.label}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Terminal Demo */}
+          <div className="bg-[var(--terminal-bg)] border border-[var(--border)] rounded-[12px] overflow-hidden shadow-[0_20px_25px_-5px_rgba(0,0,0,0.3)]">
+            <div className="bg-[var(--terminal-header)] px-4 py-3 border-b border-[var(--border)] flex items-center gap-2">
+              <div className="w-3 h-3 rounded-full bg-[var(--error)]" />
+              <div className="w-3 h-3 rounded-full bg-[var(--amber)]" />
+              <div className="w-3 h-3 rounded-full bg-[var(--success)]" />
+            </div>
+            <div className="p-6 font-code text-sm" style={{ lineHeight: '1.8' }}>
+              <div className="mb-2">
+                <span className="text-[var(--success)]">$</span>{' '}
+                <span className="text-[var(--amber)]">npx emberdocs init</span> my-docs
+              </div>
+              <div className="text-[var(--text-tertiary)] mb-2">Creating EmberDocs project...</div>
+              <div className="text-[var(--success)] mb-2">✓ Created docs/ directory</div>
+              <div className="text-[var(--success)] mb-2">✓ Generated example pages</div>
+              <div className="text-[var(--success)] mb-2">✓ Installed dependencies</div>
+              <div className="text-[var(--success)] mb-2">✓ Ready to go!</div>
+              <div className="mb-2"><br/></div>
+              <div className="mb-2">
+                <span className="text-[var(--success)]">$</span>{' '}
+                <span className="text-[var(--amber)]">cd</span> my-docs &&{' '}
+                <span className="text-[var(--amber)]">npm run</span> dev
+              </div>
+              <div className="text-[var(--text-tertiary)] mb-2">Starting development server...</div>
+              <div className="text-[var(--success)]">✓ Server running at http://localhost:3000</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Features Section */}
+      <section className="py-20 max-w-[1280px] mx-auto px-8">
+        <h2 className="text-center text-[36px] font-bold mb-4">Built for developers</h2>
+        <p className="text-center text-lg text-[var(--text-secondary)] mb-15">
+          Modern stack, zero complexity
         </p>
 
-        {/* CTA Buttons */}
-        <div className="flex flex-col sm:flex-row gap-4 mb-12">
-          <Link
-            href="/docs/getting-started/introduction"
-            className="px-8 py-3 bg-[var(--accent)] text-white rounded-lg font-medium hover:opacity-90 transition-opacity"
-          >
-            View Documentation →
-          </Link>
-          <Link
-            href="https://github.com/sturdy-barnacle/emberdocs"
-            className="px-8 py-3 border border-[var(--border)] rounded-lg font-medium hover:bg-[var(--surface)] transition-colors"
-          >
-            View on GitHub
-          </Link>
+        {/* Tech Stack */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-15">
+          {techStack.map((tech, idx) => (
+            <div
+              key={idx}
+              className="bg-[var(--surface)] border border-[var(--border)] rounded-[8px] p-5 text-center"
+            >
+              <h4 className="text-base font-semibold mb-2">{tech.name}</h4>
+              <p className="text-sm text-[var(--text-secondary)]">{tech.description}</p>
+            </div>
+          ))}
         </div>
-      </div>
+      </section>
 
-      {/* Features Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-        {featureList.map((item) => (
-          <div key={item.title} className="card hover:shadow-lg transition-shadow">
-            <div className="text-3xl mb-3">{item.icon}</div>
-            <h3 className="text-lg font-semibold mb-2 text-[var(--text)]">{item.title}</h3>
-            <p className="text-[var(--muted)] text-sm">{item.detail}</p>
-          </div>
-        ))}
-      </div>
+      {/* Comparison Section */}
+      <section className="py-20 bg-[var(--surface)]">
+        <div className="max-w-[1280px] mx-auto px-8">
+          <h2 className="text-center text-[36px] font-bold mb-15">Why EmberDocs?</h2>
 
-      {/* Quick Start Section */}
-      <section className="card">
-        <h2 className="text-2xl font-bold mb-4 text-[var(--text)]">Quick Start</h2>
-        <ol className="space-y-3 mb-6 pl-5 list-decimal">
-          <li className="text-[var(--text)]">
-            Install dependencies: <code className="bg-[var(--surface)] px-2 py-1 rounded text-sm">npm install</code>
-          </li>
-          <li className="text-[var(--text)]">
-            Start dev server: <code className="bg-[var(--surface)] px-2 py-1 rounded text-sm">npm run dev</code>
-          </li>
-          <li className="text-[var(--text)]">
-            Browse to{' '}
-            <Link href="/docs/getting-started/introduction" className="text-[var(--accent)] hover:underline">
-              /docs
-            </Link>{' '}
-            to explore the documentation
-          </li>
-        </ol>
+          <div className="max-w-[900px] mx-auto bg-[var(--bg)] border border-[var(--border)] rounded-[12px] overflow-hidden">
+            {/* Table Header */}
+            <div className="grid grid-cols-[2fr_1fr_1fr_1fr] bg-[#1A1F2E] border-b border-[var(--border)]">
+              <div className="px-5 py-4 text-base font-semibold">Feature</div>
+              <div className="px-5 py-4 text-base font-semibold border-l border-[var(--border)]">EmberDocs</div>
+              <div className="px-5 py-4 text-base font-semibold border-l border-[var(--border)]">Docusaurus</div>
+              <div className="px-5 py-4 text-base font-semibold border-l border-[var(--border)]">GitBook</div>
+            </div>
 
-        <div className="pt-4 border-t border-[var(--border)]">
-          <p className="text-sm text-[var(--muted)] mb-3">Learn more:</p>
-          <div className="flex flex-wrap gap-4 text-sm">
-            <Link href="/docs/getting-started/introduction" className="text-[var(--accent)] hover:underline">
-              Getting Started
-            </Link>
-            <Link href="https://nextjs.org/docs" className="text-[var(--accent)] hover:underline">
-              Next.js Docs
-            </Link>
-            <Link href="https://tailwindcss.com/docs" className="text-[var(--accent)] hover:underline">
-              Tailwind CSS
-            </Link>
-            <Link href="https://github.com/sturdy-barnacle/emberdocs/tree/main/docs" className="text-[var(--accent)] hover:underline">
-              Project Docs
-            </Link>
+            {/* Table Rows */}
+            <div className="grid grid-cols-[2fr_1fr_1fr_1fr] border-b border-[var(--border)]">
+              <div className="px-5 py-4">Setup time</div>
+              <div className="px-5 py-4 border-l border-[var(--border)]">30 seconds</div>
+              <div className="px-5 py-4 border-l border-[var(--border)]">15 minutes</div>
+              <div className="px-5 py-4 border-l border-[var(--border)]">5 minutes</div>
+            </div>
+
+            <div className="grid grid-cols-[2fr_1fr_1fr_1fr] border-b border-[var(--border)]">
+              <div className="px-5 py-4">Zero config</div>
+              <div className="px-5 py-4 border-l border-[var(--border)] text-[var(--success)] font-semibold">✓</div>
+              <div className="px-5 py-4 border-l border-[var(--border)] text-[var(--error)]">✗</div>
+              <div className="px-5 py-4 border-l border-[var(--border)]">Partial</div>
+            </div>
+
+            <div className="grid grid-cols-[2fr_1fr_1fr_1fr] border-b border-[var(--border)]">
+              <div className="px-5 py-4">Self-hosted (free)</div>
+              <div className="px-5 py-4 border-l border-[var(--border)] text-[var(--success)] font-semibold">✓</div>
+              <div className="px-5 py-4 border-l border-[var(--border)] text-[var(--success)] font-semibold">✓</div>
+              <div className="px-5 py-4 border-l border-[var(--border)] text-[var(--error)]">✗</div>
+            </div>
+
+            <div className="grid grid-cols-[2fr_1fr_1fr_1fr] border-b border-[var(--border)]">
+              <div className="px-5 py-4">Privacy-first</div>
+              <div className="px-5 py-4 border-l border-[var(--border)] text-[var(--success)] font-semibold">✓</div>
+              <div className="px-5 py-4 border-l border-[var(--border)] text-[var(--error)]">✗</div>
+              <div className="px-5 py-4 border-l border-[var(--border)] text-[var(--error)]">✗</div>
+            </div>
+
+            <div className="grid grid-cols-[2fr_1fr_1fr_1fr]">
+              <div className="px-5 py-4">Drop-in integration</div>
+              <div className="px-5 py-4 border-l border-[var(--border)] text-[var(--success)] font-semibold">✓</div>
+              <div className="px-5 py-4 border-l border-[var(--border)] text-[var(--error)]">✗</div>
+              <div className="px-5 py-4 border-l border-[var(--border)] text-[var(--error)]">✗</div>
+            </div>
           </div>
         </div>
       </section>

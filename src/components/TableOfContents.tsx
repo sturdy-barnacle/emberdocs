@@ -34,18 +34,26 @@ export function TableOfContents({ toc }: TableOfContentsProps): JSX.Element {
   };
 
   return (
-    <nav className="sticky top-20" aria-label="Table of contents">
-      <h4 className="text-sm font-semibold mb-4 text-[var(--text)]">On this page</h4>
-      <ul className="space-y-2">
+    <nav className="sticky top-16 h-[calc(100vh-64px)] overflow-y-auto" style={{ padding: '48px 24px' }} aria-label="Table of contents">
+      <div className="text-xs font-semibold text-[var(--text-tertiary)] uppercase tracking-wider mb-3" style={{ letterSpacing: '0.05em' }}>
+        On This Page
+      </div>
+      <ul className="list-none">
         {toc.map((item) => (
-          <li key={item.slug}>
+          <li key={item.slug} className="mb-2">
             <button
               onClick={() => scrollToHeading(item.slug)}
               className={`
-                text-sm text-left w-full transition-colors
-                ${activeId === item.slug ? 'text-[var(--accent)] font-medium' : 'text-[var(--muted)] hover:text-[var(--text)]'}
+                text-[13px] text-left w-full transition-colors
+                ${activeId === item.slug
+                  ? 'text-[var(--purple)] font-medium'
+                  : 'text-[var(--text-tertiary)] hover:text-[var(--purple)]'
+                }
               `}
-              style={{ paddingLeft: `${(item.level - 1) * 0.75}rem` }}
+              style={{ 
+                paddingLeft: item.level > 1 ? '12px' : '0',
+                lineHeight: '1.4',
+              }}
               aria-current={activeId === item.slug ? 'location' : undefined}
               title={item.title}
             >

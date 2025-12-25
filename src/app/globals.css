@@ -3,26 +3,104 @@
 @tailwind utilities;
 
 :root {
-  /* Light mode (default) */
-  --bg: #FFFFFF;
-  --surface: #F9FAFB;
-  --text: #111827;
-  --muted: #6B7280;
-  --accent: #8B5CF6;
-  --accent-secondary: #F59E0B;
-  --border: #E5E7EB;
-  --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  /* Brand Colors */
+  --ed-purple: #8B5CF6;
+  --ed-amber: #F59E0B;
+  --ed-deep-purple: #6D28D9;
+  --ed-light-purple: #C4B5FD;
+
+  /* Dark Theme (default, matching mockups) */
+  --ed-bg: #0F172A;
+  --ed-surface: #1E293B;
+  --ed-surface-hover: #334155;
+  --ed-border: #334155;
+  --ed-text: #F1F5F9;
+  --ed-text-secondary: #CBD5E1;
+  --ed-text-tertiary: #94A3B8;
+  --ed-code-bg: #1E293B;
+
+  /* Semantic Colors */
+  --ed-success: #10B981;
+  --ed-error: #EF4444;
+  --ed-info: #3B82F6;
+
+  /* Spacing (8px base scale) */
+  --ed-space-1: 4px;
+  --ed-space-2: 8px;
+  --ed-space-3: 12px;
+  --ed-space-4: 16px;
+  --ed-space-5: 20px;
+  --ed-space-6: 24px;
+  --ed-space-8: 32px;
+  --ed-space-10: 40px;
+  --ed-space-12: 48px;
+  --ed-space-16: 64px;
+
+  /* Border Radius */
+  --ed-radius-sm: 4px;
+  --ed-radius: 8px;
+  --ed-radius-md: 12px;
+  --ed-radius-lg: 16px;
+  --ed-radius-xl: 24px;
+
+  /* Typography */
+  --ed-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --ed-font-mono: 'JetBrains Mono', monospace;
+
+  /* Shadows */
+  --ed-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --ed-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  --ed-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --ed-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --ed-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+
+  /* Terminal Colors (for landing page demo) */
+  --ed-terminal-bg: #0A0F1E;
+  --ed-terminal-header: #1A1F2E;
+
+  /* Legacy aliases for backward compatibility (to be removed in Phase 5) */
+  --purple: var(--ed-purple);
+  --amber: var(--ed-amber);
+  --bg: var(--ed-bg);
+  --surface: var(--ed-surface);
+  --surface-hover: var(--ed-surface-hover);
+  --border: var(--ed-border);
+  --text: var(--ed-text);
+  --text-secondary: var(--ed-text-secondary);
+  --text-tertiary: var(--ed-text-tertiary);
+  --code-bg: var(--ed-code-bg);
+  --success: var(--ed-success);
+  --error: var(--ed-error);
+  --info: var(--ed-info);
+  --terminal-bg: var(--ed-terminal-bg);
+  --terminal-header: var(--ed-terminal-header);
+  --accent: var(--purple);
+  --accent-secondary: var(--amber);
+  --muted: var(--text-tertiary);
+  --shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
 }
 
-[data-theme='dark'] {
-  --bg: #0F172A;
-  --surface: #1E293B;
-  --text: #F1F5F9;
-  --muted: #94A3B8;
-  --accent: #8B5CF6;
-  --accent-secondary: #F59E0B;
-  --border: #334155;
-  --shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+[data-theme='light'] {
+  --ed-bg: #FFFFFF;
+  --ed-surface: #F9FAFB;
+  --ed-surface-hover: #F3F4F6;
+  --ed-border: #E5E7EB;
+  --ed-text: #111827;
+  --ed-text-secondary: #4B5563;
+  --ed-text-tertiary: #6B7280;
+  --ed-code-bg: #F9FAFB;
+  --ed-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+
+  /* Legacy aliases */
+  --bg: var(--ed-bg);
+  --surface: var(--ed-surface);
+  --surface-hover: var(--ed-surface-hover);
+  --border: var(--ed-border);
+  --text: var(--ed-text);
+  --text-secondary: var(--ed-text-secondary);
+  --text-tertiary: var(--ed-text-tertiary);
+  --code-bg: var(--ed-code-bg);
+  --shadow: var(--ed-shadow);
 }
 
 * {
@@ -30,16 +108,37 @@
 }
 
 html {
-  color-scheme: light dark;
+  color-scheme: dark;
+}
+
+/* Default to dark theme (matching mockups) */
+html:not([data-theme]) {
+  color-scheme: dark;
 }
 
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font-sans, 'Inter', system-ui, -apple-system, sans-serif);
+  font-family: var(--ed-font-sans);
+  font-size: 16px;
+  font-weight: 400;
   min-height: 100vh;
+  line-height: 1.5;
+  letter-spacing: 0;
   transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--ed-font-sans);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+code, pre, .font-code {
+  font-family: var(--ed-font-mono);
+  font-weight: 400;
 }
 
 a {
@@ -67,9 +166,16 @@ a {
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 18px 20px;
-  box-shadow: var(--shadow);
+  border-radius: var(--ed-radius-md);
+  padding: 24px;
+  box-shadow: var(--ed-shadow);
+  transition: all 0.2s ease-out;
+}
+
+.card:hover {
+  border-color: var(--ed-purple);
+  box-shadow: var(--ed-shadow-md);
+  transform: translateY(-2px);
 }
 
 .grid {
@@ -85,4 +191,25 @@ a {
 
 .muted {
   color: var(--muted);
+}
+
+/* Responsive breakpoints matching mockup */
+.content-area {
+  padding: 48px 64px;
+}
+
+@media (max-width: 768px) {
+  /* Mobile styles - reduce padding */
+  .content-area {
+    padding: 24px !important;
+  }
+}
+
+/* Font Utility Classes */
+.font-code {
+  font-family: var(--ed-font-mono);
+}
+
+.font-ui {
+  font-family: var(--ed-font-sans);
 }
