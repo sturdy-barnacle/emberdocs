@@ -112,11 +112,9 @@ export default async function DocPage({ params }: PageProps) {
             )}
           </div>
 
-          <div className="prose prose-invert max-w-none">
-            <div className="text-[var(--text-secondary)] leading-relaxed">
-              <ReactMarkdown
-                remarkPlugins={[remarkGfm]}
-                components={{
+          <ReactMarkdown
+            remarkPlugins={[remarkGfm]}
+            components={{
                   code({ node, inline, className, children, ...props }: any) {
                     const match = /language-(\w+)/.exec(className || '');
                     const language = match ? match[1] : 'text';
@@ -147,13 +145,11 @@ export default async function DocPage({ params }: PageProps) {
                   ul: ({ node, ...props }: any) => <ul {...props} />,
                   ol: ({ node, ...props }: any) => <ol {...props} />,
                   li: ({ node, ...props }: any) => <li {...props} />,
-                  a: ({ node, ...props }: any) => <a {...props} />,
-                }}
-              >
-                {body}
-              </ReactMarkdown>
-            </div>
-          </div>
+              a: ({ node, ...props }: any) => <a {...props} />,
+            }}
+          >
+            {body}
+          </ReactMarkdown>
 
           {/* Navigation Footer */}
           <NavigationFooter prev={prev} next={next} />
