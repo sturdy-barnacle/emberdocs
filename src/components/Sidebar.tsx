@@ -64,14 +64,7 @@ export function Sidebar({ items }: SidebarProps): JSX.Element {
         {isFolder ? (
           <button
             onClick={() => toggleFolder(node.id)}
-            className={`
-              w-full text-left transition-all flex items-center gap-2 leading-[1.5]
-              ${isCurrentlyActive
-                ? 'text-[var(--purple)] bg-[rgba(139,92,246,0.1)] border-l-2 border-[var(--purple)] font-medium'
-                : 'text-[var(--text-tertiary)] hover:text-[var(--text)] hover:bg-[rgba(139,92,246,0.1)]'
-              }
-            `}
-            style={{ paddingLeft: level > 0 ? `${24 + level * 16}px` : '24px', paddingRight: '24px', paddingTop: '8px', paddingBottom: '8px', fontSize: '14px' }}
+            className={`sidebar-link ${isCurrentlyActive ? 'active' : ''} ${level > 0 ? 'nested' : ''} flex items-center gap-2 w-full`}
           >
             <span className="inline-block w-4">
               {node.children && node.children.length > 0 && (
@@ -90,20 +83,7 @@ export function Sidebar({ items }: SidebarProps): JSX.Element {
         ) : (
           <Link
             href={`${EMBERDOCS_BASE_ROUTE}${node.path}` as any}
-            className={`
-              block transition-all border-l-2 leading-[1.5]
-              ${isCurrentlyActive
-                ? 'text-[var(--purple)] bg-[rgba(139,92,246,0.1)] border-[var(--purple)] font-medium'
-                : 'text-[var(--text-tertiary)] border-transparent hover:text-[var(--text)] hover:bg-[rgba(139,92,246,0.1)]'
-              }
-            `}
-            style={{ 
-              paddingLeft: level > 0 ? `${40 + level * 16}px` : '24px',
-              paddingRight: '24px',
-              paddingTop: '8px',
-              paddingBottom: '8px',
-              fontSize: level > 0 ? '13px' : '14px',
-            }}
+            className={`sidebar-link ${isCurrentlyActive ? 'active' : ''} ${level > 0 ? 'nested' : ''}`}
           >
             {node.title}
           </Link>
@@ -121,18 +101,12 @@ export function Sidebar({ items }: SidebarProps): JSX.Element {
   const renderSection = (node: NavigationNode): JSX.Element => {
     if (node.type === 'folder' && node.children && node.children.length > 0) {
       return (
-        <div key={node.id} className="mb-6">
-          <div className="text-[12px] font-semibold text-[var(--text-tertiary)] uppercase tracking-wider px-6 mb-2" style={{ letterSpacing: '0.05em' }}>
+        <div key={node.id} className="sidebar-section">
+          <div className="sidebar-title">
             {node.title}
           </div>
           <nav>
-            <ul className="list-none">
-              {node.children.map((child) => (
-                <li key={child.id} className="mb-0.5">
-                  {renderNode(child)}
-                </li>
-              ))}
-            </ul>
+            {node.children.map((child) => renderNode(child))}
           </nav>
         </div>
       );
@@ -141,20 +115,8 @@ export function Sidebar({ items }: SidebarProps): JSX.Element {
   };
 
   return (
-    <aside className="hidden lg:block bg-[var(--surface)] border-r border-[var(--border)] overflow-y-auto sticky w-[280px]">
-      <div
-        style={{
-          position: 'sticky',
-          top: '64px',
-          height: 'calc(100vh - 64px)',
-          paddingTop: '24px',
-          paddingBottom: '24px',
-        }}
-      >
-        <div className="space-y-6">
-          {items.map((node) => renderSection(node))}
-        </div>
-      </div>
+    <aside className="docs-sidebar">
+      {items.map((node) => renderSection(node))}
     </aside>
   );
 }
