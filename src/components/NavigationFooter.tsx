@@ -13,17 +13,16 @@ export function NavigationFooter({ prev, next }: NavigationFooterProps): JSX.Ele
   }
 
   return (
-    <nav className="mt-16 pt-8 border-t border-[var(--border)] grid grid-cols-2 gap-4">
+    <nav className="nav-footer">
       {prev ? (
         <Link
           href={`${EMBERDOCS_BASE_ROUTE}${prev.path}` as any}
-          className="group rounded-lg border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--purple)] hover:bg-[var(--surface-hover)] transition-all no-underline"
-          style={{ padding: '20px' }}
+          className="nav-card prev"
         >
-          <div className="text-xs font-medium text-[var(--text-tertiary)] mb-1">
+          <div className="nav-card-label">
             ← Previous
           </div>
-          <div className="text-base font-semibold text-[var(--text)]">
+          <div className="nav-card-title">
             {prev.title}
           </div>
         </Link>
@@ -34,13 +33,12 @@ export function NavigationFooter({ prev, next }: NavigationFooterProps): JSX.Ele
       {next && (
         <Link
           href={`${EMBERDOCS_BASE_ROUTE}${next.path}` as any}
-          className="group rounded-lg border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--purple)] hover:bg-[var(--surface-hover)] transition-all text-right no-underline"
-          style={{ padding: '20px' }}
+          className="nav-card next"
         >
-          <div className="text-xs font-medium text-[var(--text-tertiary)] mb-1">
+          <div className="nav-card-label">
             Next →
           </div>
-          <div className="text-base font-semibold text-[var(--text)]">
+          <div className="nav-card-title">
             {next.title}
           </div>
         </Link>

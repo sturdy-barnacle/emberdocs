@@ -1,5 +1,6 @@
 import { Header } from '@/components/Header';
 import { SearchPalette } from '@/components/SearchPalette';
+import './docs.css';
 
 export default function DocsLayout({
   children
@@ -9,7 +10,9 @@ export default function DocsLayout({
   return (
     <>
       <Header />
-      {children}
+      <div className="docs-layout">
+        {children}
+      </div>
       <SearchPalette />
     </>
   );

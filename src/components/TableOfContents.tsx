@@ -34,26 +34,16 @@ export function TableOfContents({ toc }: TableOfContentsProps): JSX.Element {
   };
 
   return (
-    <nav className="sticky top-16 h-[calc(100vh-64px)] overflow-y-auto" style={{ padding: '48px 24px' }} aria-label="Table of contents">
-      <div className="text-xs font-semibold text-[var(--text-tertiary)] uppercase tracking-wider mb-3" style={{ letterSpacing: '0.05em' }}>
+    <div className="docs-toc">
+      <div className="toc-title">
         On This Page
       </div>
-      <ul className="list-none">
+      <ul className="toc-nav">
         {toc.map((item) => (
-          <li key={item.slug} className="mb-2">
+          <li key={item.slug}>
             <button
               onClick={() => scrollToHeading(item.slug)}
-              className={`
-                text-[13px] text-left w-full transition-colors
-                ${activeId === item.slug
-                  ? 'text-[var(--purple)] font-medium'
-                  : 'text-[var(--text-tertiary)] hover:text-[var(--purple)]'
-                }
-              `}
-              style={{ 
-                paddingLeft: item.level > 1 ? '12px' : '0',
-                lineHeight: '1.4',
-              }}
+              className={`toc-link ${activeId === item.slug ? 'active' : ''} ${item.level === 2 ? 'level-2' : item.level === 3 ? 'level-3' : ''}`}
               aria-current={activeId === item.slug ? 'location' : undefined}
               title={item.title}
             >
@@ -62,6 +52,6 @@ export function TableOfContents({ toc }: TableOfContentsProps): JSX.Element {
           </li>
         ))}
       </ul>
-    </nav>
+    </div>
   );
 }
