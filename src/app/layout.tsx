@@ -1,11 +1,9 @@
 import './globals.css';
 import type { Metadata } from 'next/types';
-import { Header } from '@/components/Header';
-import { SearchPalette } from '@/components/SearchPalette';
 
 export const metadata: Metadata = {
-  title: 'EmberDocs',
-  description: 'Modern documentation framework with Git-native versioning and instant search.'
+  title: 'EmberDocs - Build docs that developers actually use',
+  description: 'Zero-config documentation framework for indie developers. Beautiful, fast, and maintainable.'
 };
 
 export default function RootLayout({
@@ -23,20 +21,8 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="flex flex-col min-h-screen bg-[var(--bg)] text-[var(--text)]">
-        <Header />
-
-        <main className="flex-1">
-          {children}
-        </main>
-
-        <footer className="border-t border-[var(--border)] py-15 text-center">
-          <div className="max-w-[1280px] mx-auto px-8">
-            <p className="text-[var(--text-secondary)]">EmberDocs - Free self-hosted documentation framework</p>
-          </div>
-        </footer>
-
-        <SearchPalette />
+      <body>
+        {children}
       </body>
     </html>
   );

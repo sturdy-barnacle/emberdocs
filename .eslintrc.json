@@ -1,5 +1,5 @@
 {
-  "extends": ["next/core-web-vitals"],
+  "extends": ["next/core-web-vitals", "next/typescript"],
   "parserOptions": {
     "ecmaVersion": 2020,
     "sourceType": "module"
@@ -10,5 +10,15 @@
     "node": true,
     "jest": true
   },
-  "rules": {}
+  "rules": {},
+  "ignorePatterns": [
+    "node_modules/",
+    ".next/",
+    "out/",
+    "build/",
+    "dist/",
+    "coverage/",
+    "*.config.js",
+    "*.config.mjs"
+  ]
 }
