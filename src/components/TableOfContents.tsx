@@ -34,24 +34,24 @@ export function TableOfContents({ toc }: TableOfContentsProps): JSX.Element {
   };
 
   return (
-    <div className="docs-toc">
-      <div className="toc-title">
-        On This Page
-      </div>
-      <ul className="toc-nav">
-        {toc.map((item) => (
-          <li key={item.slug}>
-            <button
-              onClick={() => scrollToHeading(item.slug)}
-              className={`toc-link ${activeId === item.slug ? 'active' : ''} ${item.level === 2 ? 'level-2' : item.level === 3 ? 'level-3' : ''}`}
-              aria-current={activeId === item.slug ? 'location' : undefined}
-              title={item.title}
-            >
-              {item.title}
-            </button>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <aside className="toc">
+      <div className="toc-title">On This Page</div>
+      <nav>
+        <ul className="toc-nav">
+          {toc.map((item) => (
+            <li key={item.slug}>
+              <button
+                onClick={() => scrollToHeading(item.slug)}
+                className={`toc-link ${activeId === item.slug ? 'active' : ''} ${item.level === 2 ? 'level-2' : ''}`}
+                aria-current={activeId === item.slug ? 'location' : undefined}
+                title={item.title}
+              >
+                {item.title}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </aside>
   );
 }
