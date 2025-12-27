@@ -5,14 +5,16 @@
  */
 
 import { execSync } from 'child_process';
-import { readdirSync, statSync } from 'fs';
+import { readdirSync, readFileSync, statSync } from 'fs';
 import { join, relative, sep } from 'path';
 import {
   NavigationNode,
   NavigationStructure,
   BreadcrumbItem,
   Version,
+  DocumentMetadata,
 } from './types';
+import { parseMarkdown } from './content';
 
 /**
  * Discovers markdown documents from a root directory
@@ -59,13 +61,46 @@ export function discoverDocuments(
         const childNodes = discoverDocuments(rootPath, fullPath, id);
         nodes.push(...childNodes);
       } else if (entry.isFile() && entry.name.endsWith('.md')) {
+        // Read frontmatter to extract order and title
+        let order: number | undefined;
+        let frontmatter: DocumentMetadata | undefined;
+        let title = entry.name.replace(/\.md$/, '');
+
+        try {
+          const content = readFileSync(fullPath, 'utf-8');
+          const parsed = parseMarkdown(content, { generateToc: false });
+          order = parsed.frontmatter.order as number | undefined;
+
+          // Use title from frontmatter if available, otherwise use filename
+          if (parsed.frontmatter.title) {
+            title = parsed.frontmatter.title as string;
+          }
+
+          // Store frontmatter if it has useful metadata
+          if (parsed.frontmatter.title || parsed.frontmatter.order !== undefined) {
+            frontmatter = {
+              title,
+              slug: id.replace(/\.md$/, ''),
+              order: order,
+              ...(parsed.frontmatter.author && { author: parsed.frontmatter.author as string }),
+              ...(parsed.frontmatter.date && { date: parsed.frontmatter.date as string }),
+              ...(parsed.frontmatter.tags && { tags: parsed.frontmatter.tags as string[] }),
+              ...(parsed.frontmatter.published !== undefined && { published: parsed.frontmatter.published as boolean }),
+            };
+          }
+        } catch (error) {
+          // If reading fails, continue without order
+          console.warn(`Could not read frontmatter from ${fullPath}:`, error);
+        }
+
         // Create doc node
         const docNode: NavigationNode = {
           id,
-          title: entry.name.replace(/\.md$/, ''),
+          title,
           path: `/${id.replace(/\.md$/, '').replace(/\\/g, '/')}`,
           type: 'doc',
           parentId,
+          frontmatter,
         };
         nodes.push(docNode);
       }
@@ -108,7 +143,7 @@ export function buildNavigationTree(nodes: NavigationNode[]): NavigationStructur
     }
   }
 
-  // Sort children alphabetically within each parent
+  // Sort children: use order field from frontmatter if present, otherwise alphabetical
   const sortChildren = (node: NavigationNode) => {
     if (node.children) {
       node.children.sort((a, b) => {
@@ -116,6 +151,19 @@ export function buildNavigationTree(nodes: NavigationNode[]): NavigationStructur
         if (a.type !== b.type) {
           return a.type === 'folder' ? -1 : 1;
         }
+
+        // Use order field if present (lower numbers come first)
+        const aOrder = a.frontmatter?.order;
+        const bOrder = b.frontmatter?.order;
+
+        if (aOrder !== undefined && bOrder !== undefined) {
+          return aOrder - bOrder;
+        }
+        // If only one has order, prioritize it
+        if (aOrder !== undefined) return -1;
+        if (bOrder !== undefined) return 1;
+
+        // Fall back to alphabetical
         return a.title.localeCompare(b.title);
       });
       node.children.forEach(sortChildren);

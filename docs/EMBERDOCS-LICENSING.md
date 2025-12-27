@@ -279,9 +279,9 @@ npm install @emberdocs/plugin-sdk
 
 This licensing document provides an overview of EmberDocs licensing. For the complete legal license text, see:
 
-- **Core Framework:** [LICENSE-CORE.txt]
-- **Plugin SDK:** [LICENSE-PLUGIN-SDK.txt] (GPLv3)
-- **Terms of Service:** [TERMS.txt]
+- **Core Framework:** [LICENSE](../LICENSE) (in repository root)
+- **Plugin SDK:** [LICENSE-PLUGIN-SDK.txt] (GPLv3) - Coming soon
+- **Terms of Service:** [TERMS.txt] - Coming soon
 
 For licensing questions: legal@emberdocs.com
 

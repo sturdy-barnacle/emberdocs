@@ -1,6 +1,17 @@
+import { redirect } from 'next/navigation';
+import { EMBERDOCS_BASE_ROUTE } from '@/lib/config';
 import './landing.css';
 
+// Check if landing page should be shown (only for framework repo)
+const SHOW_LANDING = process.env.EMBERDOCS_SHOW_LANDING === 'true';
+
 export default function HomePage() {
+  // Default: redirect to docs index (for deployed instances)
+  if (!SHOW_LANDING) {
+    redirect(`${EMBERDOCS_BASE_ROUTE}/index` as any);
+  }
+
+  // Show marketing landing page (only when EMBERDOCS_SHOW_LANDING=true)
   return (
     <>
       <header className="landing-header">

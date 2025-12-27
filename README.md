@@ -31,6 +31,8 @@ npm run dev
 
 Visit `http://localhost:3000` to see your documentation site.
 
+**Note:** By default, the root route (`/`) redirects to your documentation index. To show the EmberDocs framework marketing landing page, set `EMBERDOCS_SHOW_LANDING=true` in `.env.local`.
+
 ### Custom Documentation Content Directory
 
 By default, EmberDocs uses `docs/examples/` for documentation files. You can customize this by setting `EMBERDOCS_CONTENT_DIR` in `.env.local`:

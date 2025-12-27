@@ -1,0 +1,156 @@
+EmberDocs Proprietary License
+
+Copyright (c) 2025 EmberDocs. All rights reserved.
+
+This software and associated documentation files (the "Software") are the
+proprietary property of EmberDocs. The Software is provided to you under the
+terms of this license.
+
+DEFINITIONS
+
+"Software" means the EmberDocs core framework, including all source code,
+documentation, configuration files, and related materials.
+
+"Extensions" means plugins, add-ons, themes, or other software components
+that extend the functionality of the Software but are not part of the core
+framework.
+
+"Author" means EmberDocs and its copyright holders.
+
+"Derivative Work" means any work based upon the Software, including but not
+limited to modifications, enhancements, translations, or adaptations of the
+Software.
+
+GRANTED PERMISSIONS
+
+Subject to the restrictions below, you are granted the following rights:
+
+1. USE: You may use the Software for any purpose, including personal and
+   commercial use, without limitation.
+
+2. INSTALLATION: You may install and run the Software on your own
+   infrastructure, servers, or computing devices that you own or control.
+
+3. VIEWING AND STUDY: You may view, read, and study the source code of the
+   Software for the purposes of understanding how it works, auditing its
+   security, or learning from it.
+
+4. MODIFICATION: You may modify the Software for your own use, including
+   customizing features, fixing bugs, or adapting it to your specific needs,
+   provided such modifications are used only for your own installation and
+   are not distributed to others.
+
+5. EXTENSIONS: You may create Extensions that work with the Software.
+   Extensions may be licensed under any license you choose (including but
+   not limited to GPLv3, MIT, Apache, or proprietary licenses). Extensions
+   may be distributed, sold, or made available to others independently of
+   this license. The licensing of Extensions is separate from and independent
+   of this license.
+
+RESTRICTIONS
+
+You are expressly prohibited from:
+
+1. REDISTRIBUTION: You may not distribute, share, or provide the Software or
+   any portion of it to any third party, whether for free or for a fee.
+
+2. SELLING: You may not sell, rent, lease, or otherwise commercialize the
+   Software or any Derivative Work based on the Software.
+
+3. COMPETING SERVICES: You may not use the Software to create, operate, or
+   provide a competing hosted service, Software-as-a-Service (SaaS) offering,
+   or cloud-based service that competes with any service offered by the
+   Author.
+
+4. DERIVATIVE WORKS FOR DISTRIBUTION: You may not create Derivative Works
+   based on the Software for the purpose of distribution, whether under this
+   license or any other license.
+
+5. FORKING AND REBRANDING: You may not fork the Software, rebrand it, or
+   create alternative versions of the Software for distribution under a
+   different name or brand.
+
+6. INCLUSION IN OTHER SOFTWARE: You may not include the Software or any
+   portion of it in other software distributions, packages, or products.
+
+RESERVED RIGHTS
+
+The Author reserves all rights not expressly granted in this license,
+including but not limited to:
+
+1. COMMERCIAL DISTRIBUTION: The exclusive right to sell, license, or
+   otherwise commercialize the Software.
+
+2. SERVICE OFFERING: The exclusive right to offer the Software as a hosted
+   service, SaaS product, or cloud-based offering.
+
+3. TRADEMARK: All trademark rights in "EmberDocs" and related marks.
+
+4. FUTURE LICENSING: The right to change the license terms for future
+   versions of the Software, with reasonable notice to users.
+
+EXTENSION LICENSING
+
+Extensions are not subject to the restrictions of this license. You may:
+
+- License Extensions under any license you choose
+- Distribute Extensions independently
+- Sell Extensions commercially
+- Keep Extensions proprietary or open source them
+
+The only requirement is that Extensions must not include substantial portions
+of the Software's source code. Extensions should interact with the Software
+through its public APIs and interfaces.
+
+CONTRIBUTIONS
+
+If you contribute code, documentation, or other materials to the Software, you
+grant the Author a perpetual, irrevocable, worldwide, non-exclusive,
+royalty-free license to use, modify, distribute, and sublicense your
+contributions under this license or any other license the Author chooses.
+
+DISCLAIMER OF WARRANTY
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+LIMITATION OF LIABILITY
+
+IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;
+OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
+OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF
+ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+TERMINATION
+
+This license is effective until terminated. Your rights under this license
+will terminate automatically without notice if you fail to comply with any of
+its terms. Upon termination, you must cease all use of the Software and
+destroy all copies in your possession.
+
+GOVERNING LAW
+
+This license shall be governed by and construed in accordance with the laws
+of the jurisdiction in which the Author is located, without regard to its
+conflict of law provisions.
+
+CONTACT
+
+For questions about this license, please contact: legal@emberdocs.com
+
+---
+
+This license is a custom proprietary license. It is not an open source
+license. The Software is source-available, meaning you can view and study the
+source code, but you cannot redistribute it or create competing services.
+
+For information about the Plugin SDK license (GPLv3), see LICENSE-PLUGIN-SDK.
+

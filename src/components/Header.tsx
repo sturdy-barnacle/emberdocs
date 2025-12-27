@@ -30,7 +30,7 @@ export function Header({ showSearch = true }: HeaderProps): JSX.Element {
             Docs
           </Link>
           <a href="/#features" className="nav-link">
-            Examples
+            Features
           </a>
           <a
             href="https://github.com/sturdy-barnacle/emberdocs"

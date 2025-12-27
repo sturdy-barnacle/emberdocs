@@ -17,3 +17,10 @@ export const EMBERDOCS_CONTENT_DIR = process.env.EMBERDOCS_CONTENT_DIR || 'docs/
  */
 export const EMBERDOCS_BASE_ROUTE = process.env.EMBERDOCS_BASE_ROUTE || '/docs';
 
+/**
+ * Whether to show the marketing landing page on the root route
+ * Default: false (root route redirects to documentation index)
+ * Set to 'true' to show the EmberDocs framework marketing landing page
+ */
+export const EMBERDOCS_SHOW_LANDING = process.env.EMBERDOCS_SHOW_LANDING === 'true';
+

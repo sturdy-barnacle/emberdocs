@@ -194,6 +194,7 @@ npm run dev
 - `date` (optional): Publication date
 - `author` (optional): Author name
 - `tags` (optional): Comma-separated tags
+- `order` (optional): Custom sort order in sidebar (lower numbers appear first)
 
 ---
 

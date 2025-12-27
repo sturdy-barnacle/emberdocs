@@ -159,6 +159,74 @@ describe('Navigation Module', () => {
         }
       }
     });
+
+    it('should sort by order field from frontmatter when present', () => {
+      // Create test files with order fields in a subdirectory
+      const orderTestDir = join(__dirname, 'order-test');
+      const orderSubDir = join(orderTestDir, 'ordered-docs');
+      mkdirSync(orderSubDir, { recursive: true });
+
+      try {
+        // Create files with custom order (not alphabetical)
+        writeFileSync(
+          join(orderSubDir, 'zebra.md'),
+          '---\ntitle: Zebra\norder: 3\n---\n# Zebra'
+        );
+        writeFileSync(
+          join(orderSubDir, 'apple.md'),
+          '---\ntitle: Apple\norder: 1\n---\n# Apple'
+        );
+        writeFileSync(
+          join(orderSubDir, 'banana.md'),
+          '---\ntitle: Banana\norder: 2\n---\n# Banana'
+        );
+        // File without order should come after ordered ones
+        writeFileSync(join(orderSubDir, 'xylophone.md'), '# Xylophone');
+
+        const orderNodes = discoverDocuments(orderTestDir);
+        const orderStructure = buildNavigationTree(orderNodes);
+
+        // Find the folder node that contains our ordered docs
+        const folderNode = orderStructure.nodeMap[
+          Object.keys(orderStructure.nodeMap).find((k) => k.includes('ordered-docs'))!
+        ];
+        expect(folderNode).toBeDefined();
+        expect(folderNode?.children).toBeDefined();
+        expect(folderNode?.children?.length).toBeGreaterThanOrEqual(3);
+
+        if (folderNode?.children) {
+          const docChildren = folderNode.children.filter((c) => c.type === 'doc');
+          // Should be sorted: Apple (1), Banana (2), Zebra (3), Xylophone (no order, alphabetical)
+          expect(docChildren.length).toBe(4);
+
+          // Find the ordered docs
+          const apple = docChildren.find((c) => c.title === 'Apple');
+          const banana = docChildren.find((c) => c.title === 'Banana');
+          const zebra = docChildren.find((c) => c.title === 'Zebra');
+          const xylophone = docChildren.find((c) => c.title === 'xylophone'); // filename without frontmatter
+
+          expect(apple).toBeDefined();
+          expect(banana).toBeDefined();
+          expect(zebra).toBeDefined();
+
+          const appleIndex = docChildren.indexOf(apple!);
+          const bananaIndex = docChildren.indexOf(banana!);
+          const zebraIndex = docChildren.indexOf(zebra!);
+
+          // Apple (order: 1) should come before Banana (order: 2)
+          expect(appleIndex).toBeLessThan(bananaIndex);
+          // Banana (order: 2) should come before Zebra (order: 3)
+          expect(bananaIndex).toBeLessThan(zebraIndex);
+          // Xylophone (no order) should come after all ordered items
+          if (xylophone) {
+            const xylophoneIndex = docChildren.indexOf(xylophone);
+            expect(zebraIndex).toBeLessThan(xylophoneIndex);
+          }
+        }
+      } finally {
+        rmSync(orderTestDir, { recursive: true, force: true });
+      }
+    });
   });
 
   describe('findNodeByPath', () => {

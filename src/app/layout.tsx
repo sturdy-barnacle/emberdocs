@@ -1,5 +1,6 @@
 import './globals.css';
 import type { Metadata } from 'next/types';
+import { AuthProvider } from '@/components/AuthProvider';
 
 export const metadata: Metadata = {
   title: 'EmberDocs - Build docs that developers actually use',
@@ -22,7 +23,12 @@ export default function RootLayout({
         />
       </head>
       <body>
-        {children}
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
+        <AuthProvider>
+          {children}
+        </AuthProvider>
       </body>
     </html>
   );

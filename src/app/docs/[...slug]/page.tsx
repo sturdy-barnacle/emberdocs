@@ -3,13 +3,14 @@ import { join } from 'path';
 import { notFound } from 'next/navigation';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import React from 'react';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { TableOfContents } from '@/components/TableOfContents';
 import { Sidebar } from '@/components/Sidebar';
-import { MobileNav } from '@/components/MobileNav';
 import { CodeBlock } from '@/components/CodeBlock';
 import { NavigationFooter } from '@/components/NavigationFooter';
-import { parseMarkdown } from '@/lib/content';
+import { DocPageClient } from '@/components/DocPageClient';
+import { parseMarkdown, generateSlug } from '@/lib/content';
 import { discoverDocuments, buildNavigationTree } from '@/lib/navigation';
 import { getPrevNextDocs } from '@/lib/nav-helpers';
 import { EMBERDOCS_CONTENT_DIR, EMBERDOCS_BASE_ROUTE } from '@/lib/config';
@@ -33,7 +34,13 @@ interface PageProps {
 
 export default async function DocPage({ params }: PageProps) {
   const { slug: slugArray } = await params;
-  const slug = slugArray?.join('/') || '';
+  let slug = slugArray?.join('/') || '';
+  
+  // Handle empty slug (root /docs route) - load index.md
+  if (slug === '') {
+    slug = 'index';
+  }
+  
   const docPath = join(process.cwd(), EMBERDOCS_CONTENT_DIR, `${slug}.md`);
   const docsRoot = join(process.cwd(), EMBERDOCS_CONTENT_DIR);
 
@@ -74,17 +81,16 @@ export default async function DocPage({ params }: PageProps) {
 
   return (
     <>
-      {/* Mobile Navigation Drawer */}
-      <MobileNav items={navRoots} />
-
       {/* 3-Column Layout: Sidebar + Content + TOC */}
       <div className="docs-main-layout">
-        {/* Sidebar Navigation - Hidden on mobile */}
+        {/* Sidebar Navigation - Hidden on mobile via CSS */}
         <Sidebar items={navRoots} />
 
         {/* Main Content */}
-        <main className="docs-content">
+        <main id="main-content" className="docs-content">
           <Breadcrumbs items={breadcrumbs} />
+
+          <DocPageClient slug={slug} initialFrontmatter={frontmatter} />
 
           <h1>{frontmatter.title}</h1>
 
@@ -115,10 +121,8 @@ export default async function DocPage({ params }: PageProps) {
           <ReactMarkdown
             remarkPlugins={[remarkGfm]}
             components={{
-                  code({ inline, className, children, ...props }: any) {
-                    const match = /language-(\w+)/.exec(className || '');
-                    const language = match ? match[1] : 'text';
-
+                  code({ inline, className: _className, children, ...props }: any) {
+                    // Always handle inline code
                     if (inline) {
                       return (
                         <code className="bg-[var(--code-bg)] border border-[var(--border)] rounded px-1.5 py-0.5 text-sm font-code text-[var(--amber)]" {...props}>
@@ -126,21 +130,53 @@ export default async function DocPage({ params }: PageProps) {
                         </code>
                       );
                     }
-
-                    return (
-                      <CodeBlock
-                        code={String(children).replace(/\n$/, '')}
-                        language={language}
-                      />
-                    );
+                    
+                    // For block code, return null - let the 'pre' handler take care of it
+                    // This prevents the code from being wrapped in a p tag
+                    return null;
+                  },
+                  pre: ({ children, ...props }: any) => {
+                    // If children is a code element, render CodeBlock
+                    if (React.isValidElement(children) && children.type === 'code') {
+                      const codeProps = children.props as { className?: string; children?: React.ReactNode };
+                      const className = codeProps.className || '';
+                      const match = /language-(\w+)/.exec(className);
+                      const language = match ? match[1] : 'text';
+                      const code = String(codeProps.children || '').replace(/\n$/, '');
+                      
+                      return (
+                        <CodeBlock
+                          code={code}
+                          language={language}
+                        />
+                      );
+                    }
+                    
+                    // Regular pre element (not a code block)
+                    return <pre {...props}>{children}</pre>;
                   },
                   // Skip markdown h1 to avoid duplicate with page title
                   h1: () => null,
-                  h2: ({ ...props }: any) => <h2 id={getTitleSlug(props.children?.[0])} className="scroll-mt-20" {...props} />,
-                  h3: ({ ...props }: any) => <h3 id={getTitleSlug(props.children?.[0])} className="scroll-mt-20" {...props} />,
-                  h4: ({ ...props }: any) => <h4 id={getTitleSlug(props.children?.[0])} className="scroll-mt-20" {...props} />,
-                  h5: ({ ...props }: any) => <h5 id={getTitleSlug(props.children?.[0])} className="scroll-mt-20" {...props} />,
-                  h6: ({ ...props }: any) => <h6 id={getTitleSlug(props.children?.[0])} className="scroll-mt-20" {...props} />,
+                  h2: ({ children, ...props }: any) => {
+                    const text = extractTextFromChildren(children);
+                    return <h2 id={generateSlug(text)} className="scroll-mt-20" {...props}>{children}</h2>;
+                  },
+                  h3: ({ children, ...props }: any) => {
+                    const text = extractTextFromChildren(children);
+                    return <h3 id={generateSlug(text)} className="scroll-mt-20" {...props}>{children}</h3>;
+                  },
+                  h4: ({ children, ...props }: any) => {
+                    const text = extractTextFromChildren(children);
+                    return <h4 id={generateSlug(text)} className="scroll-mt-20" {...props}>{children}</h4>;
+                  },
+                  h5: ({ children, ...props }: any) => {
+                    const text = extractTextFromChildren(children);
+                    return <h5 id={generateSlug(text)} className="scroll-mt-20" {...props}>{children}</h5>;
+                  },
+                  h6: ({ children, ...props }: any) => {
+                    const text = extractTextFromChildren(children);
+                    return <h6 id={generateSlug(text)} className="scroll-mt-20" {...props}>{children}</h6>;
+                  },
                   p: ({ ...props }: any) => <p {...props} />,
                   ul: ({ ...props }: any) => <ul {...props} />,
                   ol: ({ ...props }: any) => <ol {...props} />,
@@ -162,15 +198,24 @@ export default async function DocPage({ params }: PageProps) {
   );
 }
 
-function getTitleSlug(text: string): string {
-  if (!text) return '';
-  return text
-    .toString()
-    .toLowerCase()
-    .replace(/[^\w\s-]/g, '')
-    .replace(/\s+/g, '-')
-    .replace(/-+/g, '-')
-    .trim();
+/**
+ * Extracts plain text from React children (handles nested elements, strings, etc.)
+ * Used to get the full heading text for slug generation
+ */
+function extractTextFromChildren(children: any): string {
+  if (typeof children === 'string') {
+    return children;
+  }
+  if (typeof children === 'number') {
+    return String(children);
+  }
+  if (Array.isArray(children)) {
+    return children.map(extractTextFromChildren).join('');
+  }
+  if (children && typeof children === 'object' && 'props' in children) {
+    return extractTextFromChildren(children.props?.children || '');
+  }
+  return '';
 }
 
 export async function generateStaticParams() {
@@ -199,7 +244,19 @@ export async function generateStaticParams() {
   const docsPath = join(process.cwd(), EMBERDOCS_CONTENT_DIR);
   const files = getFiles(docsPath);
 
-  return files.map(slug => ({
+  // Include empty slug for root /docs route (index.md)
+  const params = files.map(slug => ({
     slug: slug.split('/'),
   }));
+
+  // Add empty slug for root /docs route if index.md exists
+  const indexPath = join(docsPath, 'index.md');
+  try {
+    statSync(indexPath);
+    params.push({ slug: [] });
+  } catch {
+    // index.md doesn't exist, skip
+  }
+
+  return params;
 }

@@ -30,7 +30,27 @@ export function TableOfContents({ toc }: TableOfContentsProps): JSX.Element {
 
   const scrollToHeading = (slug: string) => {
     const element = document.getElementById(slug);
-    element?.scrollIntoView({ behavior: 'smooth' });
+    if (!element) return;
+
+    // Get the element's position relative to the document
+    const elementPosition = element.getBoundingClientRect().top + window.pageYOffset;
+    
+    // Get the computed scroll-margin-top from the element (scroll-mt-20 = 80px)
+    const scrollMargin = parseInt(
+      window.getComputedStyle(element).scrollMarginTop || '80',
+      10
+    );
+    
+    // Account for sticky header (64px) - the scroll-margin should handle spacing
+    // But we need to ensure the header doesn't cover the heading
+    const headerHeight = 64;
+    const offset = Math.max(scrollMargin, headerHeight + 16);
+    
+    // Scroll to the calculated position
+    window.scrollTo({
+      top: elementPosition - offset,
+      behavior: 'smooth',
+    });
   };
 
   return (

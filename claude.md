@@ -232,6 +232,26 @@ cp .env.example .env.local
 
 **Never commit:** `.env.local`, `.env.production`, API keys, database passwords, tokens
 
+### License Compliance & Third-Party Notices
+
+**Current Status:**
+- ✅ All dependencies are compatible with proprietary license
+- ✅ NOTICES.md file documents third-party licenses
+- ✅ Automated license checking via `npm run license-check`
+- ✅ License check integrated into `npm run check` command
+- ✅ No GPL/AGPL dependencies found
+
+**When adding dependencies:**
+- Check license compatibility before installing
+- Update NOTICES.md with new dependencies
+- Run `npm run license-check` to verify no conflicts
+- Avoid GPL, AGPL, or other strong copyleft licenses
+
+**License checking:**
+- `npm run license-check` - Verify all dependency licenses
+- Integrated into CI/CD pipeline via `npm run check`
+- Fails build if incompatible licenses detected
+
 ### Locked Decisions (ADL)
 
 These decisions are fixed for Phase 01–02. Follow them:

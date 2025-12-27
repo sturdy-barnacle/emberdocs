@@ -57,7 +57,7 @@ The search index is built at compile time and served as a static JSON file. This
 
 - Full TypeScript support
 - Extensible component system
-- Open source and MIT licensed
+- Free to self-host and source-available
 
 ## Next Steps
 

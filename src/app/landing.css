@@ -79,6 +79,13 @@ body {
   color: var(--text);
 }
 
+.nav-links a:focus-visible {
+  outline: 2px solid var(--ed-link-focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+  color: var(--ed-link);
+}
+
 .btn {
   padding: 12px 24px;
   border-radius: 8px;
@@ -99,6 +106,13 @@ body {
 .btn-primary:hover {
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4);
+}
+
+.btn-primary:focus-visible,
+.btn:focus-visible {
+  outline: 2px solid var(--ed-link-focus);
+  outline-offset: 2px;
+  border-radius: 8px;
 }
 
 /* Hero */

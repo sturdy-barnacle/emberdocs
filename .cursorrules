@@ -51,7 +51,8 @@ npm run dev        # Next.js dev server (http://localhost:3000)
 npm run lint       # ESLint + Prettier check
 npm run typecheck  # TypeScript strict mode check
 npm test           # Jest unit tests
-npm run check      # Full CI suite (lint → typecheck → test)
+npm run check      # Full CI suite (lint → typecheck → test → license-check)
+npm run license-check  # Verify all dependency licenses
 npm run build      # Production build
 npm run format     # Auto-format with Prettier
 ```
@@ -87,6 +88,17 @@ Every PR must include:
 - ❌ Never commit: `.env.local`, `.env.production`, secrets
 - Use env vars for all secrets; never hardcode
 - Validate all user input; sanitize HTML outputs
+
+### License Compliance
+- ✅ All dependencies are license-compliant with proprietary license
+- ✅ NOTICES.md file documents all third-party licenses
+- ✅ Automated license checking via `npm run license-check`
+- ✅ License check integrated into `npm run check` command
+- **When adding dependencies:**
+  - Check license compatibility before installing
+  - Update NOTICES.md with new dependencies
+  - Run `npm run license-check` to verify no conflicts
+  - Avoid GPL, AGPL, or other strong copyleft licenses
 
 ### Design Assets
 - Store originals in `brand/`, `logos/`, `mockups/`

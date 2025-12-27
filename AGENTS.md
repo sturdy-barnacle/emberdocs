@@ -16,6 +16,7 @@ See `DEVELOPMENT-STANDARDS.md` for comprehensive details on:
 - **Security:** Input validation, secrets management, dependency auditing
 - **Accessibility:** WCAG 2.1 Level AA minimum
 - **Documentation:** Progress logs, architecture decisions, API docs
+- **License Compliance:** Automated license checking, NOTICES.md maintenance, dependency license verification
 - **CI/CD:** Standard build pipeline, GitHub Actions, deployment strategy
 
 ---
@@ -148,6 +149,30 @@ Closes #42"
 **Imperative tense:**
 - ✅ "Add feature" (not "Added feature")
 - ✅ "Fix bug" (not "Fixed bug")
+
+---
+
+### License Compliance
+
+**Before adding new dependencies:**
+1. Check the dependency's license
+2. Verify compatibility with EmberDocs proprietary license
+3. Avoid GPL, AGPL, or other strong copyleft licenses
+4. Update NOTICES.md when adding dependencies
+
+**Automated checking:**
+- `npm run license-check` - Verify all dependency licenses
+- Integrated into `npm run check` command
+- Fails build if incompatible licenses detected
+
+**License checking workflow:**
+```bash
+# Check licenses before committing
+npm run license-check
+
+# Full check (includes license check)
+npm run check
+```
 
 ---
 

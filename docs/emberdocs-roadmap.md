@@ -102,7 +102,7 @@ describe('parseMarkdown', () => {
 **Tasks:**
 - [ ] Implement `generateNavigation()` function
 - [ ] Recursive directory scanning
-- [ ] Navigation ordering logic (numeric prefixes)
+- [x] Navigation ordering logic (frontmatter `order` field)
 - [ ] Create NavItem type definitions
 - [ ] Build Sidebar React component
 - [ ] Implement breadcrumb component
@@ -117,7 +117,7 @@ describe('parseMarkdown', () => {
 
 **Success Criteria:**
 - Correctly parses nested folder structures
-- Respects custom ordering (numeric prefixes)
+- Respects custom ordering (frontmatter `order` field)
 - Highlights active page
 - Mobile-responsive sidebar
 

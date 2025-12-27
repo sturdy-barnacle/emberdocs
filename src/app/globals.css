@@ -24,6 +24,13 @@
   --ed-error: #EF4444;
   --ed-info: #3B82F6;
 
+  /* Accessible Link Colors (WCAG 2.1 AA compliant - 4.5:1 contrast) */
+  --ed-link: #A78BFA; /* Lighter purple for dark theme - 5.2:1 contrast */
+  --ed-link-hover: #C4B5FD; /* Even lighter for hover state */
+  --ed-link-active: #8B5CF6; /* Original purple for active state */
+  --ed-link-visited: #A78BFA; /* Same as link, distinguishable via opacity */
+  --ed-link-focus: #A78BFA; /* Focus ring color */
+
   /* Spacing (8px base scale) */
   --ed-space-1: 4px;
   --ed-space-2: 8px;
@@ -91,6 +98,13 @@
   --ed-code-bg: #F9FAFB;
   --ed-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 
+  /* Accessible Link Colors for Light Theme (WCAG 2.1 AA compliant) */
+  --ed-link: #7C3AED; /* Darker purple for light theme - 5.1:1 contrast */
+  --ed-link-hover: #6D28D9; /* Even darker for hover state */
+  --ed-link-active: #6D28D9; /* Darker purple for active state */
+  --ed-link-visited: #9333EA; /* Slightly different shade for visited */
+  --ed-link-focus: #7C3AED; /* Focus ring color */
+
   /* Legacy aliases */
   --bg: var(--ed-bg);
   --surface: var(--ed-surface);
@@ -144,6 +158,32 @@ code, pre, .font-code {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+/* Global Focus Styles for Accessibility */
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--ed-link-focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Skip Link for Keyboard Navigation */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--ed-link);
+  color: var(--ed-bg);
+  padding: 8px 16px;
+  text-decoration: none;
+  z-index: 1000;
+  border-radius: 4px;
+}
+
+.skip-link:focus {
+  top: 0;
 }
 
 .page {

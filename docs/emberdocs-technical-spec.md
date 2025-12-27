@@ -309,24 +309,34 @@ docs/
 ```
 
 **Ordering Rules:**
-1. Files with numeric prefixes (01-, 02-) sorted numerically
-2. `index.md` always first in section
-3. Remaining files alphabetically
-4. Folders alphabetically unless numeric prefix
+1. Items with `order` field in frontmatter are sorted numerically (lower numbers first)
+2. Items without `order` field are sorted alphabetically after ordered items
+3. Folders always appear before documents in the same parent
+4. Within each group (ordered vs. unordered), the respective sorting applies
 
-**Custom Ordering (Optional):**
+**Custom Ordering via Frontmatter:**
 
-```yaml
-# docs/_navigation.yml
-- title: Getting Started
-  path: /getting-started
-- title: Installation
-  path: /installation
-- title: API
-  children:
-    - title: Authentication
-      path: /api/authentication
+Add an `order` field to your markdown file's frontmatter:
+
+```markdown
+---
+title: Getting Started
+order: 1
+---
+
+# Getting Started
 ```
+
+```markdown
+---
+title: Installation
+order: 2
+---
+
+# Installation
+```
+
+Files without an `order` field will be sorted alphabetically after all ordered items. This allows you to control sidebar order without renaming files.
 
 ### 3. Search System (`lib/search.ts`)
 
