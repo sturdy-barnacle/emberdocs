@@ -1,5 +1,90 @@
 /* EmberDocs Documentation Pages - Matching ui-mockup-01-documentation-page.html */
 
+/* Header - Exact mockup match */
+.header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(10px);
+}
+
+.header-content {
+  max-width: 1920px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.logo-mark {
+  width: 28px;
+  height: 28px;
+  background: linear-gradient(135deg, var(--purple), var(--amber));
+  border-radius: 6px;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.nav-link {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.nav-link:hover {
+  color: var(--text);
+}
+
+.search-trigger {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  min-width: 200px;
+  font-family: inherit;
+}
+
+.search-trigger:hover {
+  border-color: var(--purple);
+  background: var(--surface);
+}
+
+.kbd {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 12px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
 /* Ensure docs pages use the correct color scheme */
 .docs-layout {
   background: var(--bg);
@@ -31,6 +116,16 @@
   letter-spacing: 0.05em;
   padding: 0 24px;
   margin-bottom: 8px;
+}
+
+.sidebar-nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sidebar-nav li {
+  margin-bottom: 2px;
 }
 
 .sidebar-link {
@@ -215,7 +310,7 @@
 }
 
 /* Table of Contents */
-.docs-toc {
+.toc {
   padding: 48px 24px;
   height: calc(100vh - 64px);
   position: sticky;
@@ -285,7 +380,7 @@
     grid-template-columns: 280px 1fr;
   }
 
-  .docs-toc {
+  .toc {
     display: none;
   }
 }
@@ -401,22 +496,22 @@
 
 /* Scrollbar styling for dark theme */
 .docs-sidebar::-webkit-scrollbar,
-.docs-toc::-webkit-scrollbar {
+.toc::-webkit-scrollbar {
   width: 8px;
 }
 
 .docs-sidebar::-webkit-scrollbar-track,
-.docs-toc::-webkit-scrollbar-track {
+.toc::-webkit-scrollbar-track {
   background: transparent;
 }
 
 .docs-sidebar::-webkit-scrollbar-thumb,
-.docs-toc::-webkit-scrollbar-thumb {
+.toc::-webkit-scrollbar-thumb {
   background: var(--border);
   border-radius: 4px;
 }
 
 .docs-sidebar::-webkit-scrollbar-thumb:hover,
-.docs-toc::-webkit-scrollbar-thumb:hover {
+.toc::-webkit-scrollbar-thumb:hover {
   background: var(--surface-hover);
 }

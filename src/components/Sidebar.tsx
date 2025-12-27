@@ -59,42 +59,33 @@ export function Sidebar({ items }: SidebarProps): JSX.Element {
     const isExpanded = expandedFolders.has(node.id);
     const isCurrentlyActive = isActive(node.path);
 
-    return (
-      <div key={node.id}>
-        {isFolder ? (
+    if (isFolder && node.children && node.children.length > 0) {
+      return (
+        <li key={node.id}>
           <button
             onClick={() => toggleFolder(node.id)}
-            className={`sidebar-link ${isCurrentlyActive ? 'active' : ''} ${level > 0 ? 'nested' : ''} flex items-center gap-2 w-full`}
-          >
-            <span className="inline-block w-4">
-              {node.children && node.children.length > 0 && (
-                <svg
-                  className={`w-4 h-4 transition-transform ${isExpanded ? 'rotate-90' : ''}`}
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                </svg>
-              )}
-            </span>
-            <span className="flex-1">{node.title}</span>
-          </button>
-        ) : (
-          <Link
-            href={`${EMBERDOCS_BASE_ROUTE}${node.path}` as any}
             className={`sidebar-link ${isCurrentlyActive ? 'active' : ''} ${level > 0 ? 'nested' : ''}`}
           >
             {node.title}
-          </Link>
-        )}
+          </button>
+          {isExpanded && (
+            <ul className="sidebar-nav">
+              {node.children.map((child) => renderNode(child, level + 1))}
+            </ul>
+          )}
+        </li>
+      );
+    }
 
-        {isFolder && isExpanded && node.children && node.children.length > 0 && (
-          <div>
-            {node.children.map((child) => renderNode(child, level + 1))}
-          </div>
-        )}
-      </div>
+    return (
+      <li key={node.id}>
+        <Link
+          href={`${EMBERDOCS_BASE_ROUTE}${node.path}` as any}
+          className={`sidebar-link ${isCurrentlyActive ? 'active' : ''} ${level > 0 ? 'nested' : ''}`}
+        >
+          {node.title}
+        </Link>
+      </li>
     );
   };
 
@@ -106,7 +97,9 @@ export function Sidebar({ items }: SidebarProps): JSX.Element {
             {node.title}
           </div>
           <nav>
-            {node.children.map((child) => renderNode(child))}
+            <ul className="sidebar-nav">
+              {node.children.map((child) => renderNode(child))}
+            </ul>
           </nav>
         </div>
       );

@@ -115,7 +115,7 @@ export default async function DocPage({ params }: PageProps) {
           <ReactMarkdown
             remarkPlugins={[remarkGfm]}
             components={{
-                  code({ node, inline, className, children, ...props }: any) {
+                  code({ inline, className, children, ...props }: any) {
                     const match = /language-(\w+)/.exec(className || '');
                     const language = match ? match[1] : 'text';
 
@@ -136,16 +136,16 @@ export default async function DocPage({ params }: PageProps) {
                   },
                   // Skip markdown h1 to avoid duplicate with page title
                   h1: () => null,
-                  h2: ({ node, ...props }: any) => <h2 id={getTitleSlug(props.children?.[0])} className="scroll-mt-20" {...props} />,
-                  h3: ({ node, ...props }: any) => <h3 id={getTitleSlug(props.children?.[0])} className="scroll-mt-20" {...props} />,
-                  h4: ({ node, ...props }: any) => <h4 id={getTitleSlug(props.children?.[0])} className="scroll-mt-20" {...props} />,
-                  h5: ({ node, ...props }: any) => <h5 id={getTitleSlug(props.children?.[0])} className="scroll-mt-20" {...props} />,
-                  h6: ({ node, ...props }: any) => <h6 id={getTitleSlug(props.children?.[0])} className="scroll-mt-20" {...props} />,
-                  p: ({ node, ...props }: any) => <p {...props} />,
-                  ul: ({ node, ...props }: any) => <ul {...props} />,
-                  ol: ({ node, ...props }: any) => <ol {...props} />,
-                  li: ({ node, ...props }: any) => <li {...props} />,
-              a: ({ node, ...props }: any) => <a {...props} />,
+                  h2: ({ ...props }: any) => <h2 id={getTitleSlug(props.children?.[0])} className="scroll-mt-20" {...props} />,
+                  h3: ({ ...props }: any) => <h3 id={getTitleSlug(props.children?.[0])} className="scroll-mt-20" {...props} />,
+                  h4: ({ ...props }: any) => <h4 id={getTitleSlug(props.children?.[0])} className="scroll-mt-20" {...props} />,
+                  h5: ({ ...props }: any) => <h5 id={getTitleSlug(props.children?.[0])} className="scroll-mt-20" {...props} />,
+                  h6: ({ ...props }: any) => <h6 id={getTitleSlug(props.children?.[0])} className="scroll-mt-20" {...props} />,
+                  p: ({ ...props }: any) => <p {...props} />,
+                  ul: ({ ...props }: any) => <ul {...props} />,
+                  ol: ({ ...props }: any) => <ol {...props} />,
+                  li: ({ ...props }: any) => <li {...props} />,
+              a: ({ ...props }: any) => <a {...props} />,
             }}
           >
             {body}
@@ -190,7 +190,7 @@ export async function generateStaticParams() {
           files.push(slug);
         }
       }
-    } catch (error) {
+    } catch {
       // continue
     }
     return files;
