@@ -117,13 +117,11 @@ describe('TableOfContents', () => {
     const { container } = render(<TableOfContents toc={toc} />);
 
     const buttons = container.querySelectorAll('button');
-    
-    // Level 1 should have paddingLeft: '0'
-    expect(buttons[0]).toHaveStyle({ paddingLeft: '0px' });
-    
-    // Level 2 and 3 should have paddingLeft: '12px'
-    expect(buttons[1]).toHaveStyle({ paddingLeft: '12px' });
-    expect(buttons[2]).toHaveStyle({ paddingLeft: '12px' });
+
+    // Check that level-2 class is applied to nested items
+    expect(buttons[0]).not.toHaveClass('level-2');
+    expect(buttons[1]).toHaveClass('level-2');
+    expect(buttons[2]).not.toHaveClass('level-2'); // Level 3 doesn't get level-2 class
   });
 
   it('should handle scrollToHeading when element is not found', () => {

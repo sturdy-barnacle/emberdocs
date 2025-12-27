@@ -36,7 +36,7 @@ export function TableOfContents({ toc }: TableOfContentsProps): JSX.Element {
   return (
     <aside className="toc">
       <div className="toc-title">On This Page</div>
-      <nav>
+      <nav aria-label="Table of contents">
         <ul className="toc-nav">
           {toc.map((item) => (
             <li key={item.slug}>
