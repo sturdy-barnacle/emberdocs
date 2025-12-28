@@ -22,14 +22,20 @@ export function Sidebar({ items }: SidebarProps): JSX.Element {
   useEffect(() => {
     const newExpanded = new Set<string>();
     const basePathRegex = new RegExp(`^${EMBERDOCS_BASE_ROUTE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\/?`);
-    const currentPath = pathname.replace(basePathRegex, '');
+    const currentDocPath = pathname
+      .replace(basePathRegex, '')
+      .replace(/^\/+|\/+$/g, '');
+
+    if (!currentDocPath) {
+      setExpandedFolders(newExpanded);
+      return;
+    }
 
     const expandPath = (nodes: NavigationNode[]) => {
       for (const node of nodes) {
         if (node.type === 'folder' && node.children && node.children.length > 0) {
-          // Check if this folder or any child is in the current path
-          const isInPath = node.path.includes(currentPath) ||
-            currentPath.startsWith(node.path.slice(1));
+          const folderPath = node.path.replace(/^\/+|\/+$/g, '');
+          const isInPath = currentDocPath === folderPath || currentDocPath.startsWith(`${folderPath}/`);
 
           if (isInPath) {
             newExpanded.add(node.id);
@@ -121,6 +127,7 @@ export function Sidebar({ items }: SidebarProps): JSX.Element {
       <li key={node.id}>
         <Link
           href={`${EMBERDOCS_BASE_ROUTE}${node.path}` as any}
+          onClick={() => setMobileMenuOpen(false)}
           className={`sidebar-link ${isCurrentlyActive ? 'active' : ''} ${level > 0 ? 'nested' : ''} ${isIndexLink ? 'sidebar-index-link' : ''}`}
         >
           {node.title}

@@ -1,10 +1,18 @@
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
 import { Header } from './Header';
 
 // Mock Next.js components
 jest.mock('next/link', () => {
-  return ({ children, href }: { children: React.ReactNode; href: string }) => {
-    return <a href={href}>{children}</a>;
+  return ({
+    children,
+    href,
+    ...props
+  }: React.AnchorHTMLAttributes<HTMLAnchorElement> & { children: React.ReactNode; href: string }) => {
+    return (
+      <a href={href} {...props}>
+        {children}
+      </a>
+    );
   };
 });
 
@@ -53,7 +61,7 @@ describe('Header', () => {
     fireEvent.click(toggleButton);
 
     await waitFor(() => {
-      expect(screen.getByLabelText('Close menu')).toBeInTheDocument();
+      expect(screen.getByRole('navigation', { name: 'Mobile navigation' })).toBeInTheDocument();
       expect(screen.getByText('Menu')).toBeInTheDocument();
     });
   });
@@ -65,14 +73,15 @@ describe('Header', () => {
     fireEvent.click(toggleButton);
 
     await waitFor(() => {
-      expect(screen.getByLabelText('Close menu')).toBeInTheDocument();
+      expect(screen.getByRole('navigation', { name: 'Mobile navigation' })).toBeInTheDocument();
     });
 
-    const closeButton = screen.getByLabelText('Close menu');
+    const mobileNav = screen.getByRole('navigation', { name: 'Mobile navigation' });
+    const closeButton = within(mobileNav).getByRole('button', { name: 'Close menu' });
     fireEvent.click(closeButton);
 
     await waitFor(() => {
-      expect(screen.queryByLabelText('Close menu')).not.toBeInTheDocument();
+      expect(screen.queryByRole('navigation', { name: 'Mobile navigation' })).not.toBeInTheDocument();
     });
   });
 
@@ -83,7 +92,7 @@ describe('Header', () => {
     fireEvent.click(toggleButton);
 
     await waitFor(() => {
-      expect(screen.getByLabelText('Close menu')).toBeInTheDocument();
+      expect(screen.getByRole('navigation', { name: 'Mobile navigation' })).toBeInTheDocument();
     });
 
     const backdrop = document.querySelector('.mobile-menu-backdrop');
@@ -94,7 +103,7 @@ describe('Header', () => {
     }
 
     await waitFor(() => {
-      expect(screen.queryByLabelText('Close menu')).not.toBeInTheDocument();
+      expect(screen.queryByRole('navigation', { name: 'Mobile navigation' })).not.toBeInTheDocument();
     });
   });
 
@@ -105,13 +114,13 @@ describe('Header', () => {
     fireEvent.click(toggleButton);
 
     await waitFor(() => {
-      expect(screen.getByLabelText('Close menu')).toBeInTheDocument();
+      expect(screen.getByRole('navigation', { name: 'Mobile navigation' })).toBeInTheDocument();
     });
 
     fireEvent.keyDown(document, { key: 'Escape' });
 
     await waitFor(() => {
-      expect(screen.queryByLabelText('Close menu')).not.toBeInTheDocument();
+      expect(screen.queryByRole('navigation', { name: 'Mobile navigation' })).not.toBeInTheDocument();
     });
   });
 
@@ -136,7 +145,8 @@ describe('Header', () => {
       expect(document.body.style.overflow).toBe('hidden');
     });
 
-    const closeButton = screen.getByLabelText('Close menu');
+    const mobileNav = screen.getByRole('navigation', { name: 'Mobile navigation' });
+    const closeButton = within(mobileNav).getByRole('button', { name: 'Close menu' });
     fireEvent.click(closeButton);
 
     await waitFor(() => {
@@ -180,14 +190,14 @@ describe('Header', () => {
     fireEvent.click(toggleButton);
 
     await waitFor(() => {
-      expect(screen.getByLabelText('Close menu')).toBeInTheDocument();
+      expect(screen.getByRole('navigation', { name: 'Mobile navigation' })).toBeInTheDocument();
     });
 
     const docsLink = screen.getAllByText('Docs')[0];
     fireEvent.click(docsLink);
 
     await waitFor(() => {
-      expect(screen.queryByLabelText('Close menu')).not.toBeInTheDocument();
+      expect(screen.queryByRole('navigation', { name: 'Mobile navigation' })).not.toBeInTheDocument();
     });
   });
 });

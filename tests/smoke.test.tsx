@@ -1,8 +1,23 @@
 import { render, screen } from '@testing-library/react';
-import HomePage from '@/app/page';
 
 describe('HomePage', () => {
+  const originalShowLanding = process.env.EMBERDOCS_SHOW_LANDING;
+
+  beforeEach(() => {
+    jest.resetModules();
+    process.env.EMBERDOCS_SHOW_LANDING = 'true';
+  });
+
+  afterEach(() => {
+    if (originalShowLanding === undefined) {
+      delete process.env.EMBERDOCS_SHOW_LANDING;
+    } else {
+      process.env.EMBERDOCS_SHOW_LANDING = originalShowLanding;
+    }
+  });
+
   it('renders headline and features', () => {
+    const HomePage = require('@/app/page').default;
     render(<HomePage />);
     // Check for h1 heading with "Build docs" text
     const h1Headings = screen.getAllByRole('heading', { level: 1 });

@@ -1,11 +1,19 @@
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
 import { Sidebar } from './Sidebar';
 import type { NavigationNode } from '@/lib/types';
 
 // Mock Next.js components
 jest.mock('next/link', () => {
-  return ({ children, href }: { children: React.ReactNode; href: string }) => {
-    return <a href={href}>{children}</a>;
+  return ({
+    children,
+    href,
+    ...props
+  }: React.AnchorHTMLAttributes<HTMLAnchorElement> & { children: React.ReactNode; href: string }) => {
+    return (
+      <a href={href} {...props}>
+        {children}
+      </a>
+    );
   };
 });
 
@@ -36,6 +44,20 @@ const mockItems: NavigationNode[] = [
         title: 'Installation',
         path: '/getting-started/installation',
         type: 'doc',
+      },
+      {
+        id: 'advanced',
+        title: 'Advanced',
+        path: '/getting-started/advanced',
+        type: 'folder',
+        children: [
+          {
+            id: 'performance.md',
+            title: 'Performance',
+            path: '/getting-started/advanced/performance',
+            type: 'doc',
+          },
+        ],
       },
     ],
   },
@@ -78,10 +100,11 @@ describe('Sidebar', () => {
     fireEvent.click(toggleButton);
 
     await waitFor(() => {
-      expect(screen.getByLabelText('Close navigation')).toBeInTheDocument();
+      expect(document.querySelector('.docs-sidebar.mobile-open')).toBeInTheDocument();
     });
 
-    const closeButton = screen.getByLabelText('Close navigation');
+    const sidebar = screen.getByRole('complementary');
+    const closeButton = within(sidebar).getByLabelText('Close navigation');
     fireEvent.click(closeButton);
 
     await waitFor(() => {
@@ -152,7 +175,8 @@ describe('Sidebar', () => {
       expect(document.body.style.overflow).toBe('hidden');
     });
 
-    const closeButton = screen.getByLabelText('Close navigation');
+    const sidebar = screen.getByRole('complementary');
+    const closeButton = within(sidebar).getByLabelText('Close navigation');
     fireEvent.click(closeButton);
 
     await waitFor(() => {
@@ -200,18 +224,18 @@ describe('Sidebar', () => {
 
   it('should toggle folder expansion', () => {
     render(<Sidebar items={mockItems} />);
-    const folderButton = screen.getByText('Getting Started');
+    const folderButton = screen.getByRole('button', { name: 'Advanced' });
     
     // Initially folder should be collapsed
-    expect(screen.queryByText('Installation')).not.toBeInTheDocument();
+    expect(screen.queryByText('Performance')).not.toBeInTheDocument();
     
     // Click to expand
     fireEvent.click(folderButton);
-    expect(screen.getByText('Installation')).toBeInTheDocument();
+    expect(screen.getByText('Performance')).toBeInTheDocument();
     
     // Click to collapse
     fireEvent.click(folderButton);
-    expect(screen.queryByText('Installation')).not.toBeInTheDocument();
+    expect(screen.queryByText('Performance')).not.toBeInTheDocument();
   });
 
   it('should render mobile sidebar header with close button', async () => {
@@ -222,7 +246,8 @@ describe('Sidebar', () => {
 
     await waitFor(() => {
       expect(screen.getByText('Navigation')).toBeInTheDocument();
-      expect(screen.getByLabelText('Close navigation')).toBeInTheDocument();
+      const sidebar = screen.getByRole('complementary');
+      expect(within(sidebar).getByLabelText('Close navigation')).toBeInTheDocument();
     });
   });
 });

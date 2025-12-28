@@ -58,7 +58,7 @@ export default function HomePage() {
                   </div>
                   <div className="stat">
                     <span className="stat-number">100%</span>
-                    <span className="stat-label">Free OSS</span>
+                    <span className="stat-label">Free to self-host</span>
                   </div>
                 </div>
               </div>
