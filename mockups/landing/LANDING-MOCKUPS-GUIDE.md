@@ -243,7 +243,7 @@ Five distinct landing page mockups, each with a different design philosophy and 
 
 **How to improve it:**
 - Add one real testimonial
-- Link to GitHub for open source credibility
+- Link to GitHub for source-available transparency
 - Add a "See it in action" video/demo section
 
 ---

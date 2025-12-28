@@ -1,3 +1,4 @@
+import { useCallback, useState } from 'react';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { SearchPalette } from './SearchPalette';
 
@@ -7,6 +8,15 @@ jest.mock('next/navigation', () => ({
     push: jest.fn(),
   }),
 }));
+
+function SearchPaletteHarness(): JSX.Element {
+  const [isOpen, setIsOpen] = useState(false);
+
+  const onClose = useCallback(() => setIsOpen(false), []);
+  const onToggle = useCallback(() => setIsOpen((prev) => !prev), []);
+
+  return <SearchPalette isOpen={isOpen} onClose={onClose} onToggle={onToggle} />;
+}
 
 describe('SearchPalette', () => {
   beforeEach(() => {
@@ -42,12 +52,12 @@ describe('SearchPalette', () => {
   });
 
   it('should not render when closed', () => {
-    render(<SearchPalette />);
+    render(<SearchPaletteHarness />);
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
   it('should open on Cmd+K', async () => {
-    render(<SearchPalette />);
+    render(<SearchPaletteHarness />);
 
     fireEvent.keyDown(window, {
       key: 'k',
@@ -60,7 +70,7 @@ describe('SearchPalette', () => {
   });
 
   it('should open on Ctrl+K', async () => {
-    render(<SearchPalette />);
+    render(<SearchPaletteHarness />);
 
     fireEvent.keyDown(window, {
       key: 'k',
@@ -73,7 +83,7 @@ describe('SearchPalette', () => {
   });
 
   it('should close on Escape', async () => {
-    render(<SearchPalette />);
+    render(<SearchPaletteHarness />);
 
     fireEvent.keyDown(window, {
       key: 'k',
@@ -94,7 +104,7 @@ describe('SearchPalette', () => {
   });
 
   it('should search documents', async () => {
-    render(<SearchPalette />);
+    render(<SearchPaletteHarness />);
 
     fireEvent.keyDown(window, {
       key: 'k',
@@ -105,7 +115,7 @@ describe('SearchPalette', () => {
       expect(screen.getByRole('dialog')).toBeInTheDocument();
     });
 
-    const searchInput = screen.getByPlaceholderText('Search...');
+    const searchInput = screen.getByLabelText('Search query');
     fireEvent.change(searchInput, { target: { value: 'getting' } });
 
     await waitFor(() => {
@@ -114,7 +124,7 @@ describe('SearchPalette', () => {
   });
 
   it('should navigate with arrow keys', async () => {
-    render(<SearchPalette />);
+    render(<SearchPaletteHarness />);
 
     fireEvent.keyDown(window, {
       key: 'k',
@@ -125,7 +135,7 @@ describe('SearchPalette', () => {
       expect(screen.getByRole('dialog')).toBeInTheDocument();
     });
 
-    const searchInput = screen.getByPlaceholderText('Search...');
+    const searchInput = screen.getByLabelText('Search query');
     fireEvent.change(searchInput, { target: { value: 'getting' } });
 
     await waitFor(() => {
@@ -148,7 +158,7 @@ describe('SearchPalette', () => {
   });
 
   it('should show no results message', async () => {
-    render(<SearchPalette />);
+    render(<SearchPaletteHarness />);
 
     fireEvent.keyDown(window, {
       key: 'k',
@@ -159,7 +169,7 @@ describe('SearchPalette', () => {
       expect(screen.getByRole('dialog')).toBeInTheDocument();
     });
 
-    const searchInput = screen.getByPlaceholderText('Search...');
+    const searchInput = screen.getByLabelText('Search query');
     fireEvent.change(searchInput, { target: { value: 'nonexistent' } });
 
     await waitFor(() => {
@@ -168,7 +178,7 @@ describe('SearchPalette', () => {
   });
 
   it('should have proper ARIA labels', async () => {
-    render(<SearchPalette />);
+    render(<SearchPaletteHarness />);
 
     fireEvent.keyDown(window, {
       key: 'k',
@@ -183,7 +193,7 @@ describe('SearchPalette', () => {
   });
 
   it('should prevent body scroll when open', async () => {
-    render(<SearchPalette />);
+    render(<SearchPaletteHarness />);
 
     const initialOverflow = document.body.style.overflow;
 

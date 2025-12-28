@@ -82,7 +82,7 @@ All notable changes to EmberDocs are documented in this file. The format follows
 This is the first alpha release containing core authoring, navigation, and search functionality.
 
 ### Added
-- **Next.js 14 App Router:** TypeScript-first, strict mode, path aliases (`@/*` → `src/*`)
+- **Next.js 16 App Router:** TypeScript-first, strict mode, path aliases (`@/*` → `src/*`)
 - **Content Pipeline:** Markdown/MDX parsing with YAML frontmatter, TOC generation, syntax highlighting (Shiki/Prism)
 - **Navigation Generation:** Auto-generated sidebar from file structure with breadcrumb support
 - **Client-Side Search:** FlexSearch index pre-built at build time, <50ms query performance, ⌘K command palette

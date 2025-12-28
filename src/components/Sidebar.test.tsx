@@ -24,21 +24,18 @@ const mockItems: NavigationNode[] = [
     title: 'Introduction',
     path: '/index',
     type: 'doc',
-    frontmatter: {},
   },
   {
     id: 'getting-started',
     title: 'Getting Started',
     path: '/getting-started',
     type: 'folder',
-    frontmatter: {},
     children: [
       {
         id: 'installation.md',
         title: 'Installation',
         path: '/getting-started/installation',
         type: 'doc',
-        frontmatter: {},
       },
     ],
   },

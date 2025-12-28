@@ -57,7 +57,7 @@ LGPL-3.0 License text: https://www.gnu.org/licenses/lgpl-3.0.html
 
 ## License Compatibility
 
-All dependencies are compatible with EmberDocs' AGPL-3.0 license. The LGPL-3.0 components are dynamically linked libraries, which is permitted under LGPL terms and compatible with AGPL-3.0.
+Third-party dependencies are used under their respective licenses. This project enforces an allowlist of dependency licenses via `npm run license-check` (included in `npm run check`).
 
 For full license texts, see the LICENSE files in `node_modules/` or visit the respective project websites listed above.
 

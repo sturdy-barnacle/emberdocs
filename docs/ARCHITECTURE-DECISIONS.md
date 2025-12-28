@@ -18,7 +18,7 @@ This document records major architecture decisions made during EmberDocs develop
 - Need for flexible routing, server/client component separation, and future streaming/concurrent features
 
 **Decision:**
-Use Next.js 14 App Router (not Pages Router) with TypeScript 5 in strict mode (`strict: true` in tsconfig.json). Path aliases configured as `@/*` → `src/*`.
+Use Next.js 16 App Router (not Pages Router) with TypeScript 5 in strict mode (`strict: true` in tsconfig.json). Path aliases configured as `@/*` → `src/*`.
 
 **Alternatives Considered:**
 - Pages Router: Legacy, less flexible for future streaming and async components
@@ -154,8 +154,8 @@ Versions are defined by Git tags (e.g., `v1.0`, `v2.0`) or branch names in the d
 ## ADL-006: AGPL-3.0 Core + GPLv3 Plugin SDK for Licensing
 
 **Date:** 2025-12-20  
-**Updated:** 2025-01-15 (switched to AGPL-3.0)  
-**Status:** Accepted (updated)
+**Updated:** 2025-12-28 (superseded)  
+**Status:** Superseded by ADL-013  
 **Context:**
 - EmberDocs aims to be free-to-self-host (core framework) with strong copyleft protection
 - Plugins (themes, integrations) should be community-extensible; encourage open-source contributions
@@ -419,6 +419,37 @@ Implement **WCAG 2.1 Level AA** as MVP target. Phase 02 Week 1 (D2.2) includes 3
 **Legal Compliance:** Consult legal counsel if operating in regulated industry. For general SaaS, WCAG 2.1 AA is standard and defensible.
 
 **Related Docs:** `docs/planning/mvp_phase02of02.md` (D2.2), WebAIM guides, WCAG 2.1 spec
+
+---
+
+## ADL-013: Proprietary Core License (Source-Available) + GPLv3 SDK Boundary
+
+**Date:** 2025-12-28  
+**Status:** Accepted
+**Context:**
+- EmberDocs core is intended to be free to use and self-host while restricting redistribution of the core framework.
+- The project needs a clear boundary for an open-source Plugin SDK.
+- Documentation and marketing must reflect the license model accurately to avoid confusion.
+
+**Decision:**
+- **Core framework:** Proprietary source-available license (everything outside `sdk/`). See `LICENSE`.
+- **Plugin SDK:** GPLv3 (`sdk/`). See `sdk/LICENSE`.
+- The core framework must not depend on code within `sdk/` to keep licensing boundaries clear.
+- Docs and marketing must not describe the core framework as open source.
+
+**Alternatives Considered:**
+- AGPL-3.0 core: permits redistribution and forking under AGPL terms, which conflicts with redistribution restrictions.
+- MIT/Apache core: too permissive for the project's goals.
+- Dual licensing: increases operational and legal overhead.
+
+**Consequences:**
+- ✅ Clear boundary between proprietary core and GPLv3 SDK
+- ✅ Free-to-self-host core remains available to users
+- ✅ Less risk of license messaging drift across docs and marketing
+- ⚠️ Requires discipline to keep SDK and core dependencies isolated
+- ⚠️ Requires clear contributor guidance on redistribution restrictions
+
+**Related Docs:** `LICENSE`, `docs/EMBERDOCS-LICENSING.md`, `sdk/README.md`, `NOTICES.md`
 
 ---
 

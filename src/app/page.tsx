@@ -100,7 +100,7 @@ export default function HomePage() {
 
             <div className="tech-stack">
               <div className="tech-item">
-                <h4>Next.js 14</h4>
+                <h4>Next.js 16</h4>
                 <p>App Router, Edge Functions</p>
               </div>
               <div className="tech-item">

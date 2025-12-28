@@ -29,7 +29,7 @@ See `DEVELOPMENT-STANDARDS.md` for comprehensive details on:
 
 ### Project Overview
 
-EmberDocs is a documentation platform built with Next.js 14, TypeScript, and Tailwind CSS. It features:
+EmberDocs is a documentation platform built with Next.js 16, TypeScript, and Tailwind CSS. It features:
 - **Fast Content Pipeline:** Markdown/MDX parsing with YAML frontmatter
 - **Auto-Generated Navigation:** Sidebar built from file structure
 - **Client-Side Search:** FlexSearch pre-built at build time, <100ms queries
@@ -235,17 +235,17 @@ cp .env.example .env.local
 ### License Compliance & Third-Party Notices
 
 **Current Status:**
-- ✅ All dependencies are compatible with AGPL-3.0 license
+- ✅ Core framework is licensed under the EmberDocs Core Proprietary License (source-available). See `LICENSE`.
+- ✅ Plugin SDK (`sdk/`) is licensed under GPLv3. See `sdk/LICENSE`.
 - ✅ NOTICES.md file documents third-party licenses
 - ✅ Automated license checking via `npm run license-check`
 - ✅ License check integrated into `npm run check` command
-- ✅ AGPL-3.0 is compatible with most open source licenses (MIT, Apache, BSD, LGPL, etc.)
 
 **When adding dependencies:**
 - Check license compatibility before installing
 - Update NOTICES.md with new dependencies
 - Run `npm run license-check` to verify no conflicts
-- AGPL-3.0 is compatible with most permissive and weak copyleft licenses
+- Prefer permissive licenses (MIT, Apache-2.0, BSD) and avoid strong copyleft (GPL, AGPL) in the core framework
 
 **License checking:**
 - `npm run license-check` - Verify all dependency licenses

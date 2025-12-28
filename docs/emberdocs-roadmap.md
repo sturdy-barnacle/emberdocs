@@ -826,12 +826,12 @@ npx emberdocs migrate --from docusaurus ./my-docs
 ### Business Risks
 
 **Risk:** Low adoption  
-**Mitigation:** Strong OSS positioning, clear differentiation, community building
+**Mitigation:** Strong free-to-self-host positioning, clear differentiation, community building
 
 **Risk:** Competition from established tools  
 **Mitigation:** Focus on simplicity and integration, not feature parity
 
-**Risk:** Sustainability (open source)  
+**Risk:** Sustainability (free self-hosted core)  
 **Mitigation:** Premium tier, ecosystem effects, consulting/support
 
 ---

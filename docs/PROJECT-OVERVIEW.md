@@ -2,7 +2,7 @@
 
 **Created:** December 2025  
 **Status:** Ready for Development  
-**License:** Core (AGPL-3.0, open source) | Plugin SDK (GPLv3)
+**License:** Core (proprietary, source-available) | Plugin SDK (GPLv3)
 
 ---
 
@@ -110,7 +110,7 @@ Use the mockups and technical specs to begin implementation.
 - Phase 4: Polish & Launch (Weeks 13-16)
 
 **EMBERDOCS-LICENSING.md** (11KB)
-- Core: AGPL-3.0 (open source, strong copyleft)
+- Core: proprietary source-available license (see `LICENSE`)
 - Plugin SDK: GPLv3
 - What users CAN and CANNOT do
 - FAQ and use cases
@@ -232,7 +232,7 @@ Use the mockups and technical specs to begin implementation.
 
 ## 🛠 Technology Stack
 
-**Frontend:** Next.js 14+, TypeScript 5+, Tailwind CSS 3+  
+**Frontend:** Next.js 16+, TypeScript 5+, Tailwind CSS 3+  
 **Backend:** PostgreSQL 14+, Prisma, Redis (optional)  
 **Search:** FlexSearch (client-side)  
 **Deployment:** Vercel, Netlify, self-hosted
@@ -250,7 +250,7 @@ Use the mockups and technical specs to begin implementation.
 
 ## 🔐 Licensing
 
-**Core Framework:** AGPL-3.0 (open source, strong copyleft)  
+**Core Framework:** Proprietary source-available license (see `LICENSE`)  
 **Plugin SDK:** GPLv3 (open source)  
 **Hosted Service:** Proprietary (optional premium offering)
 

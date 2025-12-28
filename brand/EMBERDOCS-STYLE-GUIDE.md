@@ -633,17 +633,20 @@ Thick:   2.5px (for emphasis)
 
 **Correct terminology:**
 - "Free to use forever"
-- "Open source" (AGPL-3.0)
+- "Free to self-host"
+- "Source-available"
 - "Self-host on your infrastructure"
 - "Free self-hosted version"
-- "Fork and contribute" (AGPL-3.0 allows redistribution)
+- "View and study the code"
+- "Proprietary core license"
 
 **Avoid:**
-- "Source-available" (AGPL-3.0 is fully open source)
-- "Proprietary" for core framework (only hosted service is proprietary)
+- "Open source" (core framework is proprietary)
+- "AGPL-3.0" for the core framework
+- "Fork and redistribute" (core redistribution is not permitted)
 
 **License structure:**
-- Core: AGPL-3.0 (open source, strong copyleft)
+- Core: proprietary source-available license
 - Plugin SDK: GPLv3
 - Hosted/SaaS: Proprietary (optional premium offering)
 

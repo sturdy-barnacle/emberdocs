@@ -363,7 +363,7 @@ export const metadata: Metadata = {
   "@type": "SoftwareSourceCode",
   "name": "EmberDocs",
   "description": "Modern documentation framework",
-  "license": "AGPL-3.0"
+  "license": "Proprietary"
 }
 ```
 

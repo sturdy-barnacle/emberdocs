@@ -23,7 +23,7 @@ See `DEVELOPMENT-STANDARDS.md` for complete details on:
 ## Project-Specific Rules (EmberDocs)
 
 ### Tech Stack
-- **Framework:** Next.js 14 with App Router
+- **Framework:** Next.js 16 with App Router
 - **Language:** TypeScript (strict mode required)
 - **Styling:** Tailwind CSS + CSS Variables (dark-first theme)
 - **Testing:** Jest + Testing Library
@@ -90,7 +90,9 @@ Every PR must include:
 - Validate all user input; sanitize HTML outputs
 
 ### License Compliance
-- ✅ All dependencies are license-compliant with proprietary license
+- ✅ Core framework is licensed under a proprietary source-available license (see `LICENSE`)
+- ✅ Plugin SDK (`sdk/`) is GPLv3 (see `sdk/LICENSE`)
+- ✅ All dependencies are license-compliant with the project's allowlist
 - ✅ NOTICES.md file documents all third-party licenses
 - ✅ Automated license checking via `npm run license-check`
 - ✅ License check integrated into `npm run check` command
@@ -98,7 +100,7 @@ Every PR must include:
   - Check license compatibility before installing
   - Update NOTICES.md with new dependencies
   - Run `npm run license-check` to verify no conflicts
-  - Avoid GPL, AGPL, or other strong copyleft licenses
+  - Avoid GPL, AGPL, or other strong copyleft licenses in core framework dependencies
 
 ### Design Assets
 - Store originals in `brand/`, `logos/`, `mockups/`

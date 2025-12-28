@@ -4,7 +4,7 @@
 **Updated by:** Claude  
 **Status:** Historical Document
 
-> **NOTE: This document is historical. EmberDocs is now licensed under AGPL-3.0 (GNU Affero General Public License v3). See [EMBERDOCS-LICENSING.md](EMBERDOCS-LICENSING.md) for current licensing information.**
+> **NOTE: This document is historical. EmberDocs core is licensed under a proprietary source-available license. See `LICENSE` and `docs/EMBERDOCS-LICENSING.md` for current licensing information.**
 
 ---
 

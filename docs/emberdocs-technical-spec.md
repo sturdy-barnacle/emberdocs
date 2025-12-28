@@ -8,14 +8,14 @@
 
 ## Executive Summary
 
-EmberDocs is an open-source documentation framework designed for indie developers who need simple, extensible, and beautiful documentation without the complexity of enterprise solutions. The product addresses two core problems: documentation is annoying to maintain for developers and difficult to navigate for users.
+EmberDocs is a source-available documentation framework designed for indie developers who need simple, extensible, and beautiful documentation without the complexity of enterprise solutions. The product addresses two core problems: documentation is annoying to maintain for developers and difficult to navigate for users.
 
 **Mission:** Provide drop-in documentation that works in 30 seconds, grows with your needs, and respects user privacy.
 
 **Target Market:** Indie developers, OSS maintainers, small teams who want free, self-hosted documentation with optional premium hosting.
 
 **Business Model:**
-- **OSS (Free):** Full-featured framework, unlimited usage, self-hosted
+- **Self-hosted (Free):** Full-featured framework, unlimited usage, self-hosted
 - **Premium ($15/mo):** Hosted version with zero-deployment, AI-powered search, advanced analytics
 
 ---
@@ -48,7 +48,7 @@ EmberDocs is an open-source documentation framework designed for indie developer
 ### Technology Stack
 
 **Frontend:**
-- Next.js 14+ (App Router)
+- Next.js 16+ (App Router)
 - React 18+
 - TypeScript 5+
 - Tailwind CSS 3+

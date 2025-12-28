@@ -153,15 +153,20 @@ export function buildNavigationTree(nodes: NavigationNode[]): NavigationStructur
       
       if (indexChild && indexChild.frontmatter) {
         // Copy order and title from index.md to folder
-        if (!node.frontmatter) {
-          node.frontmatter = {};
-        }
+        const ensuredFrontmatter: DocumentMetadata = node.frontmatter ?? {
+          title: node.title,
+          slug: node.id.replace(/\.md$/, ''),
+        };
+
         if (indexChild.frontmatter.order !== undefined) {
-          node.frontmatter.order = indexChild.frontmatter.order;
+          ensuredFrontmatter.order = indexChild.frontmatter.order;
         }
         if (indexChild.frontmatter.title) {
-          node.title = indexChild.frontmatter.title as string;
+          node.title = indexChild.frontmatter.title;
+          ensuredFrontmatter.title = indexChild.frontmatter.title;
         }
+
+        node.frontmatter = ensuredFrontmatter;
       }
     }
   }

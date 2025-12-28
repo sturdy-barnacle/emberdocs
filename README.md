@@ -2,9 +2,9 @@
 
 > Modern documentation framework with Git-native versioning, instant search, and developer-focused design.
 
-[![License](https://img.shields.io/badge/License-AGPL--3.0-green.svg)](LICENSE)
+[![License](https://img.shields.io/badge/License-Source%20Available-lightgrey.svg)](LICENSE)
 [![Status](https://img.shields.io/badge/Status-In%20Development-yellow.svg)]()
-[![Next.js](https://img.shields.io/badge/Next.js-14+-black.svg)](https://nextjs.org/)
+[![Next.js](https://img.shields.io/badge/Next.js-16+-black.svg)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5+-blue.svg)](https://www.typescriptlang.org/)
 
 ---
@@ -83,7 +83,7 @@ EmberDocs is a modern documentation framework designed for developers who want:
 
 | Layer | Technology |
 |-------|-----------|
-| **Frontend** | Next.js 14+, React 18+, TypeScript 5+ |
+| **Frontend** | Next.js 16+, React 18+, TypeScript 5+ |
 | **Styling** | Tailwind CSS 3+ |
 | **Database** | PostgreSQL 14+, Prisma ORM |
 | **Search** | FlexSearch (client-side) |
@@ -138,7 +138,7 @@ emberdocs/
 ### For Contributors
 
 - **[Development Roadmap](docs/emberdocs-roadmap.md)** - 16-week development timeline
-- **[Licensing](docs/EMBERDOCS-LICENSING.md)** - AGPL-3.0 open source license
+- **[Licensing](docs/EMBERDOCS-LICENSING.md)** - Proprietary core license (source-available) and GPLv3 SDK boundary
 
 ---
 
@@ -191,7 +191,7 @@ Plugin SDK, performance optimization, component library, and hosted service.
 
 ## 🔐 License
 
-- **Core Framework:** AGPL-3.0 (open source, strong copyleft)
+- **Core Framework:** Proprietary source-available license (free to use and self-host; redistribution is not permitted)
 - **Plugin SDK:** GPLv3 (open source)
 - **Hosted Service:** Proprietary (optional premium offering)
 
@@ -232,7 +232,7 @@ npm run dev
 2. **Developer First** - Built by developers, for developers
 3. **Privacy Matters** - No tracking, no data collection
 4. **Performance Obsessed** - Every millisecond counts
-5. **Open & Transparent** - Open source core, open SDK
+5. **Open & Transparent** - Source-available core, open SDK
 
 ---
 

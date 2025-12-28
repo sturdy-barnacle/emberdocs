@@ -156,8 +156,8 @@ Closes #42"
 
 **Before adding new dependencies:**
 1. Check the dependency's license
-2. Verify compatibility with EmberDocs AGPL-3.0 license
-3. AGPL-3.0 is compatible with most open source licenses (MIT, Apache, BSD, etc.)
+2. Ensure the license is allowed by our dependency allowlist (run `npm run license-check`)
+3. Prefer permissive licenses (MIT, Apache-2.0, BSD) and avoid strong copyleft (GPL, AGPL) in the core framework
 4. Update NOTICES.md when adding dependencies
 
 **Automated checking:**

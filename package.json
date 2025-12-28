@@ -2,7 +2,7 @@
   "name": "emberdocs",
   "version": "0.0.0",
   "private": true,
-  "license": "UNLICENSED",
+  "license": "SEE LICENSE IN LICENSE",
   "scripts": {
     "dev": "next dev",
     "prebuild": "tsx scripts/build-search-index.ts",
@@ -56,7 +56,6 @@
     "ts-jest": "^29.4.6",
     "ts-node": "^10.9.2",
     "tsx": "^4.21.0",
-    "typescript": "^5.9.3",
-    "license-checker": "^25.0.1"
+    "typescript": "^5.9.3"
   }
 }

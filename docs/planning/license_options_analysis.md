@@ -1,10 +1,10 @@
 # License Options Analysis
 
 **Date:** 2025-01-15  
-**Current License:** AGPL-3.0 (GNU Affero General Public License v3)  
-**Status:** Historical - AGPL-3.0 was chosen and implemented
+**Current License:** Proprietary core license (source-available)  
+**Status:** Historical - proprietary licensing was chosen and implemented
 
-> **NOTE: This document is historical. After analysis, EmberDocs was switched to AGPL-3.0. See [EMBERDOCS-LICENSING.md](../EMBERDOCS-LICENSING.md) for current licensing information.**
+> **NOTE: This document is historical. EmberDocs core uses a proprietary source-available license. See [EMBERDOCS-LICENSING.md](../EMBERDOCS-LICENSING.md) for current licensing information.**
 
 ---
 
