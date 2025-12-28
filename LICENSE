@@ -6,9 +6,7 @@ All rights reserved.
 This license applies to the EmberDocs core framework source code in this repository,
 except for any files or directories that include a different license notice.
 
-In particular:
-- The `sdk/` directory (when present) is licensed separately under the GNU General Public License v3.
-- Third-party dependencies are licensed under their respective licenses.
+Third-party dependencies are licensed under their respective licenses.
 
 By using, copying, or modifying the Software, you agree to the terms below.
 

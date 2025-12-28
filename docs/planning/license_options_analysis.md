@@ -174,8 +174,7 @@
 
 **Approach:**
 - Core framework: Keep proprietary license
-- Plugin SDK: Already planned for GPL v3
-- Consider: Release some components under GPL for community
+- Consider: Release some components under a separate open-source license for community (only if demand emerges)
 
 **Pros:**
 - Best of both worlds

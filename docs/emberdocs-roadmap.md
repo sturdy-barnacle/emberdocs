@@ -749,7 +749,6 @@ npx emberdocs migrate --from docusaurus ./my-docs
 
 ### v1.3 (Weeks 25-28)
 - GraphQL API
-- Plugin system
 - Theme marketplace
 - Advanced analytics
 
@@ -795,7 +794,6 @@ npx emberdocs migrate --from docusaurus ./my-docs
 - 1,000 GitHub stars
 - 100 production deployments
 - 20+ community contributors
-- 5+ ecosystem plugins
 
 **Revenue (Premium):**
 - 50 paying customers

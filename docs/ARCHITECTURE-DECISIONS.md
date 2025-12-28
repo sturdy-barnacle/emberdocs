@@ -151,50 +151,19 @@ Versions are defined by Git tags (e.g., `v1.0`, `v2.0`) or branch names in the d
 
 ---
 
-## ADL-006: AGPL-3.0 Core + GPLv3 Plugin SDK for Licensing
-
-**Date:** 2025-12-20  
-**Updated:** 2025-12-28 (superseded)  
-**Status:** Superseded by ADL-013  
-**Context:**
-- EmberDocs aims to be free-to-self-host (core framework) with strong copyleft protection
-- Plugins (themes, integrations) should be community-extensible; encourage open-source contributions
-- Need to ensure network service providers share source code modifications
-
-**Decision:**
-- **Core framework:** AGPL-3.0 license, open source with strong copyleft (ensures network service providers share source code)
-- **Plugin SDK:** GPLv3 license; plugins must be open-source, but can integrate with proprietary code
-- **Licensed integrations:** Separate paid tier for official plugins/themes (future)
-
-**Alternatives Considered:**
-- Fully open-source (MIT): Strong community, but harder to monetize; no revenue for maintenance
-- Fully proprietary: Limits adoption and community plugins; not developer-friendly
-- Dual licensing (AGPL + commercial): Stronger copyleft, but can discourage enterprise adoption
-
-**Consequences:**
-- ✅ Free core appeals to developers and small teams
-- ✅ GPL plugins encourage community contributions while protecting against forks
-- ✅ Clear path to monetization via paid plugins/themes
-- ⚠️ GPL licensing may deter some commercial users (need clear legal guidance)
-- ⚠️ Requires discipline to categorize code as core vs. plugin
-
-**Related Docs:** `EMBERDOCS-LICENSING.md`, `LICENSING-UPDATE-SUMMARY.md`
-
----
-
 ## ADL-007: Phase-Based MVP Development (6-Week Plan)
 
 **Date:** 2025-12-23
 **Status:** Accepted
 **Context:**
-- Project scope is large (versioning, search, theming, plugins, analytics)
+- Project scope is large (versioning, search, theming, analytics)
 - Team is small; need to prioritize ruthlessly
 - Early feedback from docs authors and users is critical
 
 **Decision:**
 Split MVP into 2 phases over 6 weeks:
 - **Phase 01 (Weeks 1-3):** Core engine (content loading, TOC/nav generation, syntax highlighting, dark/light themes, instant search)
-- **Phase 02 (Weeks 4-6):** Stabilization & plugins (accessibility, perf budgets, plugin hooks, CI integration, expanded docs)
+- **Phase 02 (Weeks 4-6):** Stabilization (accessibility, perf budgets, CI integration, expanded docs)
 
 Full feature set (versioning, team accounts, analytics) deferred to Beta/v1.0.
 
@@ -211,41 +180,6 @@ Full feature set (versioning, team accounts, analytics) deferred to Beta/v1.0.
 - ⚠️ Deferred features (versioning, analytics) may feel incomplete
 
 **Related Docs:** `mvp_phase01of02.md`, `mvp_phase02of02.md`, `emberdocs-roadmap.md`
-
----
-
-## ADL-008: Plugin System — Minimal Hooks for MVP (4 Hooks)
-
-**Date:** 2025-12-23
-**Status:** Accepted
-**Context:**
-- EmberDocs needs extensibility for themes, custom transformers, and integrations
-- Risk: Too many hooks = scope creep; too few = plugins can't do useful things
-- MVP Phase 02 (Week 2) allocates limited time for plugin system design
-
-**Decision:**
-Implement 4 lifecycle hooks for MVP: `onBuild`, `onParseMD`, `onSearchIndex`, `onRender`.
-- `onBuild`: Runs at start of build; can generate assets or config
-- `onParseMD`: Transforms parsed Markdown AST (e.g., inject metadata, custom syntax)
-- `onSearchIndex`: Enriches search index (e.g., boost certain docs, add custom fields)
-- `onRender`: Post-processes rendered HTML (e.g., theme variants, inject analytics)
-
-**Design for Extensibility:** Use a hook registry pattern so v1.0 can add more hooks without breaking existing plugins. Example: `plugin.hooks.register('onBuild', callback)` instead of `plugin.onBuild = callback`.
-
-**Alternatives Considered:**
-- Minimal (2 hooks): Too restrictive; couldn't support common use cases
-- Rich (8+ hooks): Scope creep; delays Phase 02; overkill for MVP
-- None (no plugins yet): Misses extensibility opportunity; harder to retrofit later
-
-**Consequences:**
-- ✅ Covers 80% of plugin use cases (themes, metadata, search, rendering)
-- ✅ Scoped and shippable in Phase 02
-- ⚠️ Defers CLI commands, real-time webhooks, component system to v1.0
-- ⚠️ Requires sample plugins to validate design adequacy
-
-**Deferred to v1.0:** CLI hooks, theme system, component registration, real-time indexing.
-
-**Related Docs:** `docs/planning/mvp_phase02of02.md` (D2.4), `docs/FEATURE-DEPENDENCIES.md`
 
 ---
 
@@ -422,19 +356,16 @@ Implement **WCAG 2.1 Level AA** as MVP target. Phase 02 Week 1 (D2.2) includes 3
 
 ---
 
-## ADL-013: Proprietary Core License (Source-Available) + GPLv3 SDK Boundary
+## ADL-013: Proprietary Core License (Source-Available)
 
 **Date:** 2025-12-28  
 **Status:** Accepted
 **Context:**
 - EmberDocs core is intended to be free to use and self-host while restricting redistribution of the core framework.
-- The project needs a clear boundary for an open-source Plugin SDK.
 - Documentation and marketing must reflect the license model accurately to avoid confusion.
 
 **Decision:**
-- **Core framework:** Proprietary source-available license (everything outside `sdk/`). See `LICENSE`.
-- **Plugin SDK:** GPLv3 (`sdk/`). See `sdk/LICENSE`.
-- The core framework must not depend on code within `sdk/` to keep licensing boundaries clear.
+- **Core framework:** Proprietary source-available license. See `LICENSE`.
 - Docs and marketing must not describe the core framework as open source.
 
 **Alternatives Considered:**
@@ -443,13 +374,11 @@ Implement **WCAG 2.1 Level AA** as MVP target. Phase 02 Week 1 (D2.2) includes 3
 - Dual licensing: increases operational and legal overhead.
 
 **Consequences:**
-- ✅ Clear boundary between proprietary core and GPLv3 SDK
 - ✅ Free-to-self-host core remains available to users
 - ✅ Less risk of license messaging drift across docs and marketing
-- ⚠️ Requires discipline to keep SDK and core dependencies isolated
 - ⚠️ Requires clear contributor guidance on redistribution restrictions
 
-**Related Docs:** `LICENSE`, `docs/EMBERDOCS-LICENSING.md`, `sdk/README.md`, `NOTICES.md`
+**Related Docs:** `LICENSE`, `docs/EMBERDOCS-LICENSING.md`, `NOTICES.md`
 
 ---
 

@@ -138,7 +138,7 @@ emberdocs/
 ### For Contributors
 
 - **[Development Roadmap](docs/emberdocs-roadmap.md)** - 16-week development timeline
-- **[Licensing](docs/EMBERDOCS-LICENSING.md)** - Proprietary core license (source-available) and GPLv3 SDK boundary
+- **[Licensing](docs/EMBERDOCS-LICENSING.md)** - Proprietary core license (source-available)
 
 ---
 
@@ -155,7 +155,6 @@ emberdocs/
 
 ### Advanced Features
 - 🔄 Multi-language support (planned)
-- 🔄 Plugin system (GPLv3)
 - 🔄 API documentation generator
 - 🔄 Interactive examples
 - 🔄 Version comparison
@@ -183,7 +182,7 @@ Core documentation engine with markdown parsing, basic search, and dark mode.
 Multi-version support, advanced search, mobile navigation, and CLI tool.
 
 ### **v1.0** (Weeks 13-16)
-Plugin SDK, performance optimization, component library, and hosted service.
+Performance optimization, component library, and hosted service.
 
 👉 **[View Detailed Roadmap](docs/emberdocs-roadmap.md)**
 
@@ -192,7 +191,6 @@ Plugin SDK, performance optimization, component library, and hosted service.
 ## 🔐 License
 
 - **Core Framework:** Proprietary source-available license (free to use and self-host; redistribution is not permitted)
-- **Plugin SDK:** GPLv3 (open source)
 - **Hosted Service:** Proprietary (optional premium offering)
 
 See **[EMBERDOCS-LICENSING.md](docs/EMBERDOCS-LICENSING.md)** for details.
@@ -232,7 +230,7 @@ npm run dev
 2. **Developer First** - Built by developers, for developers
 3. **Privacy Matters** - No tracking, no data collection
 4. **Performance Obsessed** - Every millisecond counts
-5. **Open & Transparent** - Source-available core, open SDK
+5. **Open & Transparent** - Source-available core
 
 ---
 

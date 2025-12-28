@@ -755,7 +755,6 @@ https://emberdocs.com/brand/logos.zip
 
 **Licensing Details:**
 - "Core: proprietary source-available license"
-- "Plugin SDK: GPLv3"
 - "Hosted Service: Proprietary (optional premium offering)"
 - "Full licensing details at emberdocs.com/licensing"
 
