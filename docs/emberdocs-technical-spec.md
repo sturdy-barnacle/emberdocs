@@ -8,14 +8,14 @@
 
 ## Executive Summary
 
-EmberDocs is an open-source documentation framework designed for indie developers who need simple, extensible, and beautiful documentation without the complexity of enterprise solutions. The product addresses two core problems: documentation is annoying to maintain for developers and difficult to navigate for users.
+EmberDocs is a source-available documentation framework designed for indie developers who need simple, extensible, and beautiful documentation without the complexity of enterprise solutions. The product addresses two core problems: documentation is annoying to maintain for developers and difficult to navigate for users.
 
 **Mission:** Provide drop-in documentation that works in 30 seconds, grows with your needs, and respects user privacy.
 
 **Target Market:** Indie developers, OSS maintainers, small teams who want free, self-hosted documentation with optional premium hosting.
 
 **Business Model:**
-- **OSS (Free):** Full-featured framework, unlimited usage, self-hosted
+- **Self-hosted (Free):** Full-featured framework, unlimited usage, self-hosted
 - **Premium ($15/mo):** Hosted version with zero-deployment, AI-powered search, advanced analytics
 
 ---
@@ -48,7 +48,7 @@ EmberDocs is an open-source documentation framework designed for indie developer
 ### Technology Stack
 
 **Frontend:**
-- Next.js 14+ (App Router)
+- Next.js 16+ (App Router)
 - React 18+
 - TypeScript 5+
 - Tailwind CSS 3+
@@ -309,24 +309,34 @@ docs/
 ```
 
 **Ordering Rules:**
-1. Files with numeric prefixes (01-, 02-) sorted numerically
-2. `index.md` always first in section
-3. Remaining files alphabetically
-4. Folders alphabetically unless numeric prefix
+1. Items with `order` field in frontmatter are sorted numerically (lower numbers first)
+2. Items without `order` field are sorted alphabetically after ordered items
+3. Folders always appear before documents in the same parent
+4. Within each group (ordered vs. unordered), the respective sorting applies
 
-**Custom Ordering (Optional):**
+**Custom Ordering via Frontmatter:**
 
-```yaml
-# docs/_navigation.yml
-- title: Getting Started
-  path: /getting-started
-- title: Installation
-  path: /installation
-- title: API
-  children:
-    - title: Authentication
-      path: /api/authentication
+Add an `order` field to your markdown file's frontmatter:
+
+```markdown
+---
+title: Getting Started
+order: 1
+---
+
+# Getting Started
 ```
+
+```markdown
+---
+title: Installation
+order: 2
+---
+
+# Installation
+```
+
+Files without an `order` field will be sorted alphabetically after all ordered items. This allows you to control sidebar order without renaming files.
 
 ### 3. Search System (`lib/search.ts`)
 

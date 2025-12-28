@@ -735,11 +735,13 @@ https://emberdocs.com/brand/logos.zip
 - "Free to self-host"
 - "Source-available"
 - "View and study the code"
+- "Proprietary core license"
+- "Redistribution not permitted" (core framework)
 
 **Avoid these terms:**
-- "Open source" (technically incorrect)
-- "MIT Licensed" (incorrect)
-- "Fork and contribute" (cannot redistribute)
+- "Open source" (core framework is proprietary)
+- "AGPL-3.0" for the core framework
+- "Fork and redistribute" (core redistribution is not permitted)
 
 ### Approved Messaging
 
@@ -752,8 +754,9 @@ https://emberdocs.com/brand/logos.zip
 - "EmberDocs • Free self-hosted documentation framework"
 
 **Licensing Details:**
-- "Core: Proprietary (free to self-install/self-host)"
+- "Core: proprietary source-available license"
 - "Plugin SDK: GPLv3"
+- "Hosted Service: Proprietary (optional premium offering)"
 - "Full licensing details at emberdocs.com/licensing"
 
 ---

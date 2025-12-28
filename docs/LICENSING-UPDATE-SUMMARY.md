@@ -2,7 +2,9 @@
 
 **Date:** December 2025  
 **Updated by:** Claude  
-**Status:** Complete
+**Status:** Historical Document
+
+> **NOTE: This document is historical. EmberDocs core is licensed under a proprietary source-available license. See `LICENSE` and `docs/EMBERDOCS-LICENSING.md` for current licensing information.**
 
 ---
 
@@ -171,10 +173,12 @@ A: Yes! You can modify EmberDocs for your own installation. However, you cannot 
 - ✅ Update style guide (DONE)
 
 ### Before Launch
-- [ ] Create LICENSE-CORE.txt file (legal review)
+- [x] Create LICENSE file (custom proprietary license)
 - [ ] Create LICENSE-PLUGIN-SDK.txt (GPLv3)
-- [ ] Update GitHub repository with license
-- [ ] Add license notice to all source files
+- [x] Update package.json with license field
+- [x] Update documentation to reference LICENSE file
+- [ ] Update GitHub repository with license (when repository is public)
+- [ ] Add license notice to all source files (optional - using LICENSE file only)
 - [ ] Create FAQ page on website
 - [ ] Update Terms of Service
 

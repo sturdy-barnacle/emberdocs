@@ -1,0 +1,130 @@
+# AI Assistant Guidelines — EmberDocs
+
+**IMPORTANT:** This file, `claude.md`, and `AGENTS.md` must stay in sync. See "Sync Instructions" at bottom.
+
+**For universal development standards applicable to any project, see:** `DEVELOPMENT-STANDARDS.md`
+
+---
+
+## Universal Standards (Apply to All Projects)
+
+See `DEVELOPMENT-STANDARDS.md` for complete details on:
+- Code style (TypeScript strict, Prettier, ESLint, 2-space indentation)
+- Testing strategy (unit/integration/E2E pyramid, Jest, ≥70% coverage)
+- Accessibility (WCAG 2.1 Level AA minimum)
+- Security (input validation, secrets, dependencies)
+- Git workflow (Conventional Commits, feature branches)
+- Documentation (README, QUICK-REFERENCE, progress logs, API docs)
+- Performance targets (Lighthouse ≥85, bundle <300KB gzipped)
+- PR requirements (tests, docs, scope)
+
+---
+
+## Project-Specific Rules (EmberDocs)
+
+### Tech Stack
+- **Framework:** Next.js 16 with App Router
+- **Language:** TypeScript (strict mode required)
+- **Styling:** Tailwind CSS + CSS Variables (dark-first theme)
+- **Testing:** Jest + Testing Library
+- **Search:** FlexSearch (pre-built index, <100ms queries)
+- **Versioning:** Git-tag based with graceful fallback
+
+### Code Organization
+- `src/app/` — Next.js routes, layouts, pages (App Router)
+- `src/lib/` — Utilities, business logic, content parsing
+- `src/components/` — Reusable React components
+- `docs/` — Developer documentation, planning, progress
+- `user-docs/` — User guides (setup, deployment, troubleshooting)
+- `brand/` — Design assets, style guide, logos
+
+### Critical Modules (D1.1 Critical Path)
+1. **Content Pipeline** (`src/lib/content.ts`) — Markdown/MDX parsing, frontmatter, TOC
+2. **Navigation Generator** (`src/lib/navigation.ts`) — Sidebar nav from file tree
+3. **Search Indexing** (`src/lib/search.ts`) — FlexSearch index building
+4. **Doc Page Component** (`src/app/docs/[...slug]/page.tsx`) — Renders parsed content
+
+### Build & Test Commands
+```bash
+npm install        # Install dependencies
+npm run dev        # Next.js dev server (http://localhost:3000)
+npm run lint       # ESLint + Prettier check
+npm run typecheck  # TypeScript strict mode check
+npm test           # Jest unit tests
+npm run check      # Full CI suite (lint → typecheck → test → license-check)
+npm run license-check  # Verify all dependency licenses
+npm run build      # Production build
+npm run format     # Auto-format with Prettier
+```
+
+### File Naming
+- **Components:** `PascalCase.tsx` (e.g., `SearchPalette.tsx`)
+- **Utilities:** `kebab-case.ts` (e.g., `parse-markdown.ts`)
+- **Tests:** `*.test.ts` or `*.spec.ts`
+- **Markdown docs:** `Title Case.md` (e.g., `QUICK-REFERENCE.md`)
+
+### Documentation Requirements
+Every PR must include:
+1. **Progress log:** Create `docs/progress/YYYY_MM_DD.md` with work summary, blockers, next steps
+2. **Changelog:** Update `CHANGELOG.md` under `[Unreleased]` section
+3. **ADL entry:** If major architectural decision, create entry in `docs/ARCHITECTURE-DECISIONS.md`
+4. **User docs:** Update `user-docs/` if UI/behavior changed
+5. **Developer docs:** Update `docs/` if architecture/structure changed
+
+### Git Workflow
+- **Branch:** `feature/name`, `fix/name`, `chore/name`
+- **Commit:** Imperative, lowercase (e.g., `feat(search): add FlexSearch indexing`)
+- **PR:** Link issues, include testing checklist, scope to one feature
+
+### Key Decisions (Locked in ADL)
+- **Plugins:** 4 lifecycle hooks (onBuild, onParseMD, onSearchIndex, onRender)
+- **Search:** <100ms per query on 1000 docs (Week 1 spike to validate)
+- **Versioning:** Git tags with fallback to single version
+- **Testing:** Hybrid TDD (D1.1) + iterate approach (D1.2–D1.4)
+- **Accessibility:** WCAG 2.1 Level AA (US ADA + EU EN 301 549)
+
+### Security & Configuration
+- ✅ Commit: `.env.example` (template only)
+- ❌ Never commit: `.env.local`, `.env.production`, secrets
+- Use env vars for all secrets; never hardcode
+- Validate all user input; sanitize HTML outputs
+
+### License Compliance
+- ✅ Core framework is licensed under a proprietary source-available license (see `LICENSE`)
+- ✅ Plugin SDK (`sdk/`) is GPLv3 (see `sdk/LICENSE`)
+- ✅ All dependencies are license-compliant with the project's allowlist
+- ✅ NOTICES.md file documents all third-party licenses
+- ✅ Automated license checking via `npm run license-check`
+- ✅ License check integrated into `npm run check` command
+- **When adding dependencies:**
+  - Check license compatibility before installing
+  - Update NOTICES.md with new dependencies
+  - Run `npm run license-check` to verify no conflicts
+  - Avoid GPL, AGPL, or other strong copyleft licenses in core framework dependencies
+
+### Design Assets
+- Store originals in `brand/`, `logos/`, `mockups/`
+- Add new variants as separate files, never overwrite originals
+- Keep style guide in `brand/EMBERDOCS-STYLE-GUIDE.md`
+
+---
+
+## Sync Instructions
+
+**These three files must always be in sync:**
+1. **.cursorrules** (this file) — Concise rules for AI assistants
+2. **claude.md** — Detailed guidelines for humans
+3. **AGENTS.md** — Contributing process and standards
+
+**When updating standards:**
+- [ ] Update all three files with consistent changes
+- [ ] Keep universal rules (DEVELOPMENT-STANDARDS.md section) identical across all three
+- [ ] Project-specific overrides can be formatted differently per file
+- [ ] Include "Sync Instructions" section in each file
+
+**Changes that require sync:**
+- New coding style rule → add to all three files
+- New tool added (linter, test framework, etc.) → update all three
+- New documentation requirement → add to all three
+- Architecture decision locked → add to ADL + all three files
+- Phase plan updated → reflect in guidelines

@@ -544,7 +544,7 @@ All text meets WCAG 2.1 Level AA:
 ## Technology Stack
 
 **Frontend Framework:**
-- Next.js 14+ (App Router)
+- Next.js 16+ (App Router)
 - React 18+
 - TypeScript 5+
 

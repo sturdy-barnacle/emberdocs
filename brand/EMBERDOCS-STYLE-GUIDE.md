@@ -632,20 +632,23 @@ Thick:   2.5px (for emphasis)
 ### Licensing Messaging
 
 **Correct terminology:**
-- "Free to use forever" (not "open source")
-- "Source-available" (can view/study code)
+- "Free to use forever"
+- "Free to self-host"
+- "Source-available"
 - "Self-host on your infrastructure"
 - "Free self-hosted version"
+- "View and study the code"
+- "Proprietary core license"
 
 **Avoid:**
-- "MIT Licensed" or "Open Source"
-- "Fully open source"
-- Any implication users can redistribute
+- "Open source" (core framework is proprietary)
+- "AGPL-3.0" for the core framework
+- "Fork and redistribute" (core redistribution is not permitted)
 
 **License structure:**
-- Core: Proprietary (free to self-install/self-host)
+- Core: proprietary source-available license
 - Plugin SDK: GPLv3
-- Hosted/SaaS: Proprietary
+- Hosted/SaaS: Proprietary (optional premium offering)
 
 ### Examples
 

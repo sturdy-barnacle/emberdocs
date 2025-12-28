@@ -102,7 +102,7 @@ describe('parseMarkdown', () => {
 **Tasks:**
 - [ ] Implement `generateNavigation()` function
 - [ ] Recursive directory scanning
-- [ ] Navigation ordering logic (numeric prefixes)
+- [x] Navigation ordering logic (frontmatter `order` field)
 - [ ] Create NavItem type definitions
 - [ ] Build Sidebar React component
 - [ ] Implement breadcrumb component
@@ -117,7 +117,7 @@ describe('parseMarkdown', () => {
 
 **Success Criteria:**
 - Correctly parses nested folder structures
-- Respects custom ordering (numeric prefixes)
+- Respects custom ordering (frontmatter `order` field)
 - Highlights active page
 - Mobile-responsive sidebar
 
@@ -826,12 +826,12 @@ npx emberdocs migrate --from docusaurus ./my-docs
 ### Business Risks
 
 **Risk:** Low adoption  
-**Mitigation:** Strong OSS positioning, clear differentiation, community building
+**Mitigation:** Strong free-to-self-host positioning, clear differentiation, community building
 
 **Risk:** Competition from established tools  
 **Mitigation:** Focus on simplicity and integration, not feature parity
 
-**Risk:** Sustainability (open source)  
+**Risk:** Sustainability (free self-hosted core)  
 **Mitigation:** Premium tier, ecosystem effects, consulting/support
 
 ---

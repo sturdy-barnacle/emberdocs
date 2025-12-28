@@ -2,9 +2,9 @@
 
 > Modern documentation framework with Git-native versioning, instant search, and developer-focused design.
 
-[![License](https://img.shields.io/badge/License-Proprietary-blue.svg)](docs/EMBERDOCS-LICENSING.md)
+[![License](https://img.shields.io/badge/License-Source%20Available-lightgrey.svg)](LICENSE)
 [![Status](https://img.shields.io/badge/Status-In%20Development-yellow.svg)]()
-[![Next.js](https://img.shields.io/badge/Next.js-14+-black.svg)](https://nextjs.org/)
+[![Next.js](https://img.shields.io/badge/Next.js-16+-black.svg)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5+-blue.svg)](https://www.typescriptlang.org/)
 
 ---
@@ -19,14 +19,49 @@ cd emberdocs
 # Install dependencies
 npm install
 
-# Set up environment variables
+# Set up environment variables (optional)
 cp .env.example .env.local
+
+# Build search index
+npm run build:search
 
 # Run development server
 npm run dev
 ```
 
 Visit `http://localhost:3000` to see your documentation site.
+
+**Note:** By default, the root route (`/`) redirects to your documentation index. To show the EmberDocs framework marketing landing page, set `EMBERDOCS_SHOW_LANDING=true` in `.env.local`.
+
+### Custom Documentation Content Directory
+
+By default, EmberDocs uses `docs/examples/` for documentation files. You can customize this by setting `EMBERDOCS_CONTENT_DIR` in `.env.local`:
+
+```bash
+# In .env.local
+EMBERDOCS_CONTENT_DIR=docs/content  # Files stored in docs/content/ folder
+```
+
+After changing the directory, rebuild the search index:
+```bash
+npm run build:search
+```
+
+### Custom Documentation Base Route
+
+By default, documentation pages are served at `/docs/*`. You can change this URL prefix by setting `EMBERDOCS_BASE_ROUTE` in `.env.local`:
+
+```bash
+# In .env.local
+EMBERDOCS_BASE_ROUTE=/documentation  # URLs: /documentation/getting-started/intro
+EMBERDOCS_BASE_ROUTE=/help           # URLs: /help/getting-started/intro
+```
+
+**Example:** Use different directory and URL:
+```bash
+EMBERDOCS_CONTENT_DIR=content              # Files in content/ folder
+EMBERDOCS_BASE_ROUTE=/documentation        # URLs at /documentation/*
+```
 
 ---
 
@@ -48,7 +83,7 @@ EmberDocs is a modern documentation framework designed for developers who want:
 
 | Layer | Technology |
 |-------|-----------|
-| **Frontend** | Next.js 14+, React 18+, TypeScript 5+ |
+| **Frontend** | Next.js 16+, React 18+, TypeScript 5+ |
 | **Styling** | Tailwind CSS 3+ |
 | **Database** | PostgreSQL 14+, Prisma ORM |
 | **Search** | FlexSearch (client-side) |
@@ -67,7 +102,8 @@ emberdocs/
 │   ├── emberdocs-database-schema.md
 │   ├── emberdocs-api-spec.md
 │   ├── emberdocs-roadmap.md
-│   ├── MVP-TO-V1-ROADMAP.md       # Phased development plan
+│   ├── planning/                  # Phase plans (e.g., mvp_phase01of02.md)
+│   ├── progress/                  # Daily progress logs
 │   ├── USER-STORIES.md            # User stories & personas
 │   └── EMBERDOCS-LICENSING.md
 ├── brand/                         # 🎨 Brand & design system
@@ -89,7 +125,7 @@ emberdocs/
 - **[Technical Specification](docs/emberdocs-technical-spec.md)** - Complete technical overview
 - **[Database Schema](docs/emberdocs-database-schema.md)** - Data models and storage
 - **[API Specification](docs/emberdocs-api-spec.md)** - REST and GraphQL endpoints
-- **[MVP to v1 Roadmap](docs/MVP-TO-V1-ROADMAP.md)** - Phased development plan
+- **[Roadmap](docs/emberdocs-roadmap.md)** - Phased development plan
 - **[User Stories](docs/USER-STORIES.md)** - User personas and stories
 
 ### For Designers
@@ -102,7 +138,7 @@ emberdocs/
 ### For Contributors
 
 - **[Development Roadmap](docs/emberdocs-roadmap.md)** - 16-week development timeline
-- **[Licensing](docs/EMBERDOCS-LICENSING.md)** - Open source and proprietary components
+- **[Licensing](docs/EMBERDOCS-LICENSING.md)** - Proprietary core license (source-available) and GPLv3 SDK boundary
 
 ---
 
@@ -149,15 +185,15 @@ Multi-version support, advanced search, mobile navigation, and CLI tool.
 ### **v1.0** (Weeks 13-16)
 Plugin SDK, performance optimization, component library, and hosted service.
 
-👉 **[View Detailed Roadmap](docs/MVP-TO-V1-ROADMAP.md)**
+👉 **[View Detailed Roadmap](docs/emberdocs-roadmap.md)**
 
 ---
 
 ## 🔐 License
 
-- **Core Framework:** Proprietary (free to self-host, source-available)
+- **Core Framework:** Proprietary source-available license (free to use and self-host; redistribution is not permitted)
 - **Plugin SDK:** GPLv3 (open source)
-- **Hosted Service:** Proprietary ($15/month optional)
+- **Hosted Service:** Proprietary (optional premium offering)
 
 See **[EMBERDOCS-LICENSING.md](docs/EMBERDOCS-LICENSING.md)** for details.
 
@@ -168,7 +204,7 @@ See **[EMBERDOCS-LICENSING.md](docs/EMBERDOCS-LICENSING.md)** for details.
 We welcome contributions! Here's how to get started:
 
 1. **Read the docs** - Start with [PROJECT-OVERVIEW.md](docs/PROJECT-OVERVIEW.md)
-2. **Review the roadmap** - Check [MVP-TO-V1-ROADMAP.md](docs/MVP-TO-V1-ROADMAP.md)
+2. **Review the roadmap** - Check [emberdocs-roadmap.md](docs/emberdocs-roadmap.md)
 3. **Pick a user story** - See [USER-STORIES.md](docs/USER-STORIES.md)
 4. **Fork & submit PR** - Follow our coding standards
 
