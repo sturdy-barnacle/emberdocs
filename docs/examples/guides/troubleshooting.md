@@ -1,7 +1,7 @@
 ---
 title: "Troubleshooting"
 slug: "guides/troubleshooting"
-author: "EmberDocs Team"
+
 date: "2025-01-15"
 tags: ["guides", "troubleshooting"]
 published: true

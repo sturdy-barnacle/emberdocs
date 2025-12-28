@@ -1,7 +1,7 @@
 ---
 title: "Advanced Features"
 slug: "guides/advanced-features"
-author: "EmberDocs Team"
+
 date: "2025-01-15"
 tags: ["guides", "advanced"]
 published: true
@@ -363,7 +363,7 @@ export const metadata: Metadata = {
   "@type": "SoftwareSourceCode",
   "name": "EmberDocs",
   "description": "Modern documentation framework",
-  "license": "Proprietary"
+  "license": "AGPL-3.0"
 }
 ```
 

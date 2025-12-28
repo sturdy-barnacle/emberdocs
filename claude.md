@@ -235,17 +235,17 @@ cp .env.example .env.local
 ### License Compliance & Third-Party Notices
 
 **Current Status:**
-- ✅ All dependencies are compatible with proprietary license
+- ✅ All dependencies are compatible with AGPL-3.0 license
 - ✅ NOTICES.md file documents third-party licenses
 - ✅ Automated license checking via `npm run license-check`
 - ✅ License check integrated into `npm run check` command
-- ✅ No GPL/AGPL dependencies found
+- ✅ AGPL-3.0 is compatible with most open source licenses (MIT, Apache, BSD, LGPL, etc.)
 
 **When adding dependencies:**
 - Check license compatibility before installing
 - Update NOTICES.md with new dependencies
 - Run `npm run license-check` to verify no conflicts
-- Avoid GPL, AGPL, or other strong copyleft licenses
+- AGPL-3.0 is compatible with most permissive and weak copyleft licenses
 
 **License checking:**
 - `npm run license-check` - Verify all dependency licenses

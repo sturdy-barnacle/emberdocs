@@ -1,7 +1,7 @@
 ---
 title: "Utilities Reference"
 slug: "api-reference/utilities"
-author: "EmberDocs Team"
+
 date: "2025-01-15"
 tags: ["api", "utilities"]
 published: true

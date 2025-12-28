@@ -14,48 +14,6 @@ cp .env.example .env.local  # add required secrets/keys
 - Keep `.env.local` private; never commit it.
 - Toggle optional integrations (analytics, semantic search) via env flags—defaults should work offline.
 
-## Frontmatter Editing (Optional)
-
-EmberDocs includes an optional frontmatter editor that allows non-technical users to edit document metadata without YAML knowledge.
-
-### Enabling the Editor
-
-To enable the frontmatter editing feature, set the following in your `.env.local`:
-
-```bash
-NEXT_PUBLIC_EMBERDOCS_ENABLE_EDITING=true
-```
-
-### Authentication Options
-
-You can use one of two authentication methods:
-
-#### Option 1: Development Token (Local Development)
-
-For local development, you can use a simple token:
-
-```bash
-# Generate a secure token
-openssl rand -hex 32
-
-# Add to .env.local
-EMBERDOCS_DEV_EDIT_TOKEN=your-generated-token-here
-```
-
-#### Option 2: Magic SDK (Production)
-
-For production deployments, use Magic SDK for passwordless authentication:
-
-1. See [Magic SDK Setup Guide](../docs/MAGIC-SDK-SETUP.md) for detailed instructions
-2. Add the following to your `.env.local`:
-   ```bash
-   NEXT_PUBLIC_MAGIC_PUBLISHABLE_KEY=pk_live_...
-   MAGIC_SECRET_KEY=sk_live_...
-   EMBERDOCS_ALLOWED_EDITORS=editor1@example.com,editor2@example.com
-   ```
-
-The editor will only appear when `NEXT_PUBLIC_EMBERDOCS_ENABLE_EDITING=true` is set and at least one authentication method is configured.
-
 ## Homepage Behavior
 
 By default, the root route (`/`) redirects to your documentation index (`index.md`). This means when users visit your deployed site, they'll see your documentation homepage immediately.
@@ -69,6 +27,82 @@ By default, the root route (`/`) redirects to your documentation index (`index.m
 - This is the recommended setup for your own documentation site
 
 ## Configuration Options
+
+### Branding & Metadata
+
+EmberDocs supports environment variables to customize branding and metadata throughout your documentation site:
+
+```bash
+# Default author name (used when document frontmatter doesn't specify an author)
+EMBERDOCS_DEFAULT_AUTHOR=Your Company Name
+
+# Company or organization name (used in headers, metadata, and page titles)
+EMBERDOCS_COMPANY_NAME=Your Company, Inc.
+
+# Product name (used in headers, metadata, and page titles)
+# Default: EmberDocs
+EMBERDOCS_PRODUCT_NAME=Your Product Name
+
+# Primary URL for your company/product (used in links and metadata)
+EMBERDOCS_PRIMARY_URL=https://example.com
+```
+
+**How it works:**
+- **Author**: If a document's frontmatter includes an `author` field, that value is used. Otherwise, `EMBERDOCS_DEFAULT_AUTHOR` is used (if set). If neither is set, no author is displayed.
+- **Product/Company Name**: These values are used in the site header, page titles, and metadata. If `EMBERDOCS_COMPANY_NAME` is set, page titles will be formatted as `{PRODUCT_NAME} - {COMPANY_NAME} Documentation`.
+- **Primary URL**: Can be used in links, footers, or other places where you need to reference your main website.
+
+### Logo Configuration
+
+Add your custom logo to replace the default gradient logo mark:
+
+```bash
+# Path to your logo image (relative to /public directory)
+# Supported formats: PNG, SVG, JPG
+# Example: /logos/my-logo.png
+EMBERDOCS_LOGO_PATH=/logos/your-logo.png
+```
+
+**Steps:**
+1. Place your logo file in the `public` folder (e.g., `public/logos/my-logo.png`)
+2. Set `EMBERDOCS_LOGO_PATH` to the path starting with `/` (relative to `public`)
+3. Restart your dev server
+
+**Tips:** Logo displays at 28x28 pixels. SVG format works best. If not set, the default gradient logo mark is used.
+
+**See also:** [Customization Guide](/docs/guides/customization) for detailed logo setup instructions.
+
+### Navigation Links Configuration
+
+Customize the header navigation menu with your own links:
+
+```bash
+# Header navigation links as JSON object
+# Format: {"Label": "URL", "Another Label": "Another URL"}
+EMBERDOCS_HEADER_LINKS={"Docs": "/docs", "Features": "/#features", "GitHub": "https://github.com/yourorg"}
+```
+
+**Format:** JSON object where keys are labels and values are URLs. External links must start with `http://` or `https://`. Internal links start with `/`.
+
+**Default:** If not set, EmberDocs uses: "Docs", "Features", and "GitHub"
+
+**See also:** [Customization Guide](/docs/guides/customization) for detailed examples and troubleshooting.
+
+### Footer Configuration
+
+Add a footer to your documentation pages:
+
+```bash
+# Footer text content (e.g., copyright notice)
+EMBERDOCS_FOOTER_TEXT=Your Company © 2025
+
+# Footer links as JSON object (same format as header links)
+EMBERDOCS_FOOTER_LINKS={"Privacy": "/privacy", "Terms": "/terms", "Contact": "/contact"}
+```
+
+**Note:** If both `EMBERDOCS_FOOTER_TEXT` and `EMBERDOCS_FOOTER_LINKS` are empty, no footer is displayed.
+
+**See also:** [Customization Guide](/docs/guides/customization) for detailed examples and troubleshooting.
 
 ### Custom Documentation Path
 

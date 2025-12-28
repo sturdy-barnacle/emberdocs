@@ -1,7 +1,7 @@
 ---
 title: "Installation Guide"
 slug: "getting-started/installation"
-author: "EmberDocs Team"
+
 date: "2025-01-15"
 tags: ["getting-started", "installation"]
 published: true

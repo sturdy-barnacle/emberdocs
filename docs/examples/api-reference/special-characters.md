@@ -1,7 +1,7 @@
 ---
 title: "Special Characters & Edge Cases"
 slug: "api-reference/special-characters"
-author: "EmberDocs Team"
+
 date: "2025-01-15"
 tags: ["api", "edge-cases", "special-characters"]
 published: true

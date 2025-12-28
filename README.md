@@ -2,7 +2,7 @@
 
 > Modern documentation framework with Git-native versioning, instant search, and developer-focused design.
 
-[![License](https://img.shields.io/badge/License-Proprietary-blue.svg)](docs/EMBERDOCS-LICENSING.md)
+[![License](https://img.shields.io/badge/License-AGPL--3.0-green.svg)](LICENSE)
 [![Status](https://img.shields.io/badge/Status-In%20Development-yellow.svg)]()
 [![Next.js](https://img.shields.io/badge/Next.js-14+-black.svg)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5+-blue.svg)](https://www.typescriptlang.org/)
@@ -138,7 +138,7 @@ emberdocs/
 ### For Contributors
 
 - **[Development Roadmap](docs/emberdocs-roadmap.md)** - 16-week development timeline
-- **[Licensing](docs/EMBERDOCS-LICENSING.md)** - Open source and proprietary components
+- **[Licensing](docs/EMBERDOCS-LICENSING.md)** - AGPL-3.0 open source license
 
 ---
 
@@ -191,9 +191,9 @@ Plugin SDK, performance optimization, component library, and hosted service.
 
 ## 🔐 License
 
-- **Core Framework:** Proprietary (free to self-host, source-available)
+- **Core Framework:** AGPL-3.0 (open source, strong copyleft)
 - **Plugin SDK:** GPLv3 (open source)
-- **Hosted Service:** Proprietary ($15/month optional)
+- **Hosted Service:** Proprietary (optional premium offering)
 
 See **[EMBERDOCS-LICENSING.md](docs/EMBERDOCS-LICENSING.md)** for details.
 
@@ -232,7 +232,7 @@ npm run dev
 2. **Developer First** - Built by developers, for developers
 3. **Privacy Matters** - No tracking, no data collection
 4. **Performance Obsessed** - Every millisecond counts
-5. **Open & Transparent** - Source-available core, open SDK
+5. **Open & Transparent** - Open source core, open SDK
 
 ---
 

@@ -151,17 +151,18 @@ Versions are defined by Git tags (e.g., `v1.0`, `v2.0`) or branch names in the d
 
 ---
 
-## ADL-006: Proprietary Core + GPLv3 Plugin SDK for Licensing
+## ADL-006: AGPL-3.0 Core + GPLv3 Plugin SDK for Licensing
 
-**Date:** 2025-12-20
-**Status:** Accepted
+**Date:** 2025-12-20  
+**Updated:** 2025-01-15 (switched to AGPL-3.0)  
+**Status:** Accepted (updated)
 **Context:**
-- EmberDocs aims to be free-to-self-host (core framework) but permissively licensed
+- EmberDocs aims to be free-to-self-host (core framework) with strong copyleft protection
 - Plugins (themes, integrations) should be community-extensible; encourage open-source contributions
-- Need to prevent vendor fork-and-resell, while allowing use in proprietary projects
+- Need to ensure network service providers share source code modifications
 
 **Decision:**
-- **Core framework:** Proprietary license, free to self-host (similar to Vercel's Next.js commercial model)
+- **Core framework:** AGPL-3.0 license, open source with strong copyleft (ensures network service providers share source code)
 - **Plugin SDK:** GPLv3 license; plugins must be open-source, but can integrate with proprietary code
 - **Licensed integrations:** Separate paid tier for official plugins/themes (future)
 

@@ -27,6 +27,7 @@ export function flattenNavigation(nodes: NavigationNode[]): NavDocument[] {
   };
 
   traverse(nodes);
+
   return docs;
 }
 

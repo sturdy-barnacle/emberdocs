@@ -1,10 +1,18 @@
 import './globals.css';
 import type { Metadata } from 'next/types';
-import { AuthProvider } from '@/components/AuthProvider';
+import { EMBERDOCS_PRODUCT_NAME, EMBERDOCS_COMPANY_NAME } from '@/lib/config';
+
+const productName = EMBERDOCS_PRODUCT_NAME;
+const companyName = EMBERDOCS_COMPANY_NAME;
+const siteTitle = companyName 
+  ? `${productName} - ${companyName} Documentation`
+  : `${productName} - Build docs that developers actually use`;
 
 export const metadata: Metadata = {
-  title: 'EmberDocs - Build docs that developers actually use',
-  description: 'Zero-config documentation framework for indie developers. Beautiful, fast, and maintainable.'
+  title: siteTitle,
+  description: companyName
+    ? `Documentation for ${productName} by ${companyName}`
+    : 'Zero-config documentation framework for indie developers. Beautiful, fast, and maintainable.'
 };
 
 export default function RootLayout({
@@ -26,9 +34,7 @@ export default function RootLayout({
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
-        <AuthProvider>
-          {children}
-        </AuthProvider>
+        {children}
       </body>
     </html>
   );

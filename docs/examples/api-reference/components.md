@@ -1,7 +1,7 @@
 ---
 title: "Components Reference"
 slug: "api-reference/components"
-author: "EmberDocs Team"
+
 date: "2025-01-15"
 tags: ["api", "components"]
 published: true
@@ -209,12 +209,21 @@ Modal search interface for documentation search.
 
 ```typescript
 import { SearchPalette } from '@/components/SearchPalette';
+import { Header } from '@/components/Header';
+import { useCallback, useState } from 'react';
 
 export function Layout() {
+  const [isOpen, setIsOpen] = useState(false);
+
+  const openSearch = useCallback(() => setIsOpen(true), []);
+  const closeSearch = useCallback(() => setIsOpen(false), []);
+  const toggleSearch = useCallback(() => setIsOpen((prev) => !prev), []);
+
   return (
     <>
+      <Header onSearchClick={openSearch} />
       {/* Page content */}
-      <SearchPalette />
+      <SearchPalette isOpen={isOpen} onClose={closeSearch} onToggle={toggleSearch} />
     </>
   );
 }
@@ -224,11 +233,13 @@ export function Layout() {
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| None | - | - | Component takes no props |
+| `isOpen` | `boolean` | - | Whether the search palette is visible |
+| `onClose` | `() => void` | - | Called when the palette should close (Escape, backdrop click, close button) |
+| `onToggle` | `() => void` | - | Called on `Cmd+K` / `Ctrl+K` to toggle open/close |
 
 ### Features
 
-- Opens with Cmd+K (macOS) or Ctrl+K (Windows/Linux)
+- Opens via header search button (when integrated) and responds to Cmd+K (macOS) or Ctrl+K (Windows/Linux)
 - Navigate results with arrow keys
 - Select with Enter key
 - Close with Escape key
@@ -240,7 +251,7 @@ export function Layout() {
 
 | Key | Action |
 |-----|--------|
-| `Cmd+K` / `Ctrl+K` | Toggle search |
+| `Cmd+K` / `Ctrl+K` | Toggle search (calls `onToggle`) |
 | `↑` / `↓` | Navigate results |
 | `Enter` | Select highlighted result |
 | `Escape` | Close search |

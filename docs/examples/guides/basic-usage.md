@@ -1,7 +1,7 @@
 ---
 title: "Basic Usage"
 slug: "guides/basic-usage"
-author: "EmberDocs Team"
+
 date: "2025-01-15"
 tags: ["guides", "usage"]
 published: true
@@ -72,17 +72,15 @@ EmberDocs supports standard Markdown with GitHub-flavored extensions:
 
 ### Code Blocks
 
-Inline code: `` `const x = 5;` ``
+Inline code: `const x = 5;`
 
 Code block with syntax highlighting:
 
-````markdown
 ```typescript
 const greet = (name: string): string => {
   return `Hello, ${name}!`;
 };
 ```
-````
 
 ### Links
 

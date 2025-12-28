@@ -22,11 +22,17 @@ interface RecentSearch {
   timestamp: number;
 }
 
+interface SearchPaletteProps {
+  isOpen: boolean;
+  onClose: () => void;
+  onToggle: () => void;
+}
+
 const RECENT_SEARCHES_KEY = 'emberdocs-recent-searches';
 const MAX_RECENT_SEARCHES = 5;
 
-export function SearchPalette(): JSX.Element {
-  const [open, setOpen] = useState(false);
+export function SearchPalette({ isOpen, onClose, onToggle }: SearchPaletteProps): JSX.Element {
+
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<SearchResult[]>([]);
   const [searchData, setSearchData] = useState<SearchData | null>(null);
@@ -120,7 +126,7 @@ export function SearchPalette(): JSX.Element {
 
   // Focus management: trap focus in modal and restore on close
   useEffect(() => {
-    if (open) {
+    if (isOpen) {
       // Store current active element to restore focus on close
       previousActiveElement.current = document.activeElement as HTMLElement;
       // Focus search input
@@ -139,21 +145,21 @@ export function SearchPalette(): JSX.Element {
     return () => {
       document.body.style.overflow = 'auto';
     };
-  }, [open]);
+  }, [isOpen]);
 
   // Keyboard shortcuts and focus management
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
         e.preventDefault();
-        setOpen((prev) => !prev);
+        onToggle();
       }
 
-      if (!open) return;
+      if (!isOpen) return;
 
       if (e.key === 'Escape') {
         e.preventDefault();
-        setOpen(false);
+        onClose();
         setQuery('');
       } else if (e.key === 'ArrowDown') {
         e.preventDefault();
@@ -176,14 +182,14 @@ export function SearchPalette(): JSX.Element {
         const result = results[selectedIndex];
         saveRecentSearch(query, result.path, result.title);
         router.push(result.path as any);
-        setOpen(false);
+        onClose();
         setQuery('');
       }
     };
 
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
-  }, [open, results, selectedIndex, router]);
+  }, [isOpen, results, selectedIndex, router, onToggle, onClose]);
 
   // FlexSearch implementation with fallback
   useEffect(() => {
@@ -293,86 +299,73 @@ export function SearchPalette(): JSX.Element {
     performSearch();
   }, [query, searchData, flexIndex]);
 
-  if (!open) return <></>;
+  if (!isOpen) {
+    return <></>;
+  }
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-start justify-center pt-[120px] px-5"
-      onClick={() => setOpen(false)}
+      className="search-backdrop"
+      onClick={() => onClose()}
       role="presentation"
     >
       <div
         ref={containerRef}
-        className="bg-[var(--surface)] rounded-[12px] w-full max-w-[640px] shadow-[0_20px_60px_rgba(0,0,0,0.5)] border border-[var(--border)] overflow-hidden animate-[slideIn_0.2s_ease-out]"
+        className="search-modal"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
         aria-label="Search documentation"
       >
-        <style jsx>{`
-          @keyframes slideIn {
-            from {
-              opacity: 0;
-              transform: translateY(-20px);
-            }
-            to {
-              opacity: 1;
-              transform: translateY(0);
-            }
-          }
-        `}</style>
-        <div className="px-5 py-4 border-b border-[var(--border)] flex items-center gap-3">
-          <svg
-            className="w-5 h-5 text-[var(--text-tertiary)]"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        <div className="search-header">
+          <svg className="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+            />
           </svg>
           <input
             ref={inputRef}
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search..."
-            className="flex-1 bg-transparent text-base text-[var(--text)] outline-none placeholder:text-[var(--text-tertiary)] font-sans"
+            placeholder="Search documentation..."
+            className="search-input"
             aria-label="Search query"
             aria-describedby="search-help"
             aria-live="polite"
             aria-autocomplete="list"
             aria-controls={results.length > 0 ? 'search-results' : undefined}
           />
-          <button
-            onClick={() => setOpen(false)}
-            className="px-2 py-1 border border-[var(--border)] rounded text-xs text-[var(--text-secondary)] font-code hover:bg-[var(--surface-hover)] transition-colors"
-          >
+          <button type="button" onClick={() => onClose()} className="search-close" aria-label="Close search">
             ESC
           </button>
         </div>
 
         {!query && recentSearches.length > 0 && (
-          <div className="p-5">
-            <h3 className="text-xs font-semibold text-[var(--text-tertiary)] mb-3">
-              Recent Searches
-            </h3>
-            <div className="space-y-2">
+          <div className="recent-searches">
+            <div className="recent-title">Recent Searches</div>
+            <div className="recent-list">
               {recentSearches.map((recent, idx) => (
                 <div
                   key={idx}
-                  className="flex items-center justify-between px-3 py-2.5 bg-[var(--bg)] border border-[var(--border)] rounded-[6px] hover:border-[var(--purple)] hover:bg-[var(--surface)] transition-all group"
+                  className="recent-item"
                 >
                   <button
+                    type="button"
                     onClick={() => {
                       router.push(recent.path as any);
-                      setOpen(false);
+                      onClose();
                     }}
-                    className="flex items-center gap-2 text-sm text-[var(--text-secondary)] flex-1"
+                    className="recent-text"
                   >
-                    <span className="text-[var(--text-tertiary)]">🕐</span>
+                    <span className="recent-icon" aria-hidden="true">🕐</span>
                     <span>{recent.query}</span>
                   </button>
                   <button
+                    type="button"
                     onClick={() => {
                       const updated = recentSearches.filter((_, i) => i !== idx);
                       setRecentSearches(updated);
@@ -382,7 +375,7 @@ export function SearchPalette(): JSX.Element {
                         console.error('Failed to update recent searches:', error);
                       }
                     }}
-                    className="p-1 text-[var(--text-tertiary)] opacity-0 group-hover:opacity-100 hover:text-[var(--text)] transition-all"
+                    className="recent-remove"
                     aria-label="Remove recent search"
                   >
                     ✕
@@ -396,13 +389,11 @@ export function SearchPalette(): JSX.Element {
         {results.length > 0 && (
           <div
             id="search-results"
-            className="max-h-[400px] overflow-y-auto"
+            className="search-results"
             role="listbox"
           >
-            <div className="py-3">
-              <div className="text-[11px] font-semibold text-[var(--text-tertiary)] uppercase tracking-wider px-5 py-2">
-                Pages
-              </div>
+            <div className="search-section">
+              <div className="search-section-title">Pages</div>
               {results.map((result, idx) => (
                 <button
                   key={result.id}
@@ -410,34 +401,20 @@ export function SearchPalette(): JSX.Element {
                   onClick={() => {
                     saveRecentSearch(query, result.path, result.title);
                     router.push(result.path as any);
-                    setOpen(false);
+                    onClose();
                     setQuery('');
                   }}
-                  className={`
-                    w-full text-left px-5 py-3 flex items-start gap-3 transition-colors
-                    ${idx === selectedIndex
-                      ? 'bg-[var(--surface-hover)] border-l-2 border-[var(--purple)]'
-                      : 'hover:bg-[var(--surface-hover)]'
-                    }
-                  `}
+                  className={`search-result ${idx === selectedIndex ? 'active' : ''}`}
                   role="option"
                   aria-selected={idx === selectedIndex}
                 >
-                  <div className="w-9 h-9 bg-[rgba(139,92,246,0.15)] rounded-[6px] flex items-center justify-center flex-shrink-0 text-lg">
-                    📄
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2 mb-1">
-                      <h4 className="text-sm font-medium text-[var(--text)]">
-                        {result.title}
-                      </h4>
+                  <div className="result-icon" aria-hidden="true">📄</div>
+                  <div className="result-content">
+                    <div className="result-title">{result.title}</div>
+                    <div className="result-breadcrumb">
+                      {result.path.split('/').slice(2, -1).join(' → ') || 'Docs'}
                     </div>
-                    <div className="text-xs text-[var(--text-tertiary)] mb-1">
-                      {result.path.split('/').slice(2, -1).join(' › ') || 'Docs'}
-                    </div>
-                    <p className="text-[13px] text-[var(--text-secondary)] leading-[1.5] line-clamp-2">
-                      {result.excerpt}
-                    </p>
+                    <div className="result-snippet">{result.excerpt}</div>
                   </div>
                 </button>
               ))}
@@ -447,33 +424,37 @@ export function SearchPalette(): JSX.Element {
 
         {query && results.length === 0 && (
           <div
-            id="search-results"
-            className="px-5 py-15 text-center text-[var(--text-tertiary)]"
+            className="search-empty"
             role="status"
           >
-            No results found for &quot;{query}&quot;
+            <div className="empty-icon" aria-hidden="true">🔍</div>
+            <div className="empty-title">No results found</div>
+            <div className="empty-text">Try searching with different keywords</div>
           </div>
         )}
 
         <div
           id="search-help"
-          className="px-5 py-3 bg-black/20 border-t border-[var(--border)] flex items-center justify-between text-xs text-[var(--text-tertiary)]"
+          className="search-footer"
         >
-          <div className="flex items-center gap-4">
-            <span className="flex items-center gap-1.5">
-              <kbd className="px-[6px] py-[2px] bg-[var(--bg)] border border-[var(--border)] rounded text-[11px] font-code">↑</kbd>
-              <kbd className="px-[6px] py-[2px] bg-[var(--bg)] border border-[var(--border)] rounded text-[11px] font-code">↓</kbd>
+          <div className="search-tips" aria-hidden="true">
+            <div className="tip">
+              <span className="result-kbd">↑↓</span>
               <span>Navigate</span>
-            </span>
-            <span className="flex items-center gap-1.5">
-              <kbd className="px-[6px] py-[2px] bg-[var(--bg)] border border-[var(--border)] rounded text-[11px] font-code">↵</kbd>
+            </div>
+            <div className="tip">
+              <span className="result-kbd">↵</span>
               <span>Select</span>
-            </span>
+            </div>
+            <div className="tip">
+              <span className="result-kbd">ESC</span>
+              <span>Close</span>
+            </div>
           </div>
-          <span className="flex items-center gap-1.5">
-            <kbd className="px-[6px] py-[2px] bg-[var(--bg)] border border-[var(--border)] rounded text-[11px] font-code">ESC</kbd>
-            <span>Close</span>
-          </span>
+          <div className="search-branding" aria-hidden="true">
+            <span>Search by</span>
+            <span className="branding-badge">FlexSearch</span>
+          </div>
         </div>
       </div>
     </div>

@@ -1,180 +1,146 @@
 # EmberDocs Licensing Model
 
-**Last Updated:** December 2025  
-**Status:** Official
+**Last Updated:** January 2025  
+**Status:** Official  
+**License:** GNU Affero General Public License v3 (AGPL-3.0)
 
 ---
 
 ## Overview
 
-EmberDocs uses a multi-license model designed to keep the core framework free for users while protecting intellectual property and enabling sustainable development.
+EmberDocs is licensed under the **GNU Affero General Public License v3 (AGPL-3.0)**, a strong copyleft open source license designed to ensure cooperation with the community, especially for network server software.
 
 **TL;DR:**
-- **Core framework:** Free to use and self-host (source-available, cannot redistribute)
+- **Core framework:** AGPL-3.0 (open source, strong copyleft)
 - **Plugin SDK:** GPLv3 (open source)
-- **Hosted service:** Proprietary
+- **Hosted service:** Proprietary (optional premium offering)
 
 ---
 
-## Core Framework License
+## What AGPL v3 Means
 
 ### What You CAN Do
 
-✅ **Use EmberDocs for free**
+✅ **Use EmberDocs freely**
 - Install on your own infrastructure
 - Self-host on any server you control
 - Use for personal projects
 - Use for commercial projects
 - Create documentation for unlimited sites
 - View and study the source code
+- Modify the code for your needs
 
-✅ **Customize for your needs**
-- Modify the code for your installation
-- Create custom themes
-- Add custom features to your instance
-- Use with your own branding
+✅ **Distribute and share**
+- Redistribute the software (as long as it's AGPL-3.0)
+- Share modified versions (as long as they're AGPL-3.0)
+- Fork the project (as long as it's AGPL-3.0)
+- Create derivative works (as long as they're AGPL-3.0)
 
-### What You CANNOT Do
-
-❌ **Redistribute or sell**
-- Cannot distribute the software to others
-- Cannot sell copies of EmberDocs
-- Cannot create a competing hosted service
-- Cannot package it for others to download
-- Cannot include it in other software distributions
-
-❌ **Create derivative works for distribution**
-- Cannot fork and redistribute
-- Cannot rebrand and sell
-- Cannot create "EmberDocs alternatives" using our code
-
-### Important Notes
-
-**Source-available vs Open Source:**
-- You can VIEW the code (transparency)
-- You can STUDY the code (learning)
-- You can MODIFY the code (customization for your use)
-- You CANNOT distribute modified versions
-
-**This means:**
-- Full transparency into what the software does
-- Security through code review
-- Ability to customize for your needs
-- Protection against unauthorized redistribution
-
----
-
-## Plugin SDK License
-
-### GPLv3 (Open Source)
-
-The plugin/extension SDK is licensed under GPLv3, which means:
-
-✅ **You CAN:**
+✅ **Create plugins and extensions**
 - Create plugins for EmberDocs
-- Distribute your plugins
+- Distribute your plugins under any license
 - Sell your plugins
 - Open source your plugins
 - Keep your plugins proprietary (your choice)
 
-✅ **We provide:**
-- Well-documented API
-- TypeScript definitions
-- Example plugins
-- Plugin development tools
+### What You MUST Do
 
-**Why GPLv3 for plugins?**
-- Encourages ecosystem growth
-- Allows developers to monetize plugins
-- Protects plugin developers' rights
-- Compatible with commercial use
+⚠️ **Copyleft requirements:**
+- If you modify EmberDocs and distribute it, you must license your modifications under AGPL-3.0
+- If you use EmberDocs in a network service (SaaS), you must provide source code to users
+- You must include copyright notices and license text
+- You must state what changes you made
 
----
+### Important Clarifications
 
-## Hosted Service License
+**Rebranding:**
+- ✅ **AGPL v3 ALLOWS rebranding** - You can fork and rebrand EmberDocs as long as the rebranded version is also AGPL-3.0
+- This is a key difference from proprietary licenses
 
-### Proprietary
+**SaaS Competition:**
+- ⚠️ **AGPL v3 provides SOME protection** - If someone uses AGPL code in a SaaS, they must provide source code to their users
+- This makes it harder to create proprietary SaaS competitors, but doesn't completely prevent it
+- Competitors can still create AGPL SaaS services (they just have to open source their modifications)
 
-The EmberDocs hosted/SaaS offering is proprietary software.
-
-**What this means:**
-- Managed hosting service is our exclusive offering
-- Cannot create competing hosted services using our code
-- Premium features (AI search, advanced analytics) are proprietary
-
-**Pricing:**
-- Free self-hosted: $0 forever
-- Premium hosted: $15/month or $150/year
+**Redistribution:**
+- ✅ **AGPL v3 ALLOWS redistribution** - Anyone can redistribute EmberDocs as long as it's AGPL-3.0
+- This is different from proprietary licenses that prohibit redistribution
 
 ---
 
-## Comparison to Other Models
+## Why AGPL v3?
 
-### EmberDocs vs Traditional Open Source (MIT/Apache)
+### 1. True Open Source
 
-| Aspect | EmberDocs | MIT/Apache |
-|--------|-----------|------------|
+AGPL v3 is a recognized open source license (OSI approved). This means:
+- EmberDocs is truly open source, not "source-available"
+- Full transparency and community trust
+- Compatible with open source ecosystems
+
+### 2. Protection Against Proprietary SaaS Competition
+
+The "Affero" clause requires that if someone uses AGPL code in a network service, they must provide source code to users. This means:
+- Competitors can't create proprietary SaaS offerings without open sourcing their changes
+- Makes it harder to build competing services on top of EmberDocs
+- Encourages contributions back to the community
+
+### 3. Strong Attribution
+
+AGPL v3 requires:
+- Copyright notices must be preserved
+- License text must be included
+- Changes must be documented
+- Source code must be available
+
+### 4. Community Benefits
+
+- Encourages contributions (modifications must be shared)
+- Prevents proprietary forks (they must be AGPL)
+- Builds trust through transparency
+
+---
+
+## What AGPL v3 Does NOT Protect
+
+**Important:** AGPL v3 does NOT prevent:
+
+❌ **Rebranding** - Anyone can fork and rebrand as long as it's AGPL-3.0  
+❌ **Redistribution** - Anyone can redistribute as long as it's AGPL-3.0  
+❌ **Forking** - Anyone can fork as long as it's AGPL-3.0  
+❌ **AGPL SaaS competitors** - Competitors can create AGPL SaaS services (they just have to open source)
+
+**If you need stronger protection:**
+- Consider dual licensing (AGPL for community, proprietary for commercial)
+- Use trademark protection (separate from copyright)
+- Build competitive advantages beyond just code
+
+---
+
+## Comparison to Other Licenses
+
+### AGPL v3 vs MIT/Apache
+
+| Aspect | AGPL v3 | MIT/Apache |
+|--------|---------|------------|
 | Free to use | ✅ Yes | ✅ Yes |
 | View source code | ✅ Yes | ✅ Yes |
 | Modify for own use | ✅ Yes | ✅ Yes |
 | Self-host | ✅ Yes | ✅ Yes |
-| Redistribute | ❌ No | ✅ Yes |
-| Sell copies | ❌ No | ✅ Yes |
-| Fork and compete | ❌ No | ✅ Yes |
+| Redistribute | ✅ Yes (AGPL) | ✅ Yes (any license) |
+| Fork and rebrand | ✅ Yes (AGPL) | ✅ Yes (any license) |
+| SaaS protection | ⚠️ Some (must provide source) | ❌ None |
+| Copyleft | ✅ Strong | ❌ None |
 
-### EmberDocs vs Proprietary (GitBook, ReadMe)
+### AGPL v3 vs Proprietary
 
-| Aspect | EmberDocs | Proprietary SaaS |
-|--------|-----------|------------------|
-| Free tier | ✅ Full-featured | ⚠️ Limited |
-| Self-host | ✅ Yes | ❌ No |
-| View source | ✅ Yes | ❌ No |
-| Lock-in | ✅ None (markdown) | ❌ High |
-| Hosted option | ✅ Optional | ✅ Required |
-
-### Similar Models in the Wild
-
-**EmberDocs is similar to:**
-- **Elasticsearch** (pre-2021): Free to use, source-available, cannot provide as service
-- **MongoDB** (SSPL): Free to use, source-available, restrictions on hosted offerings
-- **Sentry** (BSL): Free to use, source-available, time-limited before going open source
-
-**Key difference:**
-EmberDocs is SIMPLER - we're not trying to prevent cloud providers from hosting it. We just want to build a sustainable business while keeping it free for users.
-
----
-
-## Why This Licensing Model?
-
-### 1. Keep It Free for Users
-
-**Problem:** We want everyone to use EmberDocs for free, forever.
-
-**Solution:** Core framework is free to install and use. No limits on pages, users, or sites.
-
-### 2. Prevent Unauthorized Redistribution
-
-**Problem:** Bad actors could take our code, rebrand it, and sell it.
-
-**Solution:** Source-available license prevents redistribution while maintaining transparency.
-
-### 3. Enable Sustainable Business
-
-**Problem:** Open source projects often struggle with funding.
-
-**Solution:** Premium hosted service provides revenue while keeping self-hosted free.
-
-### 4. Encourage Ecosystem Growth
-
-**Problem:** Developers need to extend EmberDocs for their use cases.
-
-**Solution:** GPLv3 plugin SDK enables a healthy plugin ecosystem.
-
-### 5. Build Trust Through Transparency
-
-**Problem:** Users want to know what code is running.
-
-**Solution:** Source-available means full transparency and security auditing.
+| Aspect | AGPL v3 | Proprietary |
+|--------|---------|-------------|
+| Free to use | ✅ Yes | ⚠️ Depends |
+| View source code | ✅ Yes | ❌ No |
+| Modify | ✅ Yes | ❌ No |
+| Redistribute | ✅ Yes (AGPL) | ❌ No |
+| Fork and rebrand | ✅ Yes (AGPL) | ❌ No |
+| SaaS protection | ⚠️ Some | ✅ Strong |
 
 ---
 
@@ -182,11 +148,11 @@ EmberDocs is SIMPLER - we're not trying to prevent cloud providers from hosting 
 
 ### Can I use EmberDocs for my company's documentation?
 
-**Yes!** Install it on your servers and use it freely. No licensing fees, no restrictions.
+**Yes!** Install it on your servers and use it freely. No licensing fees, no restrictions on use.
 
 ### Can I modify EmberDocs to fit my needs?
 
-**Yes!** Customize it however you want for your own installation.
+**Yes!** Customize it however you want. If you distribute your modifications, they must be AGPL-3.0.
 
 ### Can I see the source code?
 
@@ -194,31 +160,31 @@ EmberDocs is SIMPLER - we're not trying to prevent cloud providers from hosting 
 
 ### Can I create plugins for EmberDocs?
 
-**Yes!** The plugin SDK is GPLv3. Create and distribute plugins freely.
-
-### Can I sell EmberDocs consulting services?
-
-**Yes!** Help others install, configure, and customize EmberDocs. This is encouraged.
-
-### Can I create a hosted EmberDocs service for my clients?
-
-**No.** You can install it on each client's infrastructure, but cannot provide it as a multi-tenant hosted service.
+**Yes!** Plugins can be licensed under any license you choose (MIT, GPL, proprietary, etc.).
 
 ### Can I fork EmberDocs and create "BetterDocs"?
 
-**No.** You cannot redistribute the code under a different name or brand.
+**Yes!** You can fork and rebrand as long as your fork is also AGPL-3.0.
+
+### Can I redistribute EmberDocs?
+
+**Yes!** You can redistribute as long as it's AGPL-3.0 and you include the license.
+
+### Can I create a hosted EmberDocs service?
+
+**Yes, but:** If you modify EmberDocs and offer it as a network service, you must provide source code to your users (AGPL requirement).
+
+### Can I create a proprietary SaaS competitor?
+
+**No, not easily:** If you use AGPL code in a SaaS, you must provide source code to users, which makes it harder to keep it proprietary.
 
 ### What if I want to contribute code?
 
-**Great!** Contributions are welcome. Contributors grant us the right to use their contributions under our license.
+**Great!** Contributions are welcome. By contributing, you agree that your contributions will be licensed under AGPL-3.0.
 
 ### Can I use EmberDocs if I'm a competitor?
 
-**Yes!** Even competitors can use EmberDocs for their own documentation.
-
-### What if EmberDocs discontinues development?
-
-The source code remains available. You can continue using your installed version indefinitely.
+**Yes!** Even competitors can use EmberDocs. If they modify it and offer it as a service, they must provide source code.
 
 ---
 
@@ -230,7 +196,10 @@ The source code remains available. You can continue using your installed version
 ✅ Yes - no restrictions on what else runs on your infrastructure
 
 **GPL software?**
-✅ Yes - you're not redistributing EmberDocs, so no conflict
+✅ Yes - AGPL is compatible with GPL
+
+**MIT/Apache software?**
+✅ Yes - you can use them together (they're more permissive)
 
 **Commercial software?**
 ✅ Yes - use it for commercial documentation freely
@@ -255,22 +224,25 @@ npx emberdocs init my-docs
 # No license fees, no restrictions on use
 ```
 
-### For Plugin Developers (GPLv3)
+### For Developers (Contributing)
+
+```bash
+# Clone the repository
+git clone https://github.com/sturdy-barnacle/emberdocs.git
+
+# Make your changes
+# Submit a pull request
+# Your contributions will be AGPL-3.0
+```
+
+### For Plugin Developers
 
 ```bash
 # Access the plugin SDK
 npm install @emberdocs/plugin-sdk
 
 # Create your plugin
-# Distribute/sell freely under GPLv3
-```
-
-### For Premium Hosted Users
-
-```
-# Sign up at emberdocs.com
-# No installation needed
-# $15/month or $150/year
+# License it however you want (MIT, GPL, proprietary, etc.)
 ```
 
 ---
@@ -279,9 +251,9 @@ npm install @emberdocs/plugin-sdk
 
 This licensing document provides an overview of EmberDocs licensing. For the complete legal license text, see:
 
-- **Core Framework:** [LICENSE](../LICENSE) (in repository root)
-- **Plugin SDK:** [LICENSE-PLUGIN-SDK.txt] (GPLv3) - Coming soon
-- **Terms of Service:** [TERMS.txt] - Coming soon
+- **Core Framework:** [LICENSE](../LICENSE) (GNU Affero General Public License v3)
+- **Plugin SDK:** GPLv3 (when available)
+- **Terms of Service:** Coming soon (for hosted service)
 
 For licensing questions: legal@emberdocs.com
 
@@ -291,16 +263,18 @@ For licensing questions: legal@emberdocs.com
 
 **EmberDocs licensing in one sentence:**
 
-*Free to use and self-host forever with full source visibility, but you can't redistribute it or create competing hosted services.*
+*Free to use, modify, and redistribute under AGPL-3.0, with strong copyleft protection that requires network service providers to share their source code.*
 
 **Why this is good for users:**
 
 ✅ Free forever (not "free trial")  
 ✅ Full-featured (not "crippled free tier")  
+✅ Truly open source (OSI approved)  
 ✅ Transparent (view all source code)  
 ✅ Customizable (modify for your needs)  
 ✅ No lock-in (markdown files are yours)  
-✅ Sustainable (funded by optional hosted service)
+✅ Community-driven (contributions welcome)  
+✅ Protection against proprietary forks (must be AGPL)
 
 ---
 

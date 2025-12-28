@@ -1,7 +1,7 @@
 ---
 title: "Deep Nesting Example"
 slug: "deep/nesting/many/levels/deep-doc"
-author: "EmberDocs Team"
+
 date: "2025-01-15"
 tags: ["examples", "nesting", "navigation"]
 published: true

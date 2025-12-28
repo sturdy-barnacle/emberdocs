@@ -23,11 +23,14 @@ All notable changes to EmberDocs are documented in this file. The format follows
 - Improved CodeBlock component to support optional syntax highlighting
 - Header component now accepts optional versions prop for VersionSwitcher
 - Updated doc page component to use shared parseMarkdown from lib instead of duplicate logic
+- Search palette open state is managed by the docs layout; `SearchPalette` now accepts `isOpen`, `onClose`, and `onToggle` props
 
 ### Fixed
 - Fixed XSS vulnerability in markdown rendering (eliminated dangerouslySetInnerHTML without sanitization)
 - Fixed DRY violation with duplicate markdown parsing logic in doc page component
 - Fixed CodeBlock TypeScript prop type issues with optional highlightedHtml
+- Fixed search palette opening issues (header button and Cmd+K/Ctrl+K)
+- Fixed search palette styling and alignment to match the search modal mockup
 - Improved test coverage from 50.57% to 64.11% overall
 
 ### Security
@@ -39,6 +42,7 @@ All notable changes to EmberDocs are documented in this file. The format follows
 - Deleted unused performance monitoring module (src/lib/performance.ts, 0% coverage)
 - Removed custom renderMarkdown function (replaced with react-markdown)
 - Removed custom parseMarkdown function from doc page (now using lib version)
+- Removed `SearchContext` in favor of a simpler props-based search palette implementation
 
 ---
 

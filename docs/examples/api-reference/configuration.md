@@ -1,7 +1,7 @@
 ---
 title: "Configuration Reference"
 slug: "api-reference/configuration"
-author: "EmberDocs Team"
+
 date: "2025-01-15"
 tags: ["api", "configuration"]
 published: true

@@ -733,13 +733,13 @@ https://emberdocs.com/brand/logos.zip
 **Use these terms:**
 - "Free to use forever"
 - "Free to self-host"
-- "Source-available"
+- "Open source" (AGPL-3.0)
 - "View and study the code"
+- "Fork and contribute" (AGPL-3.0 allows redistribution)
 
 **Avoid these terms:**
-- "Open source" (technically incorrect)
-- "MIT Licensed" (incorrect)
-- "Fork and contribute" (cannot redistribute)
+- "Source-available" (AGPL-3.0 is fully open source)
+- "Proprietary" (core is AGPL-3.0, only hosted service is proprietary)
 
 ### Approved Messaging
 
@@ -752,8 +752,9 @@ https://emberdocs.com/brand/logos.zip
 - "EmberDocs • Free self-hosted documentation framework"
 
 **Licensing Details:**
-- "Core: Proprietary (free to self-install/self-host)"
+- "Core: AGPL-3.0 (open source, strong copyleft)"
 - "Plugin SDK: GPLv3"
+- "Hosted Service: Proprietary (optional premium offering)"
 - "Full licensing details at emberdocs.com/licensing"
 
 ---

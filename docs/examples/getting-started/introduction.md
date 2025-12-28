@@ -1,7 +1,7 @@
 ---
 title: "Introduction to EmberDocs"
 slug: "getting-started/introduction"
-author: "EmberDocs Team"
+
 date: "2025-01-15"
 tags: ["getting-started", "introduction"]
 published: true
@@ -57,7 +57,7 @@ The search index is built at compile time and served as a static JSON file. This
 
 - Full TypeScript support
 - Extensible component system
-- Free to self-host and source-available
+- Free to self-host and open source
 
 ## Next Steps
 

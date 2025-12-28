@@ -1,7 +1,7 @@
 ---
 title: "EmberDocs Documentation"
 slug: "index"
-author: "EmberDocs Team"
+
 date: "2025-01-15"
 tags: ["welcome", "getting-started"]
 published: true

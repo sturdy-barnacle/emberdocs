@@ -2,7 +2,7 @@
   "name": "emberdocs",
   "version": "0.0.0",
   "private": true,
-  "license": "SEE LICENSE IN LICENSE",
+  "license": "UNLICENSED",
   "scripts": {
     "dev": "next dev",
     "prebuild": "tsx scripts/build-search-index.ts",
@@ -18,11 +18,9 @@
     "db:setup": "echo \"Add database setup steps in scripts/db-setup.sh\""
   },
   "dependencies": {
-    "@magic-sdk/admin": "^2.8.2",
     "@types/prismjs": "^1.26.5",
     "flexsearch": "^0.8.212",
     "js-yaml": "^4.1.1",
-    "magic-sdk": "^32.0.0",
     "next": "^16.1.1",
     "prismjs": "^1.30.0",
     "react": "^18.3.1",

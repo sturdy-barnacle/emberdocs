@@ -2,7 +2,7 @@
 
 **Created:** December 2025  
 **Status:** Ready for Development  
-**License:** Core (Proprietary, free to self-host) | Plugin SDK (GPLv3)
+**License:** Core (AGPL-3.0, open source) | Plugin SDK (GPLv3)
 
 ---
 
@@ -110,7 +110,7 @@ Use the mockups and technical specs to begin implementation.
 - Phase 4: Polish & Launch (Weeks 13-16)
 
 **EMBERDOCS-LICENSING.md** (11KB)
-- Core: Proprietary (free to self-host, source-available)
+- Core: AGPL-3.0 (open source, strong copyleft)
 - Plugin SDK: GPLv3
 - What users CAN and CANNOT do
 - FAQ and use cases
@@ -250,9 +250,9 @@ Use the mockups and technical specs to begin implementation.
 
 ## 🔐 Licensing
 
-**Core Framework:** Proprietary (free to self-host, source-available)  
+**Core Framework:** AGPL-3.0 (open source, strong copyleft)  
 **Plugin SDK:** GPLv3 (open source)  
-**Hosted Service:** Proprietary ($15/month optional)
+**Hosted Service:** Proprietary (optional premium offering)
 
 ---
 

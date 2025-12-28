@@ -143,6 +143,29 @@ export function buildNavigationTree(nodes: NavigationNode[]): NavigationStructur
     }
   }
 
+  // Copy order and title from index.md files to their parent folder nodes
+  for (const node of Object.values(nodeMap)) {
+    if (node.type === 'folder' && node.children) {
+      // Find index.md child - check if child ID matches folder/id/index.md pattern
+      const indexChild = node.children.find(
+        (child) => child.type === 'doc' && (child.id === `${node.id}/index.md` || child.id.endsWith('/index.md'))
+      );
+      
+      if (indexChild && indexChild.frontmatter) {
+        // Copy order and title from index.md to folder
+        if (!node.frontmatter) {
+          node.frontmatter = {};
+        }
+        if (indexChild.frontmatter.order !== undefined) {
+          node.frontmatter.order = indexChild.frontmatter.order;
+        }
+        if (indexChild.frontmatter.title) {
+          node.title = indexChild.frontmatter.title as string;
+        }
+      }
+    }
+  }
+
   // Sort children: use order field from frontmatter if present, otherwise alphabetical
   const sortChildren = (node: NavigationNode) => {
     if (node.children) {
@@ -170,6 +193,30 @@ export function buildNavigationTree(nodes: NavigationNode[]): NavigationStructur
     }
   };
   roots.forEach(sortChildren);
+
+  // Sort roots themselves by order field or alphabetically
+  // Priority: order field > type (folders/docs) > alphabetical
+  roots.sort((a, b) => {
+    // Use order field if present (lower numbers come first)
+    const aOrder = a.frontmatter?.order;
+    const bOrder = b.frontmatter?.order;
+
+    // If both have order, sort by order (regardless of type)
+    if (aOrder !== undefined && bOrder !== undefined) {
+      return aOrder - bOrder;
+    }
+    // If only one has order, prioritize it (regardless of type)
+    if (aOrder !== undefined) return -1;
+    if (bOrder !== undefined) return 1;
+
+    // If neither has order, then folders come before docs
+    if (a.type !== b.type) {
+      return a.type === 'folder' ? -1 : 1;
+    }
+
+    // Fall back to alphabetical
+    return a.title.localeCompare(b.title);
+  });
 
   return {
     roots,

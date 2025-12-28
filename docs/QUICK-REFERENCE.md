@@ -58,7 +58,7 @@ src/
 
 docs/
 ├── planning/                # Phase plans (mvp_phase01of02.md, etc.)
-├── progress/                # Daily logs (YYYY_MM_DD_progress.md)
+├── progress/                # Daily logs (YYYY_MM_DD.md)
 ├── ARCHITECTURE-DECISIONS.md # Architecture Decision Log (ADL)
 ├── emberdocs-technical-spec.md
 ├── emberdocs-api-spec.md
@@ -192,9 +192,15 @@ npm run dev
 - `slug` (required): URL-safe identifier
 - `published` (optional): Show/hide doc
 - `date` (optional): Publication date
-- `author` (optional): Author name
+- `author` (optional): Author name (if not specified, `EMBERDOCS_DEFAULT_AUTHOR` env var is used)
 - `tags` (optional): Comma-separated tags
 - `order` (optional): Custom sort order in sidebar (lower numbers appear first)
+
+**Environment variables for branding:**
+- `EMBERDOCS_DEFAULT_AUTHOR`: Default author when document frontmatter doesn't specify one
+- `EMBERDOCS_COMPANY_NAME`: Company/organization name (used in headers and metadata)
+- `EMBERDOCS_PRODUCT_NAME`: Product name (default: "EmberDocs", used in headers and metadata)
+- `EMBERDOCS_PRIMARY_URL`: Primary URL for your company/product
 
 ---
 
@@ -202,7 +208,7 @@ npm run dev
 
 ### Creating a Progress Log
 
-Each day, create `docs/progress/YYYY_MM_DD_progress.md`:
+Each day, create `docs/progress/YYYY_MM_DD.md`:
 
 ```markdown
 # Progress: 2025-12-23
@@ -241,7 +247,7 @@ Each day, create `docs/progress/YYYY_MM_DD_progress.md`:
 - #39: ADL for design decisions
 ```
 
-**File pattern:** `docs/progress/YYYY_MM_DD_progress.md`
+**File pattern:** `docs/progress/YYYY_MM_DD.md`
 **Frequency:** Daily (at end of work day or next morning)
 **Link from:** Commit messages, PR description
 

@@ -9,8 +9,6 @@ The following components are licensed under the MIT License:
 - **React** (https://reactjs.org/) - JavaScript library for building user interfaces
 - **React DOM** (https://reactjs.org/) - React renderer for web
 - **Next.js** (https://nextjs.org/) - React framework for production
-- **Magic SDK** (https://magic.link/) - Passwordless authentication SDK
-- **@magic-sdk/admin** (https://magic.link/) - Magic SDK server-side admin
 - **js-yaml** (https://github.com/nodeca/js-yaml) - YAML parser for JavaScript
 - **react-markdown** (https://github.com/remarkjs/react-markdown) - Markdown component for React
 - **remark-gfm** (https://github.com/remarkjs/remark-gfm) - GitHub Flavored Markdown plugin
@@ -59,7 +57,7 @@ LGPL-3.0 License text: https://www.gnu.org/licenses/lgpl-3.0.html
 
 ## License Compatibility
 
-All dependencies are compatible with EmberDocs' proprietary license. The LGPL-3.0 components are dynamically linked libraries, which is permitted under LGPL terms.
+All dependencies are compatible with EmberDocs' AGPL-3.0 license. The LGPL-3.0 components are dynamically linked libraries, which is permitted under LGPL terms and compatible with AGPL-3.0.
 
 For full license texts, see the LICENSE files in `node_modules/` or visit the respective project websites listed above.
 
