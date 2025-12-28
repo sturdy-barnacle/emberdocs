@@ -20,11 +20,7 @@ EmberDocs licensing has been updated from "MIT Open Source" to a **source-availa
    - Users can modify for their own use
    - Users CANNOT redistribute or sell
 
-2. **Plugin SDK:** GPLv3 (open source)
-   - Developers can create and distribute plugins
-   - Encourages ecosystem growth
-
-3. **Hosted/SaaS:** Proprietary
+2. **Hosted/SaaS:** Proprietary
    - Premium managed hosting service
    - $15/month or $150/year
 
@@ -83,7 +79,6 @@ EmberDocs licensing has been updated from "MIT Open Source" to a **source-availa
 ✅ Modify for their own installation  
 ✅ Use for commercial projects  
 ✅ Create unlimited documentation sites  
-✅ Create and sell plugins (GPLv3)
 
 ### They CANNOT:
 ❌ Redistribute EmberDocs to others  
@@ -130,7 +125,7 @@ A: Yes, MIT licensed!
 
 **New FAQ:**
 Q: Is EmberDocs open source?  
-A: EmberDocs is source-available, meaning you can view and study the code, but it's not open source. The core framework is proprietary but free to use and self-host. The Plugin SDK is open source (GPLv3).
+A: EmberDocs is source-available, meaning you can view and study the code, but it's not open source. The core framework is proprietary but free to use and self-host.
 
 ---
 
@@ -174,7 +169,6 @@ A: Yes! You can modify EmberDocs for your own installation. However, you cannot 
 
 ### Before Launch
 - [x] Create LICENSE file (custom proprietary license)
-- [ ] Create LICENSE-PLUGIN-SDK.txt (GPLv3)
 - [x] Update package.json with license field
 - [x] Update documentation to reference LICENSE file
 - [ ] Update GitHub repository with license (when repository is public)

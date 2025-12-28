@@ -48,7 +48,7 @@ All notable changes to EmberDocs are documented in this file. The format follows
 
 ## [0.1.0-beta] — TBD (Phase 02 Complete)
 
-### MVP Phase 02: Stabilization & Plugins
+### MVP Phase 02: Stabilization
 
 **Target Release:** After 6-week MVP development + beta feedback period (4–8 weeks)
 
@@ -56,10 +56,9 @@ All notable changes to EmberDocs are documented in this file. The format follows
 - **Error Handling:** Error boundaries with user-friendly messages for parse failures, missing files, invalid frontmatter
 - **Accessibility:** WCAG 2.1 Level AA compliance (keyboard navigation, ARIA labels, color contrast ≥ 4.5:1)
 - **Performance Monitoring:** Web Vitals tracking (LCP, FID, CLS) with console logging and hooks for external APM
-- **Plugin System:** Lifecycle hooks (`onBuild`, `onParseMD`, `onSearchIndex`, `onRender`) with sample plugins
 - **Version Detection:** Git tag-based version routing (`/docs/v1.0/guide`, `/docs/main/guide`)
 - **Version Switcher UI:** Header dropdown to select available document versions
-- **Documentation:** Expanded user guides (setup, deployment, configuration, troubleshooting), developer guides (plugin API, architecture deep dives)
+- **Documentation:** Expanded user guides (setup, deployment, configuration, troubleshooting), developer guides (architecture deep dives)
 - **Changelog:** This changelog documenting all releases
 
 ### Changed
@@ -107,7 +106,6 @@ This is the first alpha release containing core authoring, navigation, and searc
 ### Known Issues (Defer to Phase 02)
 - [ ] Accessibility audit needed (defer detailed WCAG audit to Phase 02)
 - [ ] Playwright end-to-end tests not yet implemented (will add in Phase 02)
-- [ ] Plugin system not yet implemented (planned for Phase 02)
 - [ ] Version detection/routing not yet implemented (planned for Phase 02)
 - [ ] Changelog and release notes automation needed (will improve in Phase 02)
 
@@ -183,7 +181,7 @@ EmberDocs uses **Semantic Versioning**: `MAJOR.MINOR.PATCH`
 ```bash
 # Create a release tag
 git tag -a v0.1.0-alpha -m "MVP Phase 01: Core engine"
-git tag -a v0.1.0-beta -m "MVP Phase 02: Stabilization & plugins"
+git tag -a v0.1.0-beta -m "MVP Phase 02: Stabilization"
 git tag -a v1.0.0 -m "General availability release"
 
 # Push tags to remote

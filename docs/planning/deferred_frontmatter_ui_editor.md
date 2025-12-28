@@ -74,7 +74,6 @@ Before re-implementing this feature, consider:
    - Security review capabilities
 
 4. **Integration Complexity:**
-   - Can this be built as a plugin/extension instead?
    - Would a separate service be more appropriate?
    - Is there a way to simplify the implementation?
 
@@ -82,11 +81,10 @@ Before re-implementing this feature, consider:
 
 If demand emerges, consider these alternatives:
 
-1. **Plugin/Extension:** Build as a separate plugin that users can opt-in to
-2. **External Tool:** Create a standalone web app or CLI tool
-3. **Better Documentation:** Improve frontmatter documentation and examples
-4. **Template System:** Provide pre-configured frontmatter templates
-5. **Simpler UI:** A minimal form-based editor without full authentication
+1. **External Tool:** Create a standalone web app or CLI tool
+2. **Better Documentation:** Improve frontmatter documentation and examples
+3. **Template System:** Provide pre-configured frontmatter templates
+4. **Simpler UI:** A minimal form-based editor without full authentication
 
 ## Related Documentation
 

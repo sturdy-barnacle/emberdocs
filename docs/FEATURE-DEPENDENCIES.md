@@ -50,7 +50,7 @@ Week 3: Polish & Testing (depends on Week 1–2)
 
 ```
 ┌─────────────────────────────────────────────────────────┐
-│         PHASE 02: Stabilization & Plugins               │
+│              PHASE 02: Stabilization                    │
 │              (Weeks 4–6)                                │
 │  (Prerequisite: Phase 01 complete & all tests pass)     │
 └─────────────────────────────────────────────────────────┘
@@ -60,19 +60,16 @@ Week 1: Quality (can run in parallel)
   ├─ D2.2: Accessibility Fixes
   └─ D2.3: Performance Monitoring
 
-Week 2: Extensibility & Versioning
-  ├─ D2.4: Plugin System
-  │   └─ (depends on D2.1 error handling for isolation)
-  ├─ D2.5: Version Detection & Routing
-  │   └─ (depends on Phase 01 content/routing stable)
-  └─ Sample Plugins (depends on D2.4)
+Week 2: Versioning
+  └─ D2.5: Version Detection & Routing
+      └─ (depends on Phase 01 content/routing stable)
 
 Week 3: Documentation & Deployment
   ├─ D2.6: Documentation
-  │   ├─ Dev Docs (depends on D2.4 plugin API, D2.5 versioning)
-  │   └─ User Docs (depends on D2.1–D2.5 features)
+  │   ├─ Dev Docs (depends on D2.5 versioning)
+  │   └─ User Docs (depends on D2.1–D2.3 and D2.5 features)
   ├─ D2.7: Expanded Test Suite
-  │   └─ (depends on D2.1–D2.5)
+  │   └─ (depends on D2.1–D2.3 and D2.5)
   ├─ D2.8: CI/CD
   │   └─ (depends on Phase 01 build process)
   └─ D2.9: Changelog & Release
@@ -131,7 +128,7 @@ Week 3: Documentation & Deployment
 
 ### Error Handling (D2.1)
 - **Depends on:** Phase 01 complete
-- **Enables:** Error boundaries, logging hooks for D2.4 (plugins)
+- **Enables:** Error boundaries and consistent error reporting
 - **No blockers**; can start immediately in Phase 02
 
 ### Accessibility (D2.2)
@@ -144,23 +141,18 @@ Week 3: Documentation & Deployment
 - **Enables:** Performance budgets, Web Vitals tracking
 - **No blockers**; can run in parallel with D2.2
 
-### Plugin System (D2.4)
-- **Depends on:** Phase 01 stable + D2.1 error handling
-- **Enables:** Sample plugins, extensibility testing
-- **Blocker:** D2.1 must provide error isolation
-
 ### Version Detection (D2.5)
 - **Depends on:** Phase 01 routing stable
 - **Enables:** Version switcher UI, version-aware routes
 - **No blockers** on Phase 01; can design in parallel
 
 ### Documentation (D2.6)
-- **Depends on:** D2.4 (plugin API) + D2.5 (versioning) for developer docs
-- **Depends on:** All Phase 02 features (D2.1–D2.5) for user docs
+- **Depends on:** D2.5 (versioning) for developer docs
+- **Depends on:** All Phase 02 features (D2.1–D2.3 and D2.5) for user docs
 - **Blocker:** Can write templates early, but needs feature completion for accuracy
 
 ### Expanded Testing (D2.7)
-- **Depends on:** All Phase 02 modules (D2.1–D2.5)
+- **Depends on:** All Phase 02 modules (D2.1–D2.3 and D2.5)
 - **Blocker:** APIs must be stable to test
 
 ### CI/CD & Deployment (D2.8)
@@ -189,7 +181,7 @@ D1.1 (Content) → D1.2 (Nav) → D1.4 (Doc Page)
 
 ### Phase 02 Critical Path
 ```
-Phase 01 Complete → D2.1 (Error Handling) → D2.4 (Plugins)
+Phase 01 Complete → D2.1 (Error Handling) → D2.6 (Docs)
                  → D2.5 (Versioning)     → D2.6 (Docs)
                                          → D2.7 (Tests)
 ```
@@ -237,15 +229,13 @@ Phase 01 Complete → D2.1 (Error Handling) → D2.4 (Plugins)
 
 ### Week 2 (Phase 02)
 **Priority Order:**
-1. **D2.4: Plugin System** (depends on D2.1 error handling)
-2. **D2.5: Version Detection** (independent; can parallel)
-3. **Sample Plugins** (depends on D2.4)
+1. **D2.5: Version Detection** (independent; can parallel)
 
-**Why:** D2.4 is on critical path; D2.5 independent
+**Why:** D2.5 unlocks version documentation and release readiness
 
 ### Week 3 (Phase 02)
 **Sequential order:**
-1. **D2.6: Documentation** (depends on D2.4, D2.5)
+1. **D2.6: Documentation** (depends on D2.5)
 2. **D2.7: Testing** (depends on all modules)
 3. **D2.8: CI/CD & Deployment** (can parallel with D2.7)
 4. **D2.9: Changelog & Release** (last task)
@@ -262,7 +252,6 @@ Phase 01 Complete → D2.1 (Error Handling) → D2.4 (Plugins)
 | **D1.2 Nav → D1.4 Doc Page** | Navigation metadata format changes break components | Define navigation interface in D1.2; freeze for D1.4 implementation |
 | **D1.3 Search → D1.4 Components** | Search index too large; bundle bloat | Monitor index size weekly; optimize if > 500KB |
 | **Phase 01 → Phase 02** | Phase 01 bugs cause Phase 02 rework | Comprehensive testing in Phase 01 Week 3; strict exit criteria |
-| **D2.4 Plugins → D2.6 Docs** | Plugin API unstable; docs become obsolete | Finalize plugin interface early in D2.4; freeze for docs |
 | **D2.6 Docs → D2.7 Tests** | Documentation writing delays testing | Create doc templates in advance; distribute docs work |
 
 ---

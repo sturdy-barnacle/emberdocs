@@ -34,7 +34,6 @@ EmberDocs is a documentation platform built with Next.js 16, TypeScript, and Tai
 - **Auto-Generated Navigation:** Sidebar built from file structure
 - **Client-Side Search:** FlexSearch pre-built at build time, <100ms queries
 - **Dark-First Theme:** CSS variables with light theme opt-in
-- **Plugin System:** 4 lifecycle hooks for extensibility (Phase 02)
 - **Multi-Version Support:** Git-tag based versioning with fallback
 
 ### Code Organization
@@ -236,7 +235,6 @@ cp .env.example .env.local
 
 **Current Status:**
 - ✅ Core framework is licensed under the EmberDocs Core Proprietary License (source-available). See `LICENSE`.
-- ✅ Plugin SDK (`sdk/`) is licensed under GPLv3. See `sdk/LICENSE`.
 - ✅ NOTICES.md file documents third-party licenses
 - ✅ Automated license checking via `npm run license-check`
 - ✅ License check integrated into `npm run check` command
@@ -256,7 +254,6 @@ cp .env.example .env.local
 
 These decisions are fixed for Phase 01–02. Follow them:
 
-- **ADL-008:** Plugin system uses 4 lifecycle hooks (onBuild, onParseMD, onSearchIndex, onRender)
 - **ADL-009:** Search performance target <100ms per query on 1000 docs (Week 1 spike to validate)
 - **ADL-010:** Git-tag versioning with fallback to single version
 - **ADL-011:** Hybrid testing (TDD for D1.1; implement-then-test for D1.2–D1.4)

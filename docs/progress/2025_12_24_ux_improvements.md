@@ -434,9 +434,8 @@ b95ba68 - feat: add mobile navigation, syntax highlighting, and landing page imp
 
 ### Phase 02 Planning
 1. Version switching implementation
-2. Plugin system (4 lifecycle hooks per ADL-008)
-3. Multi-version content structure
-4. Git tag detection and routing
+2. Multi-version content structure
+3. Git tag detection and routing
 
 ---
 
@@ -459,7 +458,6 @@ b95ba68 - feat: add mobile navigation, syntax highlighting, and landing page imp
 
 ## Architecture Decisions Referenced
 
-- **ADL-008**: Plugin system (deferred to Phase 02)
 - **ADL-009**: Search performance target <100ms (FlexSearch integrated, targeting <50ms)
 - **ADL-011**: Hybrid testing approach (TDD for critical, implement-then-test for features)
 - **ADL-012**: WCAG 2.1 Level AA accessibility (aria-labels added, keyboard nav working)

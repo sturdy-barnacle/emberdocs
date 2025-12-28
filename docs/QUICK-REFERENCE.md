@@ -54,7 +54,6 @@ src/
     ├── search.ts            # FlexSearch indexing
     ├── navigation.ts        # Sidebar nav generation
     ├── versioning.ts        # Git version detection (Phase 02)
-    └── plugins.ts           # Plugin hook system (Phase 02)
 
 docs/
 ├── planning/                # Phase plans (mvp_phase01of02.md, etc.)
@@ -235,7 +234,6 @@ Each day, create `docs/progress/YYYY_MM_DD.md`:
 
 ## Open Questions
 - Should we pre-generate Lighthouse reports in CI, or manual audit only?
-- Plugin system complexity: defer advanced hooks to v1.0?
 
 ## Next Steps
 1. Create developer quick reference guide

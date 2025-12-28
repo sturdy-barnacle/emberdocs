@@ -1,6 +1,6 @@
-# MVP Phase 02 of 02 — Stabilization & Plugins (Weeks 4–6)
+# MVP Phase 02 of 02 — Stabilization (Weeks 4–6)
 
-**Goal:** Stabilize Phase 01 MVP, add plugin extensibility, implement version detection, and complete documentation before beta launch.
+**Goal:** Stabilize Phase 01 MVP, implement version detection, and complete documentation before beta launch.
 
 **Duration:** 3 weeks (6 working days/week assumed; ~18 dev days)
 
@@ -17,12 +17,6 @@
 - Performance budgets: Lighthouse targets (accessibility ≥ 95, performance ≥ 85, best practices ≥ 90)
 - Telemetry hooks for observability (env-flagged; no data collection without consent)
 
-### Plugin Extensibility
-- Plugin hook system: lifecycle hooks (onBuild, onParse, onSearchIndex, onRender)
-- Plugin interface documentation with TypeScript types
-- Sample plugins: custom syntax highlighting, analytics integration, content transformer
-- Plugin discovery and loading mechanism
-
 ### Versioning & Version Routing
 - Git tag-based version detection (read git history at build time)
 - Version switcher in UI; routes like `/docs/v1.0/guide` and `/docs/main/guide`
@@ -30,7 +24,7 @@
 - Version manifest generation at build time
 
 ### Documentation & User Guides
-- **Developer Docs:** Plugin API reference, architecture deep dives, contribution guide
+- **Developer Docs:** Architecture deep dives, contribution guide
 - **User Docs:** Setup guide, deployment guide, configuration reference, troubleshooting
 - **Daily Progress Logs:** Continue logging in `docs/progress/`
 - **Changelog:** Alpha/Beta release notes with breaking changes, new features, fixes
@@ -86,20 +80,6 @@
   - ✅ Search index load < 500ms on 3G throttling
   - ✅ Performance metrics logged to console in dev mode
 
-### D2.4: Plugin Hook System & SDK (`src/lib/plugins.ts` + `docs/PLUGIN-API.md`)
-- **Responsibilities:**
-  - Plugin lifecycle hooks: `onBuild`, `onParseMD`, `onSearchIndex`, `onRender`
-  - Plugin interface definition (TypeScript types)
-  - Plugin discovery from `plugins/` folder
-  - Plugin loading and error isolation (plugin errors don't crash app)
-  - Example plugins (syntax highlighter theme, custom metadata extractor, analytics event emitter)
-- **Acceptance Criteria:**
-  - ✅ Sample plugin loads and executes without errors
-  - ✅ Plugin hook signatures match API documentation
-  - ✅ Plugin errors logged; app continues running
-  - ✅ API documentation includes TypeScript types and usage examples
-  - ✅ 2–3 sample plugins created and documented
-
 ### D2.5: Version Detection & Routing (`src/lib/versioning.ts` + `src/app/docs/[version]/[...slug]/page.tsx`)
 - **Responsibilities:**
   - Read Git tags and branches at build time
@@ -116,7 +96,6 @@
 
 ### D2.6: Documentation Expansion (Docs in `docs/` and `user-docs/`)
 - **Developer Documentation:**
-  - `docs/PLUGIN-API.md` — plugin interface, lifecycle hooks, examples
   - `docs/ARCHITECTURE-DEEP-DIVE.md` — data flow, module responsibilities, extension points
   - `docs/CONTRIBUTING.md` — how to contribute, code style, PR process
   - API reference for `src/lib/` modules (auto-generated from JSDoc or manually curated)
@@ -124,7 +103,7 @@
 - **User-Facing Documentation:**
   - `user-docs/SETUP-GUIDE.md` — installation, `.env.local`, first doc creation
   - `user-docs/DEPLOYMENT.md` — Vercel, Docker, self-hosted, environment variables
-  - `user-docs/CONFIGURATION.md` — config options, theme customization, plugin setup
+  - `user-docs/CONFIGURATION.md` — configuration reference and theme customization
   - `user-docs/TROUBLESHOOTING.md` — common issues, error messages, solutions
   - `user-docs/CHANGELOG.md` — Alpha/Beta release notes (breaking changes, new features, bug fixes)
 
@@ -137,7 +116,7 @@
 
 ### D2.7: Expanded Test Suite & Coverage (`tests/` folder + Playwright)
 - **Deliverable:**
-  - Unit tests for D2.1–D2.5 (error handling, accessibility, versioning, plugins)
+  - Unit tests for D2.1–D2.3 and D2.5 (error handling, accessibility, versioning)
   - Playwright smoke tests: navigation flow, search, version switching, mobile responsiveness
   - Coverage report: ≥ 80% for `src/lib/` modules
   - CI integration: tests run on PR, report coverage
@@ -193,28 +172,23 @@
 
 ---
 
-### Week 2: Plugin System, Version Routing, Sample Plugins
-**Focus:** Extensibility & versioning
+### Week 2: Version Routing & Release Readiness
+**Focus:** Versioning
 
-- [ ] Plugin hook system design & implementation (D2.4)
-- [ ] Plugin API documentation with TypeScript types
-- [ ] 2–3 sample plugins created (e.g., syntax theme plugin, metadata extractor)
 - [ ] Version detection & routing (D2.5): Git tag reading, version manifest
 - [ ] Version switcher UI component and integration
 - [ ] Graceful fallback for missing Git/tags
 
 **Definition of Done:**
-- Sample plugins load and execute without errors
 - Version routes work (`/docs/v1.0/guide`, `/docs/main/guide`)
 - Version switcher displays correctly
-- Plugin API documentation complete
 
 ---
 
 ### Week 3: Documentation Sweep, Testing, CI/CD, Release Prep
 **Focus:** Documentation, testing, and deployment
 
-- [ ] Developer documentation expansion (D2.6): plugins, architecture, contributing
+- [ ] Developer documentation expansion (D2.6): architecture, contributing
 - [ ] User-facing documentation (D2.6): setup, deployment, troubleshooting
 - [ ] Expanded test suite & Playwright smoke tests (D2.7)
 - [ ] GitHub Actions CI matrix & workflow setup (D2.8)
@@ -241,7 +215,6 @@
 | **Best Practices** | Lighthouse ≥ 90 | Lighthouse audit |
 | **Core Web Vitals** | LCP < 2.5s, FID < 100ms, CLS < 0.1 | web-vitals library, performance observer |
 | **Test Coverage** | ≥ 80% for `src/lib/` | Jest coverage report |
-| **Plugin API Completeness** | All lifecycle hooks documented | API reference + sample plugins |
 | **Documentation Quality** | New user can follow guide to deployment | QA: follow user guide step-by-step |
 | **CI Reliability** | 100% pass rate over 1 week | CI logs, failure analysis |
 | **Build Performance** | < 30s for 1000 docs | CI logs, build timer |
@@ -256,7 +229,6 @@
 - ✅ Lighthouse scores: accessibility ≥ 95, performance ≥ 85, best practices ≥ 90
 - ✅ Test coverage ≥ 80% for `src/lib/`, ≥ 60% for components
 - ✅ CI passing on multiple Node versions (18, 20+)
-- ✅ Plugin system functional with 2+ sample plugins
 - ✅ Version routing working (`/docs/v1.0/`, `/docs/main/`)
 - ✅ Documentation complete: user guides + developer guides
 - ✅ Changelog with Alpha/Beta release notes
@@ -265,7 +237,6 @@
 ### Nice-to-Have (Defer if Time-Constrained)
 - 🟡 Monitoring hooks for external APM (DataDog, New Relic) — can defer to v1.0
 - 🟡 Kubernetes deployment guide — self-hosted guide sufficient
-- 🟡 Advanced plugin examples (custom search ranking, webhook integrations) — defer to community
 
 ---
 
@@ -273,7 +244,6 @@
 
 | Risk | Impact | Mitigation |
 |------|--------|-----------|
-| Plugin system is complex; scope creep | 🔴 High | Minimal plugin API (4–5 hooks); defer advanced features to v1.0 |
 | Accessibility audit finds many issues | 🟡 Medium | Start early in Week 1; allocate 3–5 days for fixes |
 | Git tag reading fails in CI environment | 🟡 Medium | Test in CI early; implement graceful fallback (no version switcher) |
 | Performance budgets hard to hit | 🟡 Medium | Monitor bundle size weekly; use code splitting, dynamic imports |
@@ -289,9 +259,8 @@
 
 ### Internal Dependencies
 - D2.1–D2.3 can run in parallel (quality improvements)
-- D2.4 (plugins) depends on Phase 01 complete (content/search/nav stable)
 - D2.5 (versioning) depends on Phase 01 complete (routing stable)
-- D2.6 (docs) can run in parallel but needs D2.4–D2.5 for plugin/version documentation
+- D2.6 (docs) can run in parallel but needs D2.5 for version documentation
 - D2.7 (tests) depends on D2.1–D2.5 (modules to test)
 - D2.8 (CI/CD) depends on Phase 01 complete (build process stable)
 - D2.9 (changelog) last task; no dependencies

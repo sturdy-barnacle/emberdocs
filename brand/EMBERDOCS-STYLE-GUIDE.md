@@ -647,7 +647,6 @@ Thick:   2.5px (for emphasis)
 
 **License structure:**
 - Core: proprietary source-available license
-- Plugin SDK: GPLv3
 - Hosted/SaaS: Proprietary (optional premium offering)
 
 ### Examples

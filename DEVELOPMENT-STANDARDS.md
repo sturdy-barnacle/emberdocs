@@ -63,7 +63,6 @@ Useful references:
 ## Licensing and third-party dependencies
 
 - Core license: `LICENSE`
-- SDK license: `sdk/LICENSE`
 - Third-party notices: `NOTICES.md`
 
 When adding dependencies:

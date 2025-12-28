@@ -285,4 +285,4 @@
 - **Technical Spec:** `docs/emberdocs-technical-spec.md` (architecture, data structures)
 - **Architecture Decisions:** `docs/ARCHITECTURE-DECISIONS.md` (ADL-001, ADL-003, ADL-004, ADL-005)
 - **Roadmap:** `docs/emberdocs-roadmap.md` (overview of Beta/v1.0 features)
-- **Phase 02:** `docs/planning/mvp_phase02of02.md` (stabilization & plugins)
+- **Phase 02:** `docs/planning/mvp_phase02of02.md` (stabilization)

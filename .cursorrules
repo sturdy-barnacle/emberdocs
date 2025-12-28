@@ -77,7 +77,6 @@ Every PR must include:
 - **PR:** Link issues, include testing checklist, scope to one feature
 
 ### Key Decisions (Locked in ADL)
-- **Plugins:** 4 lifecycle hooks (onBuild, onParseMD, onSearchIndex, onRender)
 - **Search:** <100ms per query on 1000 docs (Week 1 spike to validate)
 - **Versioning:** Git tags with fallback to single version
 - **Testing:** Hybrid TDD (D1.1) + iterate approach (D1.2–D1.4)
@@ -91,7 +90,6 @@ Every PR must include:
 
 ### License Compliance
 - ✅ Core framework is licensed under a proprietary source-available license (see `LICENSE`)
-- ✅ Plugin SDK (`sdk/`) is GPLv3 (see `sdk/LICENSE`)
 - ✅ All dependencies are license-compliant with the project's allowlist
 - ✅ NOTICES.md file documents all third-party licenses
 - ✅ Automated license checking via `npm run license-check`
