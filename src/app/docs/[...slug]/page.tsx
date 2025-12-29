@@ -33,6 +33,7 @@ interface PageProps {
 }
 
 export default async function DocPage({ params }: PageProps) {
+  // Immediately unwrap params Promise to prevent enumeration errors in dev tools
   const { slug: slugArray } = await params;
   let slug = slugArray?.join('/') || '';
   

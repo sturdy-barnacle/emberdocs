@@ -11,8 +11,9 @@ Primary personas and outcome-driven stories for EmberDocs. Use these to guide pl
 ## Stories with Acceptance Criteria & Milestones
 
 - Indie developer bootstrap
-  - Acceptance: `npx emberdocs init` creates a runnable site with sample docs, TOC, search index, and brand defaults in <5 minutes on a clean machine.
-  - Milestone: MVP Phase 01 — install/init command, starter content, dev server script.
+  - Acceptance: Cloning the repository and running `npm install && npm run dev` creates a runnable site with sample docs, TOC, search index, and brand defaults in <5 minutes on a clean machine.
+  - Milestone: MVP Phase 01 — clone-based setup, starter content, dev server script.
+  - Future: MVP Phase 02 — CLI tool (`npx emberdocs init`) for even faster setup.
 
 - OSS maintainer versioning
   - Acceptance: tagging `vX.Y.Z` triggers version-aware routing; docs show version selector; missing tag fallback renders latest.

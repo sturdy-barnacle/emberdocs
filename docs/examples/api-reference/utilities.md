@@ -19,7 +19,17 @@ Helper functions and utilities for EmberDocs development.
 Parse markdown file content with YAML frontmatter.
 
 ```typescript
-function parseMarkdown(content: string): {
+function parseMarkdown(
+  input: string,
+  options?: ParseOptions
+): ContentData
+
+interface ParseOptions {
+  generateToc?: boolean;        // Default: true
+  strictFrontmatter?: boolean;  // Default: false
+}
+
+interface ContentData {
   frontmatter: Record<string, any>;
   body: string;
   toc: TocEntry[];
@@ -44,25 +54,35 @@ const parsed = parseMarkdown(markdown);
 console.log(parsed.frontmatter.title); // "My Doc"
 console.log(parsed.body); // "# Hello\n\nThis is content."
 console.log(parsed.toc); // Array of headings
+
+// Parse without TOC generation
+const parsedNoToc = parseMarkdown(markdown, { generateToc: false });
 ```
 
-### extractHeadings()
+### generateSlug()
 
-Extract heading structure from markdown body.
+Generate URL-safe slug from text (used internally for heading IDs).
 
 ```typescript
-function extractHeadings(body: string): TocEntry[]
+function generateSlug(text: string): string
 ```
 
-**Returns array of:**
+**Example:**
 
 ```typescript
-interface TocEntry {
-  slug: string;        // URL-safe heading ID
-  title: string;       // Heading text
-  level: number;       // 1-6 for H1-H6
-}
+import { generateSlug } from '@/lib/content';
+
+generateSlug('Getting Started'); // "getting-started"
+generateSlug('API & Reference'); // "api-and-reference"
+generateSlug('Hello World!'); // "hello-world"
 ```
+
+**Behavior:**
+- Converts to lowercase
+- Replaces `&` with `and`
+- Removes special characters
+- Replaces spaces with hyphens
+- Trims leading/trailing hyphens
 
 ## Search Functions
 
@@ -71,42 +91,39 @@ interface TocEntry {
 Generate full-text search index from document directory.
 
 ```typescript
-async function buildSearchIndex(
-  docsPath: string,
-  options?: SearchIndexOptions
-): Promise<SearchIndex>
-```
-
-**Options:**
-
-```typescript
-interface SearchIndexOptions {
-  maxBodyWords?: number;      // Default: 500
-  titleWeight?: number;       // Default: 3
-  headingWeight?: number;     // Default: 2
-  generateExcerpts?: boolean; // Default: true
-}
+async function buildSearchIndex(docsPath: string): Promise<SearchIndex>
 ```
 
 **Example:**
 
 ```typescript
-import { buildSearchIndex } from '@/lib/search';
+import { buildSearchIndex, saveIndexToFile } from '@/lib/search';
 
-const index = await buildSearchIndex('./docs', {
-  maxBodyWords: 500,
-  titleWeight: 3,
-  headingWeight: 2,
-});
+const index = await buildSearchIndex('./docs');
+await saveIndexToFile('./public/search-index.json', index);
+```
+
+**Returns:**
+
+```typescript
+interface SearchIndex {
+  documents: Record<string, SearchDocument>;
+  index?: any; // FlexSearch index (built client-side)
+  metadata: {
+    buildTime: number;
+    documentCount: number;
+    indexedWords: number;
+  };
+}
 ```
 
 ### querySearchIndex()
 
-Search pre-built index with natural language query.
+Search pre-built index with natural language query. Note: This is a server-side fallback. Client-side search uses FlexSearch directly.
 
 ```typescript
 function querySearchIndex(
-  index: FlexSearch.Index,
+  index: SearchIndex,
   documents: Record<string, SearchDocument>,
   query: string,
   limit?: number
@@ -116,10 +133,13 @@ function querySearchIndex(
 **Example:**
 
 ```typescript
-import { querySearchIndex } from '@/lib/search';
+import { querySearchIndex, buildSearchIndex } from '@/lib/search';
 
-const results = querySearchIndex(index, documents, "authentication", 10);
-// Returns top 10 results sorted by relevance
+// Build index
+const searchIndex = await buildSearchIndex('./docs');
+
+// Search
+const results = querySearchIndex(searchIndex, searchIndex.documents, "authentication", 10);
 
 results.forEach(result => {
   console.log(result.title);    // Document title
@@ -129,15 +149,33 @@ results.forEach(result => {
 });
 ```
 
-### deserializeIndex()
+### serializeIndex()
 
-Convert JSON serialized index back to queryable format.
+Serialize search index to JSON string.
 
 ```typescript
-function deserializeIndex(json: string): {
-  index: FlexSearch.Index;
-  documents: Record<string, SearchDocument>;
-}
+function serializeIndex(index: SearchIndex): string
+```
+
+### deserializeIndex()
+
+Convert JSON serialized index back to SearchIndex format.
+
+```typescript
+function deserializeIndex(serialized: string): SearchIndex
+```
+
+**Example:**
+
+```typescript
+import { serializeIndex, deserializeIndex, buildSearchIndex } from '@/lib/search';
+
+// Build and serialize
+const index = await buildSearchIndex('./docs');
+const json = serializeIndex(index);
+
+// Later, deserialize
+const restored = deserializeIndex(json);
 ```
 
 ### saveIndexToFile()
@@ -153,37 +191,51 @@ async function saveIndexToFile(
 
 ## Navigation Functions
 
-### generateNavigation()
+### discoverDocuments()
 
-Build navigation tree from document structure.
-
-```typescript
-function generateNavigation(docsPath: string): NavigationNode
-```
-
-**Returns:**
+Discover all markdown documents from a directory structure.
 
 ```typescript
-interface NavigationNode {
-  id: string;
-  title: string;
-  path: string;
-  children: NavigationNode[];
-  frontmatter?: Record<string, any>;
-  nodeMap: Record<string, NavigationNode>;
-}
+function discoverDocuments(
+  rootPath: string,
+  currentPath?: string,
+  parentId?: string | null
+): NavigationNode[]
 ```
 
 **Example:**
 
 ```typescript
-import { generateNavigation } from '@/lib/navigation';
+import { discoverDocuments, buildNavigationTree } from '@/lib/navigation';
 
-const nav = generateNavigation('./docs/examples');
+// Discover all documents
+const nodes = discoverDocuments('./docs/examples');
+
+// Build hierarchical tree
+const { roots, nodeMap } = buildNavigationTree(nodes);
 
 // Access nested document
-const deepDoc = nav.nodeMap['docs/examples/deep/nesting/many/levels/deep-doc'];
+const deepDoc = nodeMap['deep/nesting/many/levels/deep-doc'];
 console.log(deepDoc.title); // Document title from frontmatter
+```
+
+### buildNavigationTree()
+
+Build hierarchical tree structure from flat node list.
+
+```typescript
+function buildNavigationTree(nodes: NavigationNode[]): NavigationStructure
+```
+
+**Returns:**
+
+```typescript
+interface NavigationStructure {
+  roots: NavigationNode[];
+  nodeMap: Record<string, NavigationNode>;
+  versions: Version[];
+  currentVersion?: string;
+}
 ```
 
 ### getBreadcrumbs()
@@ -192,18 +244,19 @@ Generate breadcrumb trail for current path.
 
 ```typescript
 function getBreadcrumbs(
-  nav: NavigationNode,
-  path: string
+  structure: NavigationStructure,
+  pathname: string
 ): BreadcrumbItem[]
 ```
 
 **Example:**
 
 ```typescript
-import { getBreadcrumbs, generateNavigation } from '@/lib/navigation';
+import { discoverDocuments, buildNavigationTree, getBreadcrumbs } from '@/lib/navigation';
 
-const nav = generateNavigation('./docs');
-const breadcrumbs = getBreadcrumbs(nav, '/guides/advanced-features');
+const nodes = discoverDocuments('./docs');
+const nav = buildNavigationTree(nodes);
+const breadcrumbs = getBreadcrumbs(nav, '/docs/guides/advanced-features');
 
 // Returns:
 // [
@@ -213,24 +266,93 @@ const breadcrumbs = getBreadcrumbs(nav, '/guides/advanced-features');
 // ]
 ```
 
-### flattenNavigation()
+### findNodeByPath()
 
-Convert navigation tree to flat list of all documents.
+Find navigation node by pathname.
 
 ```typescript
-function flattenNavigation(
-  node: NavigationNode,
-  depth?: number
-): Array<NavigationNode & { depth: number }>
+function findNodeByPath(
+  structure: NavigationStructure,
+  pathname: string
+): NavigationNode | undefined
+```
+
+### detectVersions()
+
+Detect Git tag versions for documentation versioning.
+
+```typescript
+function detectVersions(baseDir?: string): Version[]
+```
+
+**Returns:**
+
+```typescript
+interface Version {
+  tag: string;
+  label: string;
+  isCurrent: boolean;
+}
 ```
 
 **Example:**
 
 ```typescript
-const flat = flattenNavigation(nav);
-flat.forEach(item => {
-  console.log('  '.repeat(item.depth) + item.title);
-  // Prints tree structure
+import { detectVersions } from '@/lib/navigation';
+
+const versions = detectVersions();
+// Returns array of Git tag versions
+// Example: [{ tag: 'v1.0.0', label: 'v1.0.0', isCurrent: true }]
+// Falls back to [{ tag: 'main', label: 'Latest', isCurrent: true }] if no tags
+```
+
+### generateNavigation()
+
+Complete navigation generation (discovers documents, builds tree, detects versions).
+
+```typescript
+function generateNavigation(
+  docsPath?: string,
+  baseDir?: string
+): NavigationStructure
+```
+
+**Example:**
+
+```typescript
+import { generateNavigation } from '@/lib/navigation';
+
+const nav = generateNavigation('./docs/examples');
+console.log(nav.roots); // Root navigation nodes
+console.log(nav.nodeMap); // All nodes by ID
+console.log(nav.versions); // Git tag versions
+```
+
+### flattenNavigation()
+
+Convert navigation tree to flat list of all documents.
+
+```typescript
+function flattenNavigation(nodes: NavigationNode[]): NavDocument[]
+```
+
+**Returns:**
+
+```typescript
+interface NavDocument {
+  title: string;
+  path: string;
+}
+```
+
+**Example:**
+
+```typescript
+import { flattenNavigation } from '@/lib/nav-helpers';
+
+const flat = flattenNavigation(nav.roots);
+flat.forEach(doc => {
+  console.log(`${doc.title} -> ${doc.path}`);
 });
 ```
 
@@ -249,10 +371,8 @@ interface DocumentMetadata {
   order?: number;
 }
 
-interface Document {
-  id: string;
-  path: string;
-  frontmatter: DocumentMetadata;
+interface ContentData {
+  frontmatter: Record<string, any>;
   body: string;
   toc: TocEntry[];
 }
@@ -268,6 +388,7 @@ interface SearchDocument {
   body: string;
   excerpt?: string;
   tags?: string[];
+  headings?: string[];
 }
 
 interface SearchResult {
@@ -281,11 +402,11 @@ interface SearchResult {
 
 interface SearchIndex {
   documents: Record<string, SearchDocument>;
-  index: FlexSearch.Index;
+  index?: any; // FlexSearch index (built client-side)
   metadata: {
     buildTime: number;
     documentCount: number;
-    indexedWords: number;
+    indexedWords?: number;
   };
 }
 ```
@@ -297,9 +418,23 @@ interface NavigationNode {
   id: string;
   title: string;
   path: string;
-  children: NavigationNode[];
+  type?: 'folder' | 'doc';
+  parentId?: string | null;
+  children?: NavigationNode[];
   frontmatter?: DocumentMetadata;
+}
+
+interface NavigationStructure {
+  roots: NavigationNode[];
   nodeMap: Record<string, NavigationNode>;
+  versions: Version[];
+  currentVersion?: string;
+}
+
+interface Version {
+  tag: string;
+  label: string;
+  isCurrent: boolean;
 }
 
 interface BreadcrumbItem {
@@ -308,100 +443,25 @@ interface BreadcrumbItem {
 }
 ```
 
-## File System Functions
+### getPrevNextDocs()
 
-### getDocuments()
-
-List all markdown documents in directory.
+Get previous and next documents in navigation order.
 
 ```typescript
-function getDocuments(docsPath: string): Document[]
-```
-
-### getNestedDocs()
-
-Find documents in nested subdirectories.
-
-```typescript
-function getNestedDocs(
-  basePath: string,
-  depth?: number
-): Document[]
+function getPrevNextDocs(
+  currentPath: string,
+  navNodes: NavigationNode[]
+): { prev?: NavDocument; next?: NavDocument }
 ```
 
 **Example:**
 
 ```typescript
-// Get all docs up to 3 levels deep
-const docs = getNestedDocs('./docs', 3);
-```
+import { getPrevNextDocs } from '@/lib/nav-helpers';
 
-### findDocBySlug()
-
-Locate document by slug identifier.
-
-```typescript
-function findDocBySlug(
-  documents: Document[],
-  slug: string
-): Document | undefined
-```
-
-**Example:**
-
-```typescript
-const doc = findDocBySlug(documents, 'guides/advanced-features');
-if (doc) {
-  console.log(doc.frontmatter.title);
-}
-```
-
-## String Utilities
-
-### slugify()
-
-Convert text to URL-safe slug.
-
-```typescript
-function slugify(text: string): string
-```
-
-**Example:**
-
-```typescript
-slugify('Hello World!'); // "hello-world"
-slugify('API Reference'); // "api-reference"
-slugify('Special-Chars_123'); // "special-chars_123"
-```
-
-### titleCase()
-
-Convert string to title case.
-
-```typescript
-function titleCase(text: string): string
-```
-
-**Example:**
-
-```typescript
-titleCase('hello world'); // "Hello World"
-titleCase('api reference'); // "Api Reference"
-```
-
-### excerpt()
-
-Generate preview text from content.
-
-```typescript
-function excerpt(text: string, length?: number): string
-```
-
-**Example:**
-
-```typescript
-const preview = excerpt(longContent, 150);
-// Returns first 150 characters, truncated at word boundary
+const { prev, next } = getPrevNextDocs('/docs/guides/advanced', nav.roots);
+if (prev) console.log('Previous:', prev.title);
+if (next) console.log('Next:', next.title);
 ```
 
 ## Markdown Utilities
@@ -411,113 +471,57 @@ const preview = excerpt(longContent, 150);
 Syntax highlight code block using Shiki.
 
 ```typescript
-async function highlightCode(
-  code: string,
-  language: string
-): Promise<string>
+async function highlightCode(code: string, language: string): Promise<string>
 ```
 
 **Example:**
 
 ```typescript
-import { highlightCode } from '@/lib/markdown';
+import { highlightCode } from '@/lib/highlight';
 
 const html = await highlightCode('const x = 5;', 'typescript');
 // Returns HTML with syntax highlighting
 ```
 
-### getLanguageFromCodeBlock()
+**Note:** This is used internally by the CodeBlock component. For most use cases, you'll use the `CodeBlock` component directly.
 
-Extract language identifier from markdown code fence.
+### extractExcerpt()
+
+Extract excerpt from text with query highlighting.
 
 ```typescript
-function getLanguageFromCodeBlock(fence: string): string
+function extractExcerpt(
+  text: string,
+  query?: string,
+  contextWords?: number
+): string
 ```
 
 **Example:**
 
 ```typescript
-getLanguageFromCodeBlock('```typescript'); // "typescript"
-getLanguageFromCodeBlock('```'); // ""
+import { extractExcerpt } from '@/lib/search';
+
+const excerpt = extractExcerpt(longText, 'authentication', 2);
+// Returns excerpt with query highlighted
 ```
 
-## Date Functions
+### flattenToc()
 
-### formatDate()
-
-Format date for display.
+Flatten nested TOC structure to flat array.
 
 ```typescript
-function formatDate(date: Date | string, format?: string): string
-```
-
-**Example:**
-
-```typescript
-formatDate('2025-01-15'); // "January 15, 2025"
-formatDate(new Date(), 'short'); // "1/15/25"
-```
-
-### getLastModified()
-
-Get file modification date.
-
-```typescript
-async function getLastModified(filePath: string): Promise<Date>
-```
-
-## Validation Functions
-
-### isValidFrontmatter()
-
-Check if frontmatter is valid.
-
-```typescript
-function isValidFrontmatter(
-  frontmatter: Record<string, any>
-): boolean
-```
-
-### validateDocument()
-
-Validate complete document structure.
-
-```typescript
-function validateDocument(document: Document): {
-  valid: boolean;
-  errors: string[];
-}
+function flattenToc(toc: TocEntry[]): TocEntry[]
 ```
 
 **Example:**
 
 ```typescript
-const result = validateDocument(doc);
-if (!result.valid) {
-  result.errors.forEach(err => console.error(err));
-}
-```
+import { parseMarkdown, flattenToc } from '@/lib/content';
 
-## Performance Utilities
-
-### memoizeAsync()
-
-Cache async function results.
-
-```typescript
-function memoizeAsync<T>(
-  fn: () => Promise<T>,
-  ttl?: number
-): () => Promise<T>
-```
-
-**Example:**
-
-```typescript
-const cachedIndex = memoizeAsync(
-  () => buildSearchIndex('./docs'),
-  3600000 // 1 hour TTL
-);
+const parsed = parseMarkdown(markdown);
+const flatToc = flattenToc(parsed.toc);
+// Returns all headings in flat array (no nesting)
 ```
 
 ## Next Steps

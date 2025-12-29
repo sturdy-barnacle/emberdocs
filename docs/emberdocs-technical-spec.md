@@ -24,18 +24,18 @@ EmberDocs is a source-available documentation framework designed for indie devel
 
 ### Core Value Propositions
 
-1. **Zero-Config to Start:** `npx emberdocs init` creates working documentation in 30 seconds
-2. **True Portability:** Works as standalone site, React component, or embeddable widget
-3. **Privacy-First:** Client-side search, no tracking, GDPR compliant by default
-4. **Git-Native:** Automatic versioning from git tags, no manual version management
+1. **Zero-Config to Start:** (Planned) `npx emberdocs init` will create working documentation in 30 seconds. Currently, users clone the repo and run `npm install`.
+2. **True Portability:** Works as standalone site, deployable anywhere Next.js runs
+3. **Privacy-First:** Client-side search, no tracking, privacy-first architecture (no external services)
+4. **Git-Native:** Version detection from git tags (routing planned for Phase 02), no manual version management
 5. **Developer Experience:** Hot reload, broken link detection, markdown-only workflow
 
 ### Positioning
 
 | Feature | EmberDocs | Docusaurus | GitBook | VitePress |
 |---------|-----------|------------|---------|-----------|
-| Setup time | 30 seconds | 15 minutes | 5 minutes | 10 minutes |
-| Drop-in integration | ✅ | ❌ | ❌ | ❌ |
+| Setup time | Typically 2 minutes (with Node.js 18+) | 15 minutes | 5 minutes | 10 minutes |
+| Easy deployment | ✅ | ❌ | ❌ | ❌ |
 | Self-hosted (free) | ✅ | ✅ | ❌ | ✅ |
 | Zero config | ✅ | ❌ | Partial | Partial |
 | Privacy-first analytics | ✅ | ❌ | ❌ | ❌ |
@@ -141,23 +141,9 @@ emberdocs/
 │   │   │   └── utils/
 │   │   └── package.json
 │   │
-│   ├── react/                   # React component library
-│   │   ├── src/
-│   │   │   ├── DocsPage.tsx    # Main component
-│   │   │   ├── DocsProvider.tsx
-│   │   │   └── hooks/
-│   │   └── package.json
-│   │
-│   └── widget/                  # Embeddable widget
-│       ├── src/
-│       │   ├── embed.ts        # Standalone bundle
-│       │   └── loader.ts
-│       └── package.json
-│
 ├── examples/
 │   ├── standalone/              # Full standalone site
-│   ├── nextjs-integration/      # Next.js integration
-│   └── widget-embed/            # Widget example
+│   └── nextjs-integration/      # Next.js integration
 │
 ├── docs/                        # EmberDocs own documentation
 │   ├── index.md
@@ -851,6 +837,10 @@ export function CodeBlock({
 
 ## CLI Tool
 
+**Status:** Planned for Phase 02 / Future Version (see `docs/planning/cli_tool_implementation.md`)
+
+The CLI tool is not yet implemented. Users currently need to clone the repository and set up manually. The CLI functionality described below is planned for future releases.
+
 ### Commands
 
 **`init` - Initialize New Project**
@@ -861,7 +851,6 @@ npx emberdocs init [directory]
 Options:
   --minimal         Create minimal setup (no examples)
   --integrate       Add to existing Next.js project
-  --widget          Widget-only setup
   --template        Use specific template
 ```
 
@@ -911,7 +900,6 @@ npx emberdocs build
 Options:
   --output <dir>    Output directory (default: out)
   --static          Static export only
-  --widget          Build widget bundle
 ```
 
 **`dev` - Development Server**
@@ -1030,7 +1018,6 @@ CMD ["node", "server.js"]
 **API Security:**
 - Rate limiting on search endpoints
 - API key validation for AI features
-- CORS configuration for widget
 
 **User Privacy:**
 - No tracking by default

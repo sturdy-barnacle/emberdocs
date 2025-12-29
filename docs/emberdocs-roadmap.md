@@ -30,7 +30,7 @@ This roadmap breaks down EmberDocs development into manageable phases, prioritiz
 
 **Tasks:**
 - [ ] Initialize Turborepo monorepo
-- [ ] Set up packages: core, cli, react, widget
+- [ ] Set up packages: core, cli
 - [ ] Configure TypeScript, ESLint, Prettier
 - [ ] Set up testing framework (Jest, Vitest)
 - [ ] Create GitHub repository
@@ -530,52 +530,6 @@ track('search', {
 track('outbound_link', {
   url: 'https://github.com/...',
 });
-```
-
----
-
-### Week 12: Widget & React Component
-
-**Objectives:**
-- Build embeddable widget
-- Create React component library
-- Integration examples
-- Documentation
-
-**Tasks:**
-- [ ] Build standalone widget bundle
-- [ ] Create loader script
-- [ ] Package React components
-- [ ] Add TypeScript definitions
-- [ ] Create integration examples
-- [ ] Write integration guides
-- [ ] Publish to npm
-
-**Deliverables:**
-- Embeddable widget (`<script>` tag)
-- React component library (`@emberdocs/react`)
-- Integration examples
-- Published npm packages
-
-**Success Criteria:**
-- Widget works in any website
-- React components work in Next.js
-- Bundle size < 50KB (gzipped)
-- TypeScript support
-
-**Widget Usage:**
-```html
-<script src="https://cdn.emberdocs.dev/widget.js"></script>
-<div data-emberdocs="/docs"></div>
-```
-
-**React Usage:**
-```tsx
-import { DocsPage } from '@emberdocs/react';
-
-export default function Docs() {
-  return <DocsPage docsPath="/content/docs" />;
-}
 ```
 
 ---

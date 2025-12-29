@@ -139,3 +139,14 @@ export function getFooterLinks(): Record<string, string> | undefined {
   }
 }
 
+/**
+ * Theme selection for the entire site (landing page and documentation)
+ * Default: 'dark' (current default theme)
+ * Override: Set EMBERDOCS_THEME environment variable
+ * Options: 'dark', 'light', 'monochrome'
+ * 
+ * The theme applies to both the marketing landing page and all documentation pages.
+ * When set, the theme is applied via the `data-theme` attribute on the `<html>` element.
+ */
+export const EMBERDOCS_THEME = (process.env.EMBERDOCS_THEME || 'dark') as 'dark' | 'light' | 'monochrome';
+

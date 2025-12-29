@@ -9,10 +9,11 @@ Goal: get a runnable EmberDocs instance locally in minutes.
 ## Install & Configure
 ```bash
 npm install
-cp .env.example .env.local  # add required secrets/keys
+cp .env.example .env.local  # optional - customize branding/config
 ```
 - Keep `.env.local` private; never commit it.
-- Toggle optional integrations (analytics, semantic search) via env flags—defaults should work offline.
+- All environment variables are optional - EmberDocs works with sensible defaults.
+- See `.env.example` for all available configuration options.
 
 ## Homepage Behavior
 
@@ -28,20 +29,38 @@ By default, the root route (`/`) redirects to your documentation index (`index.m
 
 ## Configuration Options
 
+### Theme Selection
+
+Choose the visual theme for your documentation site:
+
+```bash
+# Theme options: dark (default), light
+EMBERDOCS_THEME=light
+```
+
+**Available themes:**
+- **dark** (default): Developer-focused dark theme with terminal-style code blocks
+- **light**: Minimal, clean light theme with simple code blocks and feature cards
+- **monochrome**: Pure black-and-white minimalist theme with high contrast, no brand colors
+
+The theme applies to both the landing page (if enabled) and all documentation pages. The default theme is `dark` if not specified.
+
+**Note:** Theme selection is set via environment variable and applies site-wide. Users can still toggle between light/dark using the theme toggle button in the header (if available), but the initial/default theme is controlled by this setting.
+
 ### Branding & Metadata
 
 EmberDocs supports environment variables to customize branding and metadata throughout your documentation site:
 
 ```bash
 # Default author name (used when document frontmatter doesn't specify an author)
-EMBERDOCS_DEFAULT_AUTHOR=Your Company Name
+EMBERDOCS_DEFAULT_AUTHOR="Your Company Name"
 
 # Company or organization name (used in headers, metadata, and page titles)
-EMBERDOCS_COMPANY_NAME=Your Company, Inc.
+EMBERDOCS_COMPANY_NAME="Your Company, Inc."
 
 # Product name (used in headers, metadata, and page titles)
 # Default: EmberDocs
-EMBERDOCS_PRODUCT_NAME=Your Product Name
+EMBERDOCS_PRODUCT_NAME="Your Product Name"
 
 # Primary URL for your company/product (used in links and metadata)
 EMBERDOCS_PRIMARY_URL=https://example.com

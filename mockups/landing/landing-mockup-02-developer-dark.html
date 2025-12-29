@@ -379,10 +379,10 @@
                         </h1>
                         <p>
                             Zero-config documentation framework for indie developers. 
-                            Beautiful, fast, and maintainable. Deploy in 30 seconds, 
-                            customize when you need to.
+                            Beautiful, fast, and maintainable. Clone, install, run. 
+                            Customize when you need to.
                         </p>
-                        <a href="#" class="btn btn-primary">npx emberdocs init →</a>
+                        <a href="#" class="btn btn-primary">Get Started →</a>
 
                         <div class="stats">
                             <div class="stat">
@@ -390,7 +390,7 @@
                                 <span class="stat-label">Search latency</span>
                             </div>
                             <div class="stat">
-                                <span class="stat-number">30s</span>
+                                <span class="stat-number">2 min</span>
                                 <span class="stat-label">Setup time</span>
                             </div>
                             <div class="stat">
@@ -409,17 +409,21 @@
                         <div class="terminal-body">
                             <div class="terminal-line">
                                 <span class="prompt">$</span> 
-                                <span class="command">npx emberdocs init</span> my-docs
+                                <span class="command">git clone</span> https://github.com/sturdy-barnacle/emberdocs.git
                             </div>
-                            <div class="terminal-line output">Creating EmberDocs project...</div>
-                            <div class="terminal-line output">✓ Created docs/ directory</div>
-                            <div class="terminal-line output">✓ Generated example pages</div>
-                            <div class="terminal-line output">✓ Installed dependencies</div>
-                            <div class="terminal-line success">✓ Ready to go!</div>
+                            <div class="terminal-line output">Cloning into 'emberdocs'...</div>
+                            <div class="terminal-line success">✓ Repository cloned</div>
                             <div class="terminal-line"><br/></div>
                             <div class="terminal-line">
                                 <span class="prompt">$</span> 
-                                <span class="command">cd</span> my-docs && 
+                                <span class="command">cd</span> emberdocs && 
+                                <span class="command">npm install</span>
+                            </div>
+                            <div class="terminal-line output">Installing dependencies...</div>
+                            <div class="terminal-line success">✓ Dependencies installed</div>
+                            <div class="terminal-line"><br/></div>
+                            <div class="terminal-line">
+                                <span class="prompt">$</span> 
                                 <span class="command">npm run</span> dev
                             </div>
                             <div class="terminal-line output">Starting development server...</div>

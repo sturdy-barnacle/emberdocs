@@ -1,6 +1,6 @@
 import './globals.css';
 import type { Metadata } from 'next/types';
-import { EMBERDOCS_PRODUCT_NAME, EMBERDOCS_COMPANY_NAME } from '@/lib/config';
+import { EMBERDOCS_PRODUCT_NAME, EMBERDOCS_COMPANY_NAME, EMBERDOCS_THEME } from '@/lib/config';
 
 const productName = EMBERDOCS_PRODUCT_NAME;
 const companyName = EMBERDOCS_COMPANY_NAME;
@@ -20,8 +20,11 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  // Set theme based on environment variable (defaults to 'dark')
+  const theme = EMBERDOCS_THEME === 'light' ? 'light' : EMBERDOCS_THEME === 'monochrome' ? 'monochrome' : 'dark';
+  
   return (
-    <html lang="en">
+    <html lang="en" data-theme={theme}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />

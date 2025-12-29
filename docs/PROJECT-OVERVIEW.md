@@ -223,7 +223,7 @@ Use the mockups and technical specs to begin implementation.
 - **Instant Search** - <50ms FlexSearch with keyboard shortcuts
 - **Dark Theme** - Developer-focused dark UI
 - **Mobile-First** - Touch-optimized responsive design
-- **Zero Config** - 30-second setup time
+- **Zero Config** - 2-minute setup time
 - **Privacy-First** - No third-party trackers
 - **Free Forever** - Core framework free to self-host
 

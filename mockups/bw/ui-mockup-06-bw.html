@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmberDocs - Minimalist B&W Documentation Page</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #000000;
+            --white: #FFFFFF;
+            --gray-50: #FAFAFA;
+            --gray-100: #F5F5F5;
+            --gray-200: #E5E5E5;
+            --gray-300: #D4D4D4;
+            --gray-400: #A3A3A3;
+            --gray-500: #737373;
+            --gray-600: #525252;
+            --gray-700: #404040;
+            --gray-800: #262626;
+            --gray-900: #171717;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--black);
+            background: var(--white);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Header */
+        .header {
+            background: var(--white);
+            border-bottom: 1px solid var(--gray-200);
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1920px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--black);
+        }
+
+        .logo-mark {
+            width: 28px;
+            height: 28px;
+            background: var(--black);
+            border-radius: 4px;
+        }
+
+        .header-nav {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-link {
+            color: var(--gray-600);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover {
+            color: var(--black);
+        }
+
+        .search-trigger {
+            background: var(--gray-100);
+            border: 1px solid var(--gray-200);
+            border-radius: 6px;
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--gray-600);
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            min-width: 200px;
+        }
+
+        .search-trigger:hover {
+            border-color: var(--black);
+            background: var(--white);
+        }
+
+        .kbd {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: 4px;
+            padding: 2px 6px;
+            font-size: 12px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Main Layout */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr 240px;
+            max-width: 1920px;
+            margin: 0 auto;
+            min-height: calc(100vh - 64px);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: var(--gray-50);
+            border-right: 1px solid var(--gray-200);
+            padding: 32px 0;
+            overflow-y: auto;
+            height: calc(100vh - 64px);
+            position: sticky;
+            top: 64px;
+        }
+
+        .sidebar-section {
+            margin-bottom: 32px;
+        }
+
+        .sidebar-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--gray-500);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 0 24px;
+            margin-bottom: 12px;
+        }
+
+        .sidebar-nav {
+            list-style: none;
+        }
+
+        .sidebar-nav li {
+            margin-bottom: 2px;
+        }
+
+        .sidebar-link {
+            display: block;
+            padding: 10px 24px;
+            color: var(--gray-600);
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.2s;
+            border-left: 2px solid transparent;
+        }
+
+        .sidebar-link:hover {
+            color: var(--black);
+            background: var(--white);
+        }
+
+        .sidebar-link.active {
+            color: var(--black);
+            background: var(--white);
+            border-left-color: var(--black);
+            font-weight: 600;
+        }
+
+        .sidebar-link.nested {
+            padding-left: 40px;
+            font-size: 13px;
+        }
+
+        /* Content Area */
+        .content {
+            padding: 64px;
+            max-width: 900px;
+            background: var(--white);
+        }
+
+        .breadcrumbs {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--gray-500);
+            margin-bottom: 48px;
+        }
+
+        .breadcrumb-link {
+            color: var(--gray-500);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .breadcrumb-link:hover {
+            color: var(--black);
+        }
+
+        .breadcrumb-separator {
+            color: var(--gray-300);
+        }
+
+        .content h1 {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.03em;
+            margin-bottom: 16px;
+            color: var(--black);
+        }
+
+        .content-meta {
+            display: flex;
+            gap: 24px;
+            margin-bottom: 48px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: var(--gray-500);
+        }
+
+        .content h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-top: 64px;
+            margin-bottom: 16px;
+            color: var(--black);
+            letter-spacing: -0.02em;
+        }
+
+        .content h3 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-top: 40px;
+            margin-bottom: 16px;
+            color: var(--black);
+            letter-spacing: -0.01em;
+        }
+
+        .content p {
+            margin-bottom: 20px;
+            color: var(--gray-700);
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        .content ul, .content ol {
+            margin-bottom: 20px;
+            padding-left: 24px;
+            color: var(--gray-700);
+        }
+
+        .content li {
+            margin-bottom: 12px;
+            line-height: 1.7;
+        }
+
+        .content code {
+            background: var(--gray-100);
+            border: 1px solid var(--gray-200);
+            border-radius: 4px;
+            padding: 3px 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            color: var(--black);
+        }
+
+        .code-block {
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            border-radius: 8px;
+            margin: 32px 0;
+            overflow: hidden;
+        }
+
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            background: var(--gray-100);
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .code-language {
+            font-size: 12px;
+            color: var(--gray-600);
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 500;
+        }
+
+        .code-copy {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            color: var(--gray-700);
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .code-copy:hover {
+            background: var(--black);
+            color: var(--white);
+            border-color: var(--black);
+        }
+
+        .code-content {
+            padding: 20px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            line-height: 1.8;
+            overflow-x: auto;
+            color: var(--gray-800);
+        }
+
+        .code-line {
+            display: block;
+        }
+
+        .callout {
+            background: var(--gray-50);
+            border-left: 3px solid var(--black);
+            padding: 20px;
+            margin: 32px 0;
+            border-radius: 4px;
+        }
+
+        .callout-title {
+            font-weight: 600;
+            color: var(--black);
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        .callout p {
+            color: var(--gray-700);
+            margin-bottom: 0;
+        }
+
+        /* Table of Contents */
+        .toc {
+            padding: 64px 24px;
+            height: calc(100vh - 64px);
+            position: sticky;
+            top: 64px;
+            overflow-y: auto;
+        }
+
+        .toc-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--gray-500);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 16px;
+        }
+
+        .toc-nav {
+            list-style: none;
+        }
+
+        .toc-nav li {
+            margin-bottom: 12px;
+        }
+
+        .toc-link {
+            display: block;
+            color: var(--gray-600);
+            text-decoration: none;
+            font-size: 13px;
+            transition: color 0.2s;
+            line-height: 1.5;
+        }
+
+        .toc-link:hover {
+            color: var(--black);
+        }
+
+        .toc-link.active {
+            color: var(--black);
+            font-weight: 600;
+        }
+
+        .toc-link.level-2 {
+            padding-left: 12px;
+            font-size: 12px;
+            color: var(--gray-500);
+        }
+
+        /* Navigation Footer */
+        .content-footer {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 80px;
+            padding-top: 32px;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .nav-card {
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            border-radius: 8px;
+            padding: 24px;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .nav-card:hover {
+            border-color: var(--black);
+            background: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .nav-card-label {
+            font-size: 12px;
+            color: var(--gray-500);
+            margin-bottom: 6px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .nav-card-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--black);
+        }
+
+        .nav-card.next {
+            text-align: right;
+        }
+
+        @media (max-width: 1200px) {
+            .main-layout {
+                grid-template-columns: 280px 1fr;
+            }
+            .toc {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                display: none;
+            }
+            .content {
+                padding: 32px 20px;
+            }
+            .content h1 {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <a href="#" class="logo">
+                <div class="logo-mark"></div>
+                EmberDocs
+            </a>
+            <nav class="header-nav">
+                <a href="#" class="nav-link">Docs</a>
+                <a href="#" class="nav-link">Examples</a>
+                <a href="#" class="nav-link">GitHub</a>
+                <button class="search-trigger">
+                    <span>Search...</span>
+                    <kbd class="kbd">⌘K</kbd>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="main-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <div class="sidebar-title">Getting Started</div>
+                <nav>
+                    <ul class="sidebar-nav">
+                        <li><a href="#" class="sidebar-link">Introduction</a></li>
+                        <li><a href="#" class="sidebar-link active">Installation</a></li>
+                        <li><a href="#" class="sidebar-link">Quick Start</a></li>
+                        <li><a href="#" class="sidebar-link">Configuration</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-title">Core Concepts</div>
+                <nav>
+                    <ul class="sidebar-nav">
+                        <li><a href="#" class="sidebar-link">Markdown Files</a></li>
+                        <li><a href="#" class="sidebar-link">Navigation</a></li>
+                        <li>
+                            <a href="#" class="sidebar-link">Search</a>
+                            <ul class="sidebar-nav">
+                                <li><a href="#" class="sidebar-link nested">FlexSearch</a></li>
+                                <li><a href="#" class="sidebar-link nested">AI Search</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="#" class="sidebar-link">Versioning</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-title">Deployment</div>
+                <nav>
+                    <ul class="sidebar-nav">
+                        <li><a href="#" class="sidebar-link">Vercel</a></li>
+                        <li><a href="#" class="sidebar-link">Netlify</a></li>
+                        <li><a href="#" class="sidebar-link">GitHub Pages</a></li>
+                        <li><a href="#" class="sidebar-link">Docker</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+            <nav class="breadcrumbs">
+                <a href="#" class="breadcrumb-link">Home</a>
+                <span class="breadcrumb-separator">→</span>
+                <a href="#" class="breadcrumb-link">Getting Started</a>
+                <span class="breadcrumb-separator">→</span>
+                <span>Installation</span>
+            </nav>
+
+            <h1>Installation</h1>
+            
+            <div class="content-meta">
+                <div class="meta-item">
+                    <span>📖</span>
+                    <span>5 min read</span>
+                </div>
+                <div class="meta-item">
+                    <span>📅</span>
+                    <span>Last updated: Dec 6, 2024</span>
+                </div>
+            </div>
+
+            <p>EmberDocs can be installed in multiple ways depending on your needs. The CLI tool is the fastest way to get started.</p>
+
+            <h2>Quick Install</h2>
+            <p>The easiest way to create a new EmberDocs project is using the CLI:</p>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <span class="code-language">bash</span>
+                    <button class="code-copy">Copy</button>
+                </div>
+                <div class="code-content">
+                    <span class="code-line"># Create a new project</span>
+                    <span class="code-line">npx emberdocs init my-docs</span>
+                    <span class="code-line"></span>
+                    <span class="code-line"># Navigate to project</span>
+                    <span class="code-line">cd my-docs</span>
+                    <span class="code-line"></span>
+                    <span class="code-line"># Start development server</span>
+                    <span class="code-line">npm run dev</span>
+                </div>
+            </div>
+
+            <p>This creates a new directory with everything you need to start writing documentation.</p>
+
+            <div class="callout">
+                <div class="callout-title">Pro Tip</div>
+                <p>Use the <code>--minimal</code> flag to skip example pages and create a bare-bones project structure.</p>
+            </div>
+
+            <h2>Requirements</h2>
+            <p>Before installing EmberDocs, make sure you have the following installed:</p>
+
+            <ul>
+                <li><strong>Node.js</strong> - Version 18.0 or higher</li>
+                <li><strong>npm</strong> or <strong>yarn</strong> - For package management</li>
+                <li><strong>Git</strong> (optional) - For version control and versioning features</li>
+            </ul>
+
+            <h2>Manual Setup</h2>
+            <p>If you prefer to set up EmberDocs manually, you can install it as a package:</p>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <span class="code-language">bash</span>
+                    <button class="code-copy">Copy</button>
+                </div>
+                <div class="code-content">
+                    <span class="code-line">npm install @emberdocs/core</span>
+                </div>
+            </div>
+
+            <h3>Project Structure</h3>
+            <p>A typical EmberDocs project has the following structure:</p>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <span class="code-language">text</span>
+                    <button class="code-copy">Copy</button>
+                </div>
+                <div class="code-content">
+                    <span class="code-line">my-docs/</span>
+                    <span class="code-line">├── docs/</span>
+                    <span class="code-line">│   ├── index.md</span>
+                    <span class="code-line">│   ├── getting-started.md</span>
+                    <span class="code-line">│   └── api/</span>
+                    <span class="code-line">│       └── overview.md</span>
+                    <span class="code-line">├── emberdocs.config.js</span>
+                    <span class="code-line">├── package.json</span>
+                    <span class="code-line">└── README.md</span>
+                </div>
+            </div>
+
+            <h2>Next Steps</h2>
+            <p>Now that you have EmberDocs installed, you can:</p>
+
+            <ul>
+                <li>Learn about configuration options</li>
+                <li>Follow the Quick Start guide</li>
+                <li>Explore deployment options</li>
+            </ul>
+
+            <div class="content-footer">
+                <a href="#" class="nav-card prev">
+                    <div class="nav-card-label">← Previous</div>
+                    <div class="nav-card-title">Introduction</div>
+                </a>
+                <a href="#" class="nav-card next">
+                    <div class="nav-card-label">Next →</div>
+                    <div class="nav-card-title">Quick Start</div>
+                </a>
+            </div>
+        </main>
+
+        <!-- Table of Contents -->
+        <aside class="toc">
+            <div class="toc-title">On This Page</div>
+            <nav>
+                <ul class="toc-nav">
+                    <li><a href="#" class="toc-link active">Quick Install</a></li>
+                    <li><a href="#" class="toc-link">Requirements</a></li>
+                    <li><a href="#" class="toc-link">Manual Setup</a></li>
+                    <li><a href="#" class="toc-link level-2">Project Structure</a></li>
+                    <li><a href="#" class="toc-link">Next Steps</a></li>
+                </ul>
+            </nav>
+        </aside>
+    </div>
+</body>
+</html>

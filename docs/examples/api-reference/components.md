@@ -14,7 +14,7 @@ React component library for EmberDocs documentation sites.
 
 ## ThemeToggle Component
 
-Toggle between light and dark mode themes.
+Toggle between light and dark mode themes. Supports three themes: dark (default), light, and monochrome.
 
 ### Usage
 
@@ -38,48 +38,18 @@ export function Header() {
 
 ### Behavior
 
-- Automatically detects system theme preference on first load
+- Respects server-side theme set via `EMBERDOCS_THEME` environment variable
+- If monochrome theme is set via environment, toggle is hidden
+- Automatically detects system theme preference on first load (if no server theme)
 - Persists user selection to localStorage with key "theme"
 - Updates `data-theme` attribute on document root
-- Smooth transition between light and dark modes
+- Toggles between light and dark modes (monochrome is environment-only)
 
-### Code Example
+### Notes
 
-```typescript
-'use client';
-
-import { useEffect, useState } from 'react';
-
-export function ThemeToggle(): JSX.Element {
-  const [theme, setTheme] = useState<'light' | 'dark'>('light');
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-    const stored = localStorage.getItem('theme') as 'light' | 'dark' | null;
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const initial = stored ?? (prefersDark ? 'dark' : 'light');
-
-    setTheme(initial);
-    document.documentElement.setAttribute('data-theme', initial);
-  }, []);
-
-  const toggle = () => {
-    const next = theme === 'light' ? 'dark' : 'light';
-    setTheme(next);
-    document.documentElement.setAttribute('data-theme', next);
-    localStorage.setItem('theme', next);
-  };
-
-  if (!mounted) return <div className="w-10 h-10" />;
-
-  return (
-    <button onClick={toggle} aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}>
-      {theme === 'light' ? '🌙' : '☀️'}
-    </button>
-  );
-}
-```
+- The component is hidden if `EMBERDOCS_THEME` is set to `monochrome`
+- Theme toggle only switches between light and dark (monochrome requires environment variable)
+- Component prevents hydration mismatches by not rendering until mounted
 
 ## Breadcrumbs Component
 
@@ -189,7 +159,7 @@ export function Example() {
 interface CodeBlockProps {
   code: string;          // Original code text
   language: string;      // Language identifier (typescript, bash, etc)
-  highlightedHtml: string; // Pre-highlighted HTML from Shiki
+  highlightedHtml?: string; // Optional pre-highlighted HTML (not currently used)
 }
 ```
 

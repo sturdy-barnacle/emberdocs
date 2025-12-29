@@ -11,25 +11,26 @@
 
 ## 🚀 Quick Start
 
+Get up and running in typically 2 minutes (with Node.js 18+ installed):
+
 ```bash
 # Clone the repository
 git clone https://github.com/sturdy-barnacle/emberdocs.git
 cd emberdocs
 
-# Install dependencies
+# Install dependencies (~1-2 minutes)
 npm install
 
-# Set up environment variables (optional)
+# Configure (optional - EmberDocs works with defaults)
 cp .env.example .env.local
 
-# Build search index
-npm run build:search
-
-# Run development server
+# Start development server
 npm run dev
 ```
 
 Visit `http://localhost:3000` to see your documentation site.
+
+**Note:** The search index is automatically built during production builds (`npm run build`). For development, you can manually build it with `npm run build:search` if needed, but it's not required to get started.
 
 **Note:** By default, the root route (`/`) redirects to your documentation index. To show the EmberDocs framework marketing landing page, set `EMBERDOCS_SHOW_LANDING=true` in `.env.local`.
 
@@ -69,13 +70,14 @@ EMBERDOCS_BASE_ROUTE=/documentation        # URLs at /documentation/*
 
 EmberDocs is a modern documentation framework designed for developers who want:
 
-- **Git-Native Versioning** - Automatic version detection from Git tags
-- **Instant Search** - <50ms FlexSearch with ⌘K shortcuts
+- **Git-Native Versioning** - Version detection from Git tags (routing planned for Phase 02)
+- **Instant Search** - <50ms for typical queries (FlexSearch with ⌘K shortcuts)
 - **Dark Theme First** - Developer-focused dark UI with light mode support
 - **Mobile Optimized** - Touch-optimized responsive design
-- **Zero Config** - 30-second setup time
+- **Zero Config** - Typically 2-minute setup time (with Node.js 18+ installed)
 - **Privacy First** - No third-party trackers
 - **Free Forever** - Core framework free to self-host
+- **Theme Options** - Choose between dark (default), light, or monochrome theme via `EMBERDOCS_THEME`
 
 ---
 
@@ -85,9 +87,7 @@ EmberDocs is a modern documentation framework designed for developers who want:
 |-------|-----------|
 | **Frontend** | Next.js 16+, React 18+, TypeScript 5+ |
 | **Styling** | Tailwind CSS 3+ |
-| **Database** | PostgreSQL 14+, Prisma ORM |
 | **Search** | FlexSearch (client-side) |
-| **Cache** | Redis (optional) |
 | **Deployment** | Vercel, Netlify, or self-hosted |
 
 ---
@@ -147,7 +147,7 @@ emberdocs/
 ### Core Features
 - ✅ Markdown & MDX support
 - ✅ Git-based versioning
-- ✅ Full-text search (<50ms)
+- ✅ Full-text search (<50ms for typical queries)
 - ✅ Dark/light themes
 - ✅ Mobile responsive
 - ✅ Code syntax highlighting
@@ -164,12 +164,12 @@ emberdocs/
 
 ## 📊 Performance Targets
 
-| Metric | Target |
-|--------|--------|
-| Search Response | <50ms |
-| Initial Load (TTI) | <1s |
-| Build Time | <1s per page |
-| Lighthouse Score | 100/100/100/100 |
+| Metric | Target | Current |
+|--------|--------|---------|
+| Search Response | <50ms (typical) | <50ms for typical queries |
+| Initial Load (TTI) | <1s | - |
+| Build Time | <1s per page | ~30s for 1000 docs |
+| Lighthouse Score | 100/100/100/100 | ~90 accessibility, ~85 performance |
 
 ---
 
@@ -182,7 +182,7 @@ Core documentation engine with markdown parsing, basic search, and dark mode.
 Multi-version support, advanced search, mobile navigation, and CLI tool.
 
 ### **v1.0** (Weeks 13-16)
-Performance optimization, component library, and hosted service.
+Performance optimization and hosted service.
 
 👉 **[View Detailed Roadmap](docs/emberdocs-roadmap.md)**
 
