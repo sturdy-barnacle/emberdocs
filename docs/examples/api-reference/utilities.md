@@ -277,38 +277,9 @@ function findNodeByPath(
 ): NavigationNode | undefined
 ```
 
-### detectVersions()
-
-Detect Git tag versions for documentation versioning.
-
-```typescript
-function detectVersions(baseDir?: string): Version[]
-```
-
-**Returns:**
-
-```typescript
-interface Version {
-  tag: string;
-  label: string;
-  isCurrent: boolean;
-}
-```
-
-**Example:**
-
-```typescript
-import { detectVersions } from '@/lib/navigation';
-
-const versions = detectVersions();
-// Returns array of Git tag versions
-// Example: [{ tag: 'v1.0.0', label: 'v1.0.0', isCurrent: true }]
-// Falls back to [{ tag: 'main', label: 'Latest', isCurrent: true }] if no tags
-```
-
 ### generateNavigation()
 
-Complete navigation generation (discovers documents, builds tree, detects versions).
+Complete navigation generation (discovers documents, builds tree structure).
 
 ```typescript
 function generateNavigation(
@@ -325,7 +296,6 @@ import { generateNavigation } from '@/lib/navigation';
 const nav = generateNavigation('./docs/examples');
 console.log(nav.roots); // Root navigation nodes
 console.log(nav.nodeMap); // All nodes by ID
-console.log(nav.versions); // Git tag versions
 ```
 
 ### flattenNavigation()

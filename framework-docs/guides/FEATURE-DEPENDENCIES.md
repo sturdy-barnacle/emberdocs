@@ -14,7 +14,7 @@ This document maps dependencies between features to guide implementation sequenc
 
 Week 1: Foundation
   ├─ D1.1: Content Pipeline
-  │   ├─ Markdown/MDX parsing
+  │   ├─ Markdown parsing
   │   ├─ Frontmatter extraction
   │   └─ TOC generation
   ├─ Base Layout (Layout.tsx)
@@ -294,8 +294,8 @@ When planning a new feature, ask:
 
 ## Related Documents
 
-- **Phase 01 Plan:** `dev-docs/planning/mvp_phase01of02.md` (detailed deliverables D1.1–D1.9)
-- **Phase 02 Plan:** `dev-docs/planning/mvp_phase02of02.md` (detailed deliverables D2.1–D2.9)
-- **Architecture Decisions:** `dev-docs/guides/ARCHITECTURE-DECISIONS.md` (why we chose these features)
+- **Phase 01 Plan:** `framework-docs/planning/mvp_phase01of02.md` (detailed deliverables D1.1–D1.9)
+- **Phase 02 Plan:** `framework-docs/planning/mvp_phase02of02.md` (detailed deliverables D2.1–D2.9)
+- **Architecture Decisions:** `framework-docs/guides/ARCHITECTURE-DECISIONS.md` (why we chose these features)
 - **Quick Reference:** `dev-docs/Quick-Reference.md` (developer cheat sheet)
 

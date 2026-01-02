@@ -9,7 +9,7 @@
 ## Scope
 
 ### Content Ingestion & Processing
-- Markdown and MDX file parsing with YAML frontmatter support
+- Markdown file parsing with YAML frontmatter support
 - Automatic Table of Contents (TOC) generation from heading hierarchy
 - Syntax highlighting for code blocks (Shiki or Prism.js)
 - Slug generation and URL-safe filenames from doc paths
@@ -153,7 +153,7 @@
 ### D1.9: Documentation & Contributor Guides
 - **Deliverable:**
   - Update `AGENTS.md` / `claude.md` with Phase 01 completion notes
-  - Daily progress log: `dev-docs/progress/YYYY_MM_DD_progress.md`
+  - Daily progress log: `framework-docs/progress/YYYY_MM_DD_progress.md`
   - README section: "Getting Started for Contributors"
   - API reference for content, search, and nav modules in `docs/`
 - **Acceptance Criteria:**
@@ -173,7 +173,7 @@
 - [ ] Theme toggle component and dark/light CSS variables
 - [ ] Sample docs created (`docs/examples/`)
 - [ ] `npm run dev` works; homepage renders
-- [ ] First daily progress log: `dev-docs/progress/YYYY_MM_DD_progress.md`
+- [ ] First daily progress log: `framework-docs/progress/YYYY_MM_DD_progress.md`
 
 **Definition of Done:**
 - Content parsing tests pass (≥ 70% coverage)
@@ -282,7 +282,7 @@
 
 ## Related Documents
 
-- **Technical Spec:** `dev-docs/specs/EMBERDOCS-TECHNICAL-SPEC.md` (architecture, data structures)
-- **Architecture Decisions:** `dev-docs/guides/ARCHITECTURE-DECISIONS.md` (ADL-001, ADL-003, ADL-004, ADL-005)
-- **Roadmap:** `dev-docs/specs/EMBERDOCS-ROADMAP.md` (overview of Beta/v1.0 features)
-- **Phase 02:** `dev-docs/planning/mvp_phase02of02.md` (stabilization)
+- **Technical Spec:** `framework-docs/specs/EMBERDOCS-TECHNICAL-SPEC.md` (architecture, data structures)
+- **Architecture Decisions:** `framework-docs/guides/ARCHITECTURE-DECISIONS.md` (ADL-001, ADL-003, ADL-004, ADL-005)
+- **Roadmap:** `framework-docs/specs/EMBERDOCS-ROADMAP.md` (overview of Beta/v1.0 features)
+- **Phase 02:** `framework-docs/planning/mvp_phase02of02.md` (stabilization)

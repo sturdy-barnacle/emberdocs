@@ -837,7 +837,7 @@ export function CodeBlock({
 
 ## CLI Tool
 
-**Status:** Planned for Phase 02 / Future Version (see `dev-docs/planning/cli_tool_implementation.md`)
+**Status:** Planned for Phase 02 / Future Version (see `framework-docs/planning/cli_tool_implementation.md`)
 
 The CLI tool is not yet implemented. Users currently need to clone the repository and set up manually. The CLI functionality described below is planned for future releases.
 
@@ -1127,4 +1127,4 @@ npx emberdocs migrate --from gitbook
 
 ---
 
-This specification provides the foundation for v1.0 development. Additional detailed specifications for database schema, brand guidelines, and development roadmap follow in separate documents.
+This specification provides the foundation for v1.0 development. Additional detailed specifications for brand guidelines and development roadmap follow in separate documents.

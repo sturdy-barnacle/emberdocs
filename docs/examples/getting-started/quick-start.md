@@ -205,7 +205,8 @@ function greet(name: string): string {
 |---------|--------|-------|
 | Search | ✅ | FlexSearch powered |
 | Dark Mode | ✅ | Auto-detects preference |
-| Versioning | 🚧 | Coming soon |
+| Syntax Highlighting | ✅ | Supports 20+ languages |
+| Table of Contents | ✅ | Auto-generated from headings |
 
 ### Blockquotes
 
