@@ -48,8 +48,8 @@ export default function HomePage() {
               <div className="comparison-row comparison-header">
                 <div className="comparison-cell">Feature</div>
                 <div className="comparison-cell">EmberDocs</div>
-                <div className="comparison-cell">Docusaurus</div>
-                <div className="comparison-cell">GitBook</div>
+                <div className="comparison-cell">The one that starts with a "D"</div>
+                <div className="comparison-cell">The one that starts with a "G"</div>
               </div>
               <div className="comparison-row">
                 <div className="comparison-cell">Setup time</div>
