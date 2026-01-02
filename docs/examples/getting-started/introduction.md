@@ -2,7 +2,7 @@
 title: "Introduction to EmberDocs"
 slug: "getting-started/introduction"
 
-date: "2025-01-15"
+date: "2026-01-02"
 tags: ["getting-started", "introduction"]
 published: true
 order: 1

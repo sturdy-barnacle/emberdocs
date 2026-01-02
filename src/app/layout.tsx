@@ -12,7 +12,12 @@ export const metadata: Metadata = {
   title: siteTitle,
   description: companyName
     ? `Documentation for ${productName} by ${companyName}`
-    : 'Zero-config documentation framework for indie developers. Beautiful, fast, and maintainable.'
+    : 'Zero-config documentation framework for indie developers. Beautiful, fast, and maintainable.',
+  icons: {
+    icon: '/favicon.png',
+    shortcut: '/favicon.png',
+    apple: '/favicon.png',
+  },
 };
 
 export default function RootLayout({

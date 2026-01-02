@@ -2,7 +2,7 @@
 title: "Nesting Examples"
 slug: "deep/nesting"
 
-date: "2025-01-15"
+date: "2026-01-02"
 tags: ["examples", "nesting"]
 published: true
 order: 1

@@ -56,19 +56,34 @@ src/
     ├── versioning.ts        # Git version detection (Phase 02)
 
 docs/
+└── examples/                # Example documentation (user-facing sample docs)
+
+dev-docs/                    # Developer documentation
+├── specs/                   # Technical specifications
+│   ├── EMBERDOCS-TECHNICAL-SPEC.md
+│   ├── EMBERDOCS-API-SPEC.md
+│   ├── EMBERDOCS-DATABASE-SCHEMA.md
+│   └── EMBERDOCS-ROADMAP.md
+├── guides/                  # Development guides
+│   ├── ARCHITECTURE-DECISIONS.md
+│   ├── DEVELOPMENT-STANDARDS.md
+│   ├── DEV-SETUP-VERIFICATION.md
+│   └── FEATURE-DEPENDENCIES.md
 ├── planning/                # Phase plans (mvp_phase01of02.md, etc.)
 ├── progress/                # Daily logs (YYYY_MM_DD.md)
-├── ARCHITECTURE-DECISIONS.md # Architecture Decision Log (ADL)
-├── emberdocs-technical-spec.md
-├── emberdocs-api-spec.md
-└── ... (other specs)
+├── PROJECT-OVERVIEW.md      # Complete package overview
+├── USER-STORIES.md          # User personas and stories
+├── EMBERDOCS-LICENSING.md   # Licensing model
+├── ACCESSIBILITY-AUDIT.md   # Accessibility audit results
+├── Setup.md                 # Installation guide
+├── Deployment.md            # Deployment guide
+└── Quick-Reference.md       # This file - Developer cheat sheet
 
 tests/                        # Jest unit tests + Playwright e2e
-user-docs/                    # User-facing guides (setup, deployment)
 brand/                        # Design assets and style guide
 ```
 
-**Key rule:** `src/` = app code. `docs/` = developer docs. `user-docs/` = user guides.
+**Key rule:** `src/` = app code. `docs/examples/` = example user-facing docs. `dev-docs/` = all developer documentation.
 
 ---
 
@@ -160,9 +175,9 @@ npm test -- pattern.test.ts      # Single file
 
 ### 1. Create Markdown File
 ```bash
-# Save to docs/guides/my-guide.md
-mkdir -p docs/guides
-touch docs/guides/my-guide.md
+# Save to dev-docs/guides/my-guide.md
+mkdir -p dev-docs/guides
+touch dev-docs/guides/my-guide.md
 ```
 
 ### 2. Add Frontmatter
@@ -207,7 +222,7 @@ npm run dev
 
 ### Creating a Progress Log
 
-Each day, create `docs/progress/YYYY_MM_DD.md`:
+Each day, create `dev-docs/progress/YYYY_MM_DD.md`:
 
 ```markdown
 # Progress: 2025-12-23
@@ -218,7 +233,7 @@ Each day, create `docs/progress/YYYY_MM_DD.md`:
 - ✅ Enhanced mvp_phase02of02.md with success metrics
 
 ## Work Done
-### Architecture Decisions (docs/ARCHITECTURE-DECISIONS.md)
+### Architecture Decisions (dev-docs/guides/ARCHITECTURE-DECISIONS.md)
 - Created comprehensive ADL documenting 7 key decisions (Next.js, Tailwind, FlexSearch, etc.)
 - Includes decision context, alternatives, and consequences
 
@@ -245,7 +260,7 @@ Each day, create `docs/progress/YYYY_MM_DD.md`:
 - #39: ADL for design decisions
 ```
 
-**File pattern:** `docs/progress/YYYY_MM_DD.md`
+**File pattern:** `dev-docs/progress/YYYY_MM_DD.md`
 **Frequency:** Daily (at end of work day or next morning)
 **Link from:** Commit messages, PR description
 
@@ -253,22 +268,22 @@ Each day, create `docs/progress/YYYY_MM_DD.md`:
 
 ## Editing Documentation
 
-### Specs & Architecture Docs (in `docs/`)
+### Specs & Architecture Docs (in `dev-docs/specs/` and `dev-docs/guides/`)
 - **Purpose:** Developer-facing, technical details
-- **Files:** `emberdocs-technical-spec.md`, `emberdocs-api-spec.md`, `ARCHITECTURE-DECISIONS.md`, etc.
+- **Files:** `dev-docs/specs/EMBERDOCS-TECHNICAL-SPEC.md`, `dev-docs/specs/EMBERDOCS-API-SPEC.md`, `dev-docs/guides/ARCHITECTURE-DECISIONS.md`, etc.
 - **Update when:** Making architectural decisions, changing code structure, designing new features
 
-### User Guides (in `user-docs/`)
+### User Guides (in `dev-docs/`)
 - **Purpose:** End-user instructions (non-developers)
 - **Files:** `Setup.md`, `Deployment.md`, `Configuration.md`, etc.
 - **Update when:** Adding new features, changing UI, simplifying workflows
 
-### Planning (in `docs/planning/`)
+### Planning (in `dev-docs/planning/`)
 - **Purpose:** Phase plans, roadmap, milestones
 - **Files:** `mvp_phase01of02.md`, `mvp_phase02of02.md`
 - **Update when:** Refining deliverables, adjusting scope, completing phases
 
-### Progress (in `docs/progress/`)
+### Progress (in `dev-docs/progress/`)
 - **Purpose:** Daily work logs
 - **Files:** `YYYY_MM_DD_progress.md`
 - **Update when:** End of each work day
@@ -307,7 +322,7 @@ git commit -m "WIP: search index"
 - [ ] Summary: describe what changed and why
 - [ ] Link related issues: "Fixes #42"
 - [ ] Test results: "npm test passes"
-- [ ] Doc updates: link paths like `docs/planning/mvp_phase01of02.md`
+- [ ] Doc updates: link paths like `dev-docs/planning/mvp_phase01of02.md`
 - [ ] Screenshots: for UI changes (Loom video for complex flows)
 
 ---
@@ -406,7 +421,7 @@ A: Run `npm run typecheck` to see errors. Fix by adding type annotations or adju
 A: Run `npm run build && npm start` (starts production server on localhost:3000).
 
 **Q: Where do I ask questions?**
-A: Check `docs/`, `user-docs/`, and `claude.md` first. Open an issue on GitHub for bugs or feature requests.
+A: Check `dev-docs/` and `claude.md` first. Open an issue on GitHub for bugs or feature requests.
 
 ---
 
@@ -414,21 +429,21 @@ A: Check `docs/`, `user-docs/`, and `claude.md` first. Open an issue on GitHub f
 
 | Resource | Purpose | Path |
 |----------|---------|------|
-| **Technical Spec** | Architecture, data structures, API design | `docs/emberdocs-technical-spec.md` |
-| **Phase Plans** | Detailed deliverables & milestones | `docs/planning/mvp_phase01of02.md`, `mvp_phase02of02.md` |
-| **Architecture Decisions** | "Why" behind major technical choices | `docs/ARCHITECTURE-DECISIONS.md` |
+| **Technical Spec** | Architecture, data structures, API design | `dev-docs/specs/EMBERDOCS-TECHNICAL-SPEC.md` |
+| **Phase Plans** | Detailed deliverables & milestones | `dev-docs/planning/mvp_phase01of02.md`, `mvp_phase02of02.md` |
+| **Architecture Decisions** | "Why" behind major technical choices | `dev-docs/guides/ARCHITECTURE-DECISIONS.md` |
 | **Contributor Guidelines** | Code style, docs, git workflow | `AGENTS.md`, `claude.md`, `.cursorrules` |
 | **Brand Guide** | Colors, typography, logos | `brand/EMBERDOCS-STYLE-GUIDE.md` |
-| **User Docs** | Setup, deployment, troubleshooting | `user-docs/` |
-| **API Spec** | REST & GraphQL endpoints | `docs/emberdocs-api-spec.md` |
-| **Database Schema** | PostgreSQL schema, Prisma ORM | `docs/emberdocs-database-schema.md` |
+| **User Docs** | Setup, deployment, troubleshooting | `dev-docs/` |
+| **API Spec** | REST & GraphQL endpoints | `dev-docs/specs/EMBERDOCS-API-SPEC.md` |
+| **Database Schema** | PostgreSQL schema, Prisma ORM | `dev-docs/specs/EMBERDOCS-DATABASE-SCHEMA.md` |
 
 ---
 
 ## Need Help?
 
-1. **Check existing docs:** Most answers are in `docs/` or `user-docs/`
-2. **Review progress logs:** See what was done recently in `docs/progress/`
+1. **Check existing docs:** Most answers are in `docs/` or `dev-docs/`
+2. **Review progress logs:** See what was done recently in `dev-docs/progress/`
 3. **Search code:** Use GitHub search or IDE grep for patterns
 4. **Ask in issues:** Open a GitHub issue or discussion
 5. **Slack/Discord:** Reach out to team (if applicable)

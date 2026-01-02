@@ -23,9 +23,9 @@ npm run build
 
 ## Versioning & Releases
 - Tag releases with `vX.Y.Z` to align with git-native versioning and doc routing once implemented.
-- Keep `docs/planning/` and `docs/progress/` updated; link the relevant entries in your release notes/PR.
+- Keep `dev-docs/planning/` and `dev-docs/progress/` updated; link the relevant entries in your release notes/PR.
 
 ## Post-Deploy Checks
 - Smoke-test navigation, search, and version selector (if enabled).
 - Verify env-flagged integrations behave correctly when missing or disabled.
-- Record deploy outcomes and any incidents in `docs/progress/` for the deployment day.
+- Record deploy outcomes and any incidents in `dev-docs/progress/` for the deployment day.

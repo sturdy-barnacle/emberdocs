@@ -89,7 +89,7 @@ EMBERDOCS_LOGO_PATH=/logos/your-logo.png
 
 **Tips:** Logo displays at 28x28 pixels. SVG format works best. If not set, the default gradient logo mark is used.
 
-**See also:** [Customization Guide](/docs/guides/customization) for detailed logo setup instructions.
+**See also:** See `brand/EMBERDOCS-STYLE-GUIDE.md` for detailed logo setup instructions.
 
 ### Navigation Links Configuration
 
@@ -105,7 +105,7 @@ EMBERDOCS_HEADER_LINKS={"Docs": "/docs", "Features": "/#features", "GitHub": "ht
 
 **Default:** If not set, EmberDocs uses: "Docs", "Features", and "GitHub"
 
-**See also:** [Customization Guide](/docs/guides/customization) for detailed examples and troubleshooting.
+**See also:** See `brand/EMBERDOCS-STYLE-GUIDE.md` for detailed examples and troubleshooting.
 
 ### Footer Configuration
 
@@ -121,7 +121,7 @@ EMBERDOCS_FOOTER_LINKS={"Privacy": "/privacy", "Terms": "/terms", "Contact": "/c
 
 **Note:** If both `EMBERDOCS_FOOTER_TEXT` and `EMBERDOCS_FOOTER_LINKS` are empty, no footer is displayed.
 
-**See also:** [Customization Guide](/docs/guides/customization) for detailed examples and troubleshooting.
+**See also:** See `brand/EMBERDOCS-STYLE-GUIDE.md` for detailed examples and troubleshooting.
 
 ### Custom Documentation Path
 
@@ -145,7 +145,7 @@ npm run build:search
 The folder structure you choose becomes your documentation structure:
 - `docs/examples/getting-started/intro.md` → `/docs/getting-started/intro`
 - `docs/content/tutorials/basics.md` → `/docs/tutorials/basics`
-- `content/guides/advanced.md` → `/docs/guides/advanced`
+- `content/guides/advanced.md` → `/dev-docs/guides/advanced`
 
 Navigation automatically reflects your folder structure.
 
@@ -221,10 +221,12 @@ npm run lint && npm run typecheck && npm run test
 - App will serve on `http://localhost:3000` once `src/` is populated per the technical spec.
 
 ## Structure to Know
-- `docs/`: developer docs/specs; align new features with these.
-- `user-docs/`: user-facing guides (this file).
-- `docs/planning/`: phase plans (e.g., `mvp_phase01of02.md`).
-- `docs/progress/`: daily logs (`YYYY_MM_DD_progress.md`).
+- `dev-docs/`: all developer documentation (specs, guides, planning, progress, and user guides)
+- `dev-docs/specs/`: technical specifications
+- `dev-docs/guides/`: development guides
+- `dev-docs/planning/`: phase plans (e.g., `mvp_phase01of02.md`)
+- `dev-docs/progress/`: daily logs (`YYYY_MM_DD_progress.md`)
+- `docs/examples/`: example documentation files (user-facing sample docs)
 
 ## Troubleshooting
 - Missing dependencies? Run `npm install`.

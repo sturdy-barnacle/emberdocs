@@ -2,7 +2,7 @@
 title: "Quick Start"
 slug: "getting-started/quick-start"
 
-date: "2025-01-15"
+date: "2026-01-02"
 tags: ["getting-started", "quick-start"]
 published: true
 order: 3
@@ -80,7 +80,7 @@ Edit `docs/examples/index.md`:
 ---
 title: "Welcome to My Documentation"
 slug: "index"
-date: "2025-01-15"
+date: "2026-01-02"
 published: true
 order: 0
 ---
@@ -134,7 +134,7 @@ Every markdown file needs YAML frontmatter at the top (between `---` delimiters)
 ---
 title: "Complete Guide to EmberDocs"
 slug: "guides/complete-guide"
-date: "2025-01-15"
+date: "2026-01-02"
 tags: ["guide", "tutorial", "advanced"]
 published: true
 order: 5
@@ -171,7 +171,7 @@ Edit `docs/examples/getting-started.md`:
 ---
 title: "Getting Started"
 slug: "getting-started"
-date: "2025-01-15"
+date: "2026-01-02"
 published: true
 order: 1
 ---
@@ -251,7 +251,7 @@ Edit `docs/examples/guides/index.md`:
 ---
 title: "Guides"
 slug: "guides"
-date: "2025-01-15"
+date: "2026-01-02"
 published: true
 order: 2
 ---
@@ -655,13 +655,12 @@ npm run start
 Before deploying, optimize your build:
 
 ```bash
-# Check bundle size
-npm run build -- --analyze
-
 # Test production build locally
 npm run build
 npm run start
 ```
+
+**Note:** For bundle size analysis, you can use `@next/bundle-analyzer` (not included by default). Install it separately if needed.
 
 **Tips:**
 - Keep images optimized (use Next.js Image component)

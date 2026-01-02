@@ -26,7 +26,7 @@
 ### Documentation & User Guides
 - **Developer Docs:** Architecture deep dives, contribution guide
 - **User Docs:** Setup guide, deployment guide, configuration reference, troubleshooting
-- **Daily Progress Logs:** Continue logging in `docs/progress/`
+- **Daily Progress Logs:** Continue logging in `dev-docs/progress/`
 - **Changelog:** Alpha/Beta release notes with breaking changes, new features, fixes
 - **API Reference:** REST/GraphQL endpoints (from `emberdocs-api-spec.md`)
 
@@ -94,18 +94,18 @@
   - ✅ Fallback: single version if Git unavailable (no version switcher shown)
   - ✅ Unit tests cover version routing and manifest generation
 
-### D2.6: Documentation Expansion (Docs in `docs/` and `user-docs/`)
+### D2.6: Documentation Expansion (Docs in `dev-docs/`)
 - **Developer Documentation:**
-  - `docs/ARCHITECTURE-DEEP-DIVE.md` — data flow, module responsibilities, extension points
-  - `docs/CONTRIBUTING.md` — how to contribute, code style, PR process
+  - `dev-docs/guides/ARCHITECTURE-DECISIONS.md` — data flow, module responsibilities, extension points
+  - `AGENTS.md` — how to contribute, code style, PR process
   - API reference for `src/lib/` modules (auto-generated from JSDoc or manually curated)
 
 - **User-Facing Documentation:**
-  - `user-docs/SETUP-GUIDE.md` — installation, `.env.local`, first doc creation
-  - `user-docs/DEPLOYMENT.md` — Vercel, Docker, self-hosted, environment variables
-  - `user-docs/CONFIGURATION.md` — configuration reference and theme customization
-  - `user-docs/TROUBLESHOOTING.md` — common issues, error messages, solutions
-  - `user-docs/CHANGELOG.md` — Alpha/Beta release notes (breaking changes, new features, bug fixes)
+  - `dev-docs/SETUP-GUIDE.md` — installation, `.env.local`, first doc creation
+  - `dev-docs/DEPLOYMENT.md` — Vercel, Docker, self-hosted, environment variables
+  - `dev-docs/CONFIGURATION.md` — configuration reference and theme customization
+  - `dev-docs/TROUBLESHOOTING.md` — common issues, error messages, solutions
+  - `dev-docs/CHANGELOG.md` — Alpha/Beta release notes (breaking changes, new features, bug fixes)
 
 - **Acceptance Criteria:**
   - ✅ New user can follow setup guide to create first doc
@@ -282,8 +282,8 @@ After Phase 02 exit criteria met:
 
 ## Related Documents
 
-- **Phase 01:** `docs/planning/mvp_phase01of02.md` (core engine)
-- **Technical Spec:** `docs/emberdocs-technical-spec.md` (architecture)
-- **Architecture Decisions:** `docs/ARCHITECTURE-DECISIONS.md` (ADL-006, ADL-007)
-- **Roadmap:** `docs/emberdocs-roadmap.md` (Beta/v1.0 overview)
-- **API Spec:** `docs/emberdocs-api-spec.md` (REST/GraphQL endpoints, for future documentation)
+- **Phase 01:** `dev-docs/planning/mvp_phase01of02.md` (core engine)
+- **Technical Spec:** `dev-docs/specs/EMBERDOCS-TECHNICAL-SPEC.md` (architecture)
+- **Architecture Decisions:** `dev-docs/guides/ARCHITECTURE-DECISIONS.md` (ADL-006, ADL-007)
+- **Roadmap:** `dev-docs/specs/EMBERDOCS-ROADMAP.md` (Beta/v1.0 overview)
+- **API Spec:** `dev-docs/specs/EMBERDOCS-API-SPEC.md` (REST/GraphQL endpoints, for future documentation)

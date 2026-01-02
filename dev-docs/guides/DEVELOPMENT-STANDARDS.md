@@ -39,14 +39,14 @@ This document defines the universal development standards for EmberDocs.
 When making meaningful changes:
 
 - Update `CHANGELOG.md` under `[Unreleased]`.
-- Create a progress log in `docs/progress/YYYY_MM_DD.md`.
-- If you make a major architecture decision, update `docs/ARCHITECTURE-DECISIONS.md`.
+- Create a progress log in `dev-docs/progress/YYYY_MM_DD.md`.
+- If you make a major architecture decision, update `dev-docs/guides/ARCHITECTURE-DECISIONS.md`.
 
 Useful references:
 
-- `docs/QUICK-REFERENCE.md`
-- `docs/DEV-SETUP-VERIFICATION.md`
-- `docs/ARCHITECTURE-DECISIONS.md`
+- `dev-docs/Quick-Reference.md`
+- `dev-docs/guides/DEV-SETUP-VERIFICATION.md`
+- `dev-docs/guides/ARCHITECTURE-DECISIONS.md`
 
 ## Security and configuration
 

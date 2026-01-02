@@ -37,12 +37,12 @@ Primary personas and outcome-driven stories for EmberDocs. Use these to guide pl
 
 - Admin env-flagged integrations
   - Acceptance: analytics/search upgrades toggle via env; defaults to privacy-safe off; app renders without env vars set.
-  - Milestone: MVP Phase 02 — env guards, safe fallbacks, docs in `docs/`.
+  - Milestone: MVP Phase 02 — env guards, safe fallbacks, docs in `dev-docs/`.
 
 - Developer visibility
-  - Acceptance: each workday has `docs/progress/YYYY_MM_DD_progress.md`; phase plans live in `docs/planning/`; links referenced in PRs.
+  - Acceptance: each workday has `dev-docs/progress/YYYY_MM_DD_progress.md`; phase plans live in `dev-docs/planning/`; links referenced in PRs.
   - Milestone: Ongoing — process enforced from first sprint; tracked in PR template.
 
 - User deployment guides
-  - Acceptance: `user-docs/` contains setup, customization, and deployment guides validated against current CLI/options.
+  - Acceptance: `dev-docs/` contains setup, customization, and deployment guides validated against current CLI/options.
   - Milestone: MVP Phase 02 — author guides after features stabilize; keep updated through beta.

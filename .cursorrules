@@ -2,13 +2,13 @@
 
 **IMPORTANT:** This file, `claude.md`, and `AGENTS.md` must stay in sync. See "Sync Instructions" at bottom.
 
-**For universal development standards applicable to any project, see:** `DEVELOPMENT-STANDARDS.md`
+**For universal development standards applicable to any project, see:** `docs/guides/DEVELOPMENT-STANDARDS.md`
 
 ---
 
 ## Universal Standards (Apply to All Projects)
 
-See `DEVELOPMENT-STANDARDS.md` for complete details on:
+See `docs/guides/DEVELOPMENT-STANDARDS.md` for complete details on:
 - Code style (TypeScript strict, Prettier, ESLint, 2-space indentation)
 - Testing strategy (unit/integration/E2E pyramid, Jest, ≥70% coverage)
 - Accessibility (WCAG 2.1 Level AA minimum)
@@ -67,7 +67,7 @@ npm run format     # Auto-format with Prettier
 Every PR must include:
 1. **Progress log:** Create `docs/progress/YYYY_MM_DD.md` with work summary, blockers, next steps
 2. **Changelog:** Update `CHANGELOG.md` under `[Unreleased]` section
-3. **ADL entry:** If major architectural decision, create entry in `docs/ARCHITECTURE-DECISIONS.md`
+3. **ADL entry:** If major architectural decision, create entry in `docs/guides/ARCHITECTURE-DECISIONS.md`
 4. **User docs:** Update `user-docs/` if UI/behavior changed
 5. **Developer docs:** Update `docs/` if architecture/structure changed
 
@@ -107,6 +107,44 @@ Every PR must include:
 
 ---
 
+## Documentation Maintenance
+
+**Keep all documentation up to date and well-organized.**
+
+### Organization Standards
+- **Dev docs** (`dev-docs/`): ALL CAPS for technical docs, Title Case for user guides
+- **Example docs** (`docs/examples/`): kebab-case (e.g., `getting-started.md`)
+
+**Directory Structure:**
+- `dev-docs/specs/` - Technical specifications
+- `dev-docs/guides/` - Development guides
+- `dev-docs/planning/` - Phase plans
+- `dev-docs/progress/` - Daily logs (YYYY_MM_DD.md)
+- `dev-docs/` (root) - User guides and project docs
+- `docs/examples/` - Example documentation files
+
+### Update When
+- Adding/changing features → update relevant docs
+- Architectural decisions → create ADL entry
+- Setup/deployment changes → update user-docs/
+- Structure changes → update `DOCUMENTATION.md`
+- Daily work → create/update progress log
+
+### Quality Checklist
+- [ ] All file paths/references accurate
+- [ ] Cross-references updated
+- [ ] Naming conventions followed
+- [ ] `DOCUMENTATION.md` updated if structure changed
+- [ ] No broken links
+- [ ] Code examples tested
+
+### Cross-Reference Maintenance
+- Use relative paths: `docs/specs/EMBERDOCS-TECHNICAL-SPEC.md`
+- When moving files, update ALL references (use `grep` to find)
+- Update: README.md, DOCUMENTATION.md, planning docs, progress logs
+
+---
+
 ## Sync Instructions
 
 **These three files must always be in sync:**
@@ -116,7 +154,7 @@ Every PR must include:
 
 **When updating standards:**
 - [ ] Update all three files with consistent changes
-- [ ] Keep universal rules (DEVELOPMENT-STANDARDS.md section) identical across all three
+- [ ] Keep universal rules (docs/guides/DEVELOPMENT-STANDARDS.md section) identical across all three
 - [ ] Project-specific overrides can be formatted differently per file
 - [ ] Include "Sync Instructions" section in each file
 
@@ -126,3 +164,4 @@ Every PR must include:
 - New documentation requirement → add to all three
 - Architecture decision locked → add to ADL + all three files
 - Phase plan updated → reflect in guidelines
+- Documentation structure/organization changed → update all three + DOCUMENTATION.md

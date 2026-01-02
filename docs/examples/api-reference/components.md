@@ -2,7 +2,7 @@
 title: "Components Reference"
 slug: "api-reference/components"
 
-date: "2025-01-15"
+date: "2026-01-02"
 tags: ["api", "components"]
 published: true
 order: 8

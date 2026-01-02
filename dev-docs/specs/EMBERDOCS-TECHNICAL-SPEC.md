@@ -837,7 +837,7 @@ export function CodeBlock({
 
 ## CLI Tool
 
-**Status:** Planned for Phase 02 / Future Version (see `docs/planning/cli_tool_implementation.md`)
+**Status:** Planned for Phase 02 / Future Version (see `dev-docs/planning/cli_tool_implementation.md`)
 
 The CLI tool is not yet implemented. Users currently need to clone the repository and set up manually. The CLI functionality described below is planned for future releases.
 

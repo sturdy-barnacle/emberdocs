@@ -2,7 +2,7 @@
 title: "Troubleshooting"
 slug: "guides/troubleshooting"
 
-date: "2025-01-15"
+date: "2026-01-02"
 tags: ["guides", "troubleshooting"]
 published: true
 order: 6
@@ -98,7 +98,7 @@ export default {
 **Solutions:**
 1. Optimize images with Next.js Image
 2. Enable code splitting with `dynamic()`
-3. Check bundle size: `npm run build -- --profile`
+3. Use `@next/bundle-analyzer` for bundle size analysis (install separately if needed)
 
 ### Search is laggy
 
@@ -163,7 +163,7 @@ For older browsers, use a transpiler.
 
 If issues persist:
 
-1. Check [GitHub Issues](https://github.com/emberdocs/emberdocs/issues)
+1. Check [GitHub Issues](https://github.com/sturdy-barnacle/emberdocs/issues)
 2. Create a minimal reproduction
 3. Include:
    - Node.js version

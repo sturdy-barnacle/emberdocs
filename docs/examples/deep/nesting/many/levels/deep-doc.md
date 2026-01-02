@@ -2,7 +2,7 @@
 title: "Deep Nesting Example"
 slug: "deep/nesting/many/levels/deep-doc"
 
-date: "2025-01-15"
+date: "2026-01-02"
 tags: ["examples", "nesting", "navigation"]
 published: true
 order: 1

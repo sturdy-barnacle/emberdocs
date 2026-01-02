@@ -2,13 +2,13 @@
 
 **IMPORTANT:** This file, `.cursorrules`, and `AGENTS.md` must stay in sync. See "Sync Instructions" at bottom.
 
-**For universal development standards applicable to any project, see:** `DEVELOPMENT-STANDARDS.md`
+**For universal development standards applicable to any project, see:** `dev-docs/guides/DEVELOPMENT-STANDARDS.md`
 
 ---
 
 ## Universal Standards (Apply to All Projects)
 
-See `DEVELOPMENT-STANDARDS.md` for comprehensive details on:
+See `dev-docs/guides/DEVELOPMENT-STANDARDS.md` for comprehensive details on:
 - **Philosophy & Principles:** Clarity over cleverness, DRY, YAGNI, fail fast, documentation as code
 - **Code Organization:** Directory structure, module organization, functional cohesion
 - **Coding Style:** TypeScript strict mode, naming conventions (PascalCase/camelCase/kebab-case), formatting (Prettier, ESLint)
@@ -45,8 +45,8 @@ src/
 ├── components/       # React components (common, layout, features)
 └── styles/           # Global CSS, design tokens, Tailwind config
 
-docs/                 # Developer documentation (docs/planning, docs/progress)
-user-docs/            # User guides (setup, deployment, troubleshooting)
+docs/                 # Example documentation (docs/examples/ only)
+dev-docs/            # Developer documentation (specs/, guides/, planning/, progress/, and user guides)
 brand/                # Design assets, logos, style guide
 ```
 
@@ -55,15 +55,15 @@ brand/                # Design assets, logos, style guide
 - `src/lib/navigation.ts` — Navigation generator
 - `src/lib/search.ts` — Search indexing
 - `src/app/docs/[...slug]/page.tsx` — Doc page renderer
-- `docs/ARCHITECTURE-DECISIONS.md` — Locked decisions (ADL-001 through ADL-012)
-- `docs/QUICK-REFERENCE.md` — Developer cheat sheet
+- `dev-docs/guides/ARCHITECTURE-DECISIONS.md` — Locked decisions (ADL-001 through ADL-012)
+- `dev-docs/Quick-Reference.md` — Developer cheat sheet
 
 ### Development Workflow
 
 **Before starting work:**
-1. Read `docs/QUICK-REFERENCE.md` (5 min overview)
-2. Understand Phase 01 deliverables in `docs/planning/mvp_phase01of02.md`
-3. Check `docs/ARCHITECTURE-DECISIONS.md` for locked decisions
+1. Read `dev-docs/Quick-Reference.md` (5 min overview)
+2. Understand Phase 01 deliverables in `dev-docs/planning/mvp_phase01of02.md`
+3. Check `dev-docs/guides/ARCHITECTURE-DECISIONS.md` for locked decisions
 
 **While coding:**
 ```bash
@@ -124,7 +124,7 @@ export function parse(x: any): any {
 
 Each PR must include:
 
-1. **Progress Log** — Create `docs/progress/YYYY_MM_DD.md`
+1. **Progress Log** — Create `dev-docs/progress/YYYY_MM_DD.md`
    ```markdown
    # Progress: 2025-12-24
    ## Summary
@@ -151,7 +151,7 @@ Each PR must include:
    - Automatic TOC generation from headings
    ```
 
-3. **Architecture Decision** — If major decision made, create ADL entry in `docs/ARCHITECTURE-DECISIONS.md`
+3. **Architecture Decision** — If major decision made, create ADL entry in `dev-docs/guides/ARCHITECTURE-DECISIONS.md`
    ```markdown
    ## ADL-XXX: [Decision Title]
    **Date:** YYYY-MM-DD
@@ -162,7 +162,7 @@ Each PR must include:
    **Consequences:** [Pros/cons]
    ```
 
-4. **User Docs** — If UI/behavior changed, update `user-docs/`
+4. **User Docs** — If UI/behavior changed, update `dev-docs/`
 5. **Developer Docs** — If architecture changed, update `docs/`
 
 ### Testing Standards
@@ -259,7 +259,7 @@ These decisions are fixed for Phase 01–02. Follow them:
 - **ADL-011:** Hybrid testing (TDD for D1.1; implement-then-test for D1.2–D1.4)
 - **ADL-012:** WCAG 2.1 Level AA accessibility (US ADA + EU compliance)
 
-See `docs/ARCHITECTURE-DECISIONS.md` for full context.
+See `dev-docs/guides/ARCHITECTURE-DECISIONS.md` for full context.
 
 ### Design & Branding
 
@@ -267,6 +267,87 @@ See `docs/ARCHITECTURE-DECISIONS.md` for full context.
 - **Logo Variants:** `brand/logos/` (add new exports, never overwrite)
 - **Mockups:** `brand/mockups/` (reference, not source of truth)
 - **Assets:** Always check style guide before adding new components
+
+---
+
+## Documentation Maintenance
+
+**IMPORTANT:** Keep all documentation up to date and well-organized. Documentation is a first-class citizen in this project.
+
+### Documentation Organization Standards
+
+**Naming Conventions:**
+- **Developer docs** (`dev-docs/`): ALL CAPS with hyphens for technical docs (e.g., `ARCHITECTURE-DECISIONS.md`, `EMBERDOCS-TECHNICAL-SPEC.md`), Title Case for user guides (e.g., `Setup.md`, `Quick-Reference.md`)
+- **Example docs** (`docs/examples/`): kebab-case (e.g., `getting-started.md`, `api-reference.md`)
+
+**Directory Structure:**
+- `dev-docs/specs/` - Technical specifications (EMBERDOCS-TECHNICAL-SPEC.md, EMBERDOCS-API-SPEC.md, etc.)
+- `dev-docs/guides/` - Development guides (ARCHITECTURE-DECISIONS.md, DEVELOPMENT-STANDARDS.md, etc.)
+- `dev-docs/planning/` - Phase plans and planning documents
+- `dev-docs/progress/` - Daily progress logs (YYYY_MM_DD.md format)
+- `dev-docs/` (root) - User guides and project overview docs (Setup.md, Deployment.md, Quick-Reference.md, PROJECT-OVERVIEW.md, etc.)
+- `docs/examples/` - Example documentation files (user-facing sample docs)
+
+**Reference Documentation:**
+- `DOCUMENTATION.md` at repository root provides complete documentation index
+- Always update `DOCUMENTATION.md` when adding, moving, or renaming documentation files
+
+### When to Update Documentation
+
+**Always update when:**
+- Adding new features or changing existing functionality
+- Making architectural decisions (create ADL entry in `dev-docs/guides/ARCHITECTURE-DECISIONS.md`)
+- Changing setup or deployment processes
+- Updating dependencies or tools
+- Completing deliverables (update progress logs)
+- Fixing bugs that affect user workflows
+
+**Update specific docs:**
+- **Technical Specs** (`dev-docs/specs/`): When architecture, API, or system design changes
+- **Architecture Decisions** (`dev-docs/guides/ARCHITECTURE-DECISIONS.md`): When making major technical decisions
+- **Progress Logs** (`dev-docs/progress/`): Daily (end of work day) - use format `YYYY_MM_DD.md`
+- **User Docs** (`dev-docs/`): When features change or new setup steps added
+- **README.md**: When project overview, quick start, or key features change
+- **DOCUMENTATION.md**: When documentation structure changes (new files, moved files, renamed files)
+
+### Documentation Quality Checklist
+
+Before committing documentation changes:
+- [ ] All file paths and references are accurate (use relative paths)
+- [ ] Cross-references between documents are updated
+- [ ] Naming conventions are followed (ALL CAPS for dev docs, Title Case for user docs)
+- [ ] `DOCUMENTATION.md` is updated if structure changed
+- [ ] Progress log created if this is a work session
+- [ ] No broken links (verify with `grep` or link checker)
+- [ ] Code examples are tested and accurate
+- [ ] Screenshots/mockups are up to date (if applicable)
+
+### Cross-Reference Maintenance
+
+**Always maintain accurate cross-references:**
+- Use relative paths: `dev-docs/specs/EMBERDOCS-TECHNICAL-SPEC.md` (not absolute paths)
+- When moving files, update ALL references across the codebase
+- Use `grep` to find all references before moving/renaming files:
+  ```bash
+  grep -r "old-filename" . --include="*.md"
+  ```
+- Update references in: README.md, DOCUMENTATION.md, planning docs, progress logs, and internal cross-references
+
+### Documentation Review Process
+
+**During code review, verify:**
+- [ ] Documentation changes match code changes
+- [ ] New features are documented
+- [ ] Breaking changes are clearly marked
+- [ ] Examples and code snippets are accurate
+- [ ] Links and references work
+- [ ] Progress log is created/updated
+
+**Before merging:**
+- [ ] All documentation references are valid
+- [ ] `DOCUMENTATION.md` reflects current structure
+- [ ] No orphaned documentation files
+- [ ] Documentation follows naming conventions
 
 ---
 
@@ -284,8 +365,9 @@ See `docs/ARCHITECTURE-DECISIONS.md` for full context.
 - Include sync instructions in each file
 
 **Changes requiring sync:**
-- New coding style rule → add to all three + DEVELOPMENT-STANDARDS.md
+- New coding style rule → add to all three + dev-docs/guides/DEVELOPMENT-STANDARDS.md
 - New tool/dependency → add to all three
 - New documentation requirement → add to all three
-- Architecture decision locked → create ADL entry + update all three + DEVELOPMENT-STANDARDS.md
+- Architecture decision locked → create ADL entry + update all three + dev-docs/guides/DEVELOPMENT-STANDARDS.md
 - Phase plan updated → reflect in all three
+- Documentation structure/organization changed → update all three + DOCUMENTATION.md

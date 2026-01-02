@@ -285,7 +285,7 @@ Verify you can access key documentation.
 ls -la docs/
 # Should show: planning/, progress/, ARCHITECTURE-DECISIONS.md, etc.
 
-ls -la user-docs/
+ls -la dev-docs/
 # Should show: Setup.md, Deployment.md, etc.
 ```
 
@@ -300,7 +300,7 @@ cat claude.md | head -10        # Developer instructions
 ### [ ] Quick Reference Available
 
 ```bash
-open docs/QUICK-REFERENCE.md    # Open in editor/browser
+open dev-docs/Quick-Reference.md    # Open in editor/browser
 # Should see: Setup, Common Commands, Project Structure, etc.
 ```
 
@@ -410,8 +410,8 @@ Print this section and check off each item:
 Once setup is verified:
 
 1. **Read the docs:**
-   - Start with `docs/QUICK-REFERENCE.md` for common commands
-   - Read `docs/planning/mvp_phase01of02.md` to understand Phase 01 scope
+   - Start with `dev-docs/Quick-Reference.md` for common commands
+   - Read `dev-docs/planning/mvp_phase01of02.md` to understand Phase 01 scope
 
 2. **Explore the codebase:**
    - `src/app/page.tsx` — homepage (great starting point)
@@ -429,7 +429,7 @@ Once setup is verified:
    - Run `npm run check` to verify all tests pass
 
 5. **Create a progress log:**
-   - Create `docs/progress/YYYY_MM_DD_progress.md`
+   - Create `dev-docs/progress/YYYY_MM_DD_progress.md`
    - Document what you did and what you'll do next
 
 ---
@@ -438,7 +438,7 @@ Once setup is verified:
 
 If you get stuck:
 
-1. **Check docs:** `docs/QUICK-REFERENCE.md` or `AGENTS.md`
+1. **Check docs:** `dev-docs/Quick-Reference.md` or `AGENTS.md`
 2. **Google error message:** Most Node/npm errors have Stack Overflow answers
 3. **Ask team:** Open GitHub issue or discussion
 4. **Clean & retry:** `rm -rf node_modules && npm install`

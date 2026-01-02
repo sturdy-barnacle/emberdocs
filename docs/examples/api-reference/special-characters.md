@@ -2,7 +2,7 @@
 title: "Special Characters & Edge Cases"
 slug: "api-reference/special-characters"
 
-date: "2025-01-15"
+date: "2026-01-02"
 tags: ["api", "edge-cases", "special-characters"]
 published: true
 order: 10

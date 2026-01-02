@@ -2,7 +2,7 @@
 title: "EmberDocs Documentation"
 slug: "index"
 
-date: "2025-01-15"
+date: "2026-01-02"
 tags: ["welcome", "getting-started"]
 published: true
 order: 0
@@ -35,7 +35,7 @@ If you encounter any issues or have questions:
 
 1. Check the [Troubleshooting](/docs/guides/troubleshooting) guide
 2. Search the documentation using ⌘K / Ctrl+K
-3. Visit our [GitHub repository](https://github.com/emberdocs/emberdocs)
+3. Visit our [GitHub repository](https://github.com/sturdy-barnacle/emberdocs)
 
 ## What's Next?
 

@@ -2,7 +2,7 @@
 title: "Customization Guide"
 slug: "guides/customization"
 
-date: "2025-01-15"
+date: "2026-01-02"
 tags: ["guides", "customization", "branding"]
 published: true
 order: 7

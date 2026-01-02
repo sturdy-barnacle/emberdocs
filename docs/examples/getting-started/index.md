@@ -2,7 +2,7 @@
 title: "Getting Started"
 slug: "getting-started"
 
-date: "2025-01-15"
+date: "2026-01-02"
 tags: ["getting-started", "guide"]
 published: true
 order: 1

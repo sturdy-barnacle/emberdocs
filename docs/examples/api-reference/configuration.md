@@ -2,7 +2,7 @@
 title: "Configuration Reference"
 slug: "api-reference/configuration"
 
-date: "2025-01-15"
+date: "2026-01-02"
 tags: ["api", "configuration"]
 published: true
 order: 7

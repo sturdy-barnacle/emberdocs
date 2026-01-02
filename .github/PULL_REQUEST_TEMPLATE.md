@@ -36,7 +36,7 @@ All tests must pass locally before submitting. Use the checklist below:
 Documentation is required for most PRs. Check the boxes that apply:
 
 ### Progress Log (Required for all PRs)
-- [ ] Daily progress log created in `docs/progress/YYYY_MM_DD_progress.md`
+- [ ] Daily progress log created in `dev-docs/progress/YYYY_MM_DD_progress.md`
   - Include: work summary, related PRs, any blockers, next steps
 
 **Example:**
@@ -55,17 +55,17 @@ Documentation is required for most PRs. Check the boxes that apply:
 ```
 
 ### Phase Plan Updates (If scope changed)
-- [ ] `docs/planning/mvp_phase01of02.md` updated with deliverable changes (if applicable)
-- [ ] `docs/planning/mvp_phase02of02.md` updated (if applicable)
+- [ ] `dev-docs/planning/mvp_phase01of02.md` updated with deliverable changes (if applicable)
+- [ ] `dev-docs/planning/mvp_phase02of02.md` updated (if applicable)
 - [ ] Exit criteria reviewed for go/no-go status
 
 **Example:** "Updated D1.3 acceptance criteria per feedback in #42"
 
 ### User-Facing Documentation (If UI/behavior changed)
-- [ ] `user-docs/Setup.md` updated (setup/installation changes)
-- [ ] `user-docs/Deployment.md` updated (deployment steps changed)
-- [ ] `user-docs/Configuration.md` updated (new config options)
-- [ ] `user-docs/Troubleshooting.md` updated (new error cases documented)
+- [ ] `dev-docs/Setup.md` updated (setup/installation changes)
+- [ ] `dev-docs/Deployment.md` updated (deployment steps changed)
+- [ ] `dev-docs/Configuration.md` updated (new config options)
+- [ ] `dev-docs/Troubleshooting.md` updated (new error cases documented)
 - [ ] `CHANGELOG.md` updated under `[Unreleased]` section
 
 ### Developer Documentation (If architecture/code structure changed)
@@ -98,7 +98,7 @@ Alternatively, link to a Vercel preview: `https://emberdocs-pr-XX.vercel.app/`
 - [ ] All tests pass locally (`npm run check`)
 - [ ] No console errors/warnings in dev mode
 - [ ] Commit messages are clear and imperative (e.g., "Add error handling module")
-- [ ] Progress log created in `docs/progress/`
+- [ ] Progress log created in `dev-docs/progress/`
 - [ ] Relevant docs updated (user or developer)
 - [ ] Changelog updated under `[Unreleased]`
 - [ ] No unrelated changes (scope-focused)

@@ -2,7 +2,7 @@
 title: "Installation Guide"
 slug: "getting-started/installation"
 
-date: "2025-01-15"
+date: "2026-01-02"
 tags: ["getting-started", "installation"]
 published: true
 order: 2
