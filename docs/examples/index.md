@@ -14,12 +14,12 @@ EmberDocs is a modern documentation framework built with Next.js and TypeScript.
 
 ## Key Features
 
-- **Git-native versioning** - Manage multiple documentation versions directly from Git tags
 - **Instant full-text search** - FlexSearch-powered search that works without a backend
 - **Dark mode support** - Built-in theme switching with automatic persistence
 - **Type-safe components** - React components with full TypeScript support
 - **Markdown-first** - Write documentation in familiar Markdown format
 - **Zero configuration** - Works out of the box with sensible defaults
+- **Auto-generated navigation** - Sidebar automatically built from your file structure
 
 ## Quick Navigation
 

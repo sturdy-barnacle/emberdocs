@@ -39,9 +39,9 @@ export function Features({ theme }: FeaturesProps): JSX.Element {
             </div>
 
             <div className="feature-card">
-              <div className="feature-icon">🔄</div>
-              <h3>Git Versioning</h3>
-              <p>Version detection from Git tags (routing planned for Phase 02). No manual configuration needed.</p>
+              <div className="feature-icon">📝</div>
+              <h3>Markdown First</h3>
+              <p>Write in standard markdown with YAML frontmatter. No special syntax or build steps required.</p>
             </div>
 
             <div className="feature-card">
@@ -83,8 +83,8 @@ export function Features({ theme }: FeaturesProps): JSX.Element {
 
             <div className="feature-card">
               <div className="feature-icon"></div>
-              <h3>Git Native</h3>
-              <p>Git-native versioning (detection implemented, routing planned for Phase 02). Version tags become versioned docs.</p>
+              <h3>Syntax Highlighting</h3>
+              <p>Beautiful code blocks with syntax highlighting for 20+ languages. Copy button included.</p>
             </div>
 
             <div className="feature-card">

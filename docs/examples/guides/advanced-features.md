@@ -107,38 +107,39 @@ const index = await buildSearchIndex('./docs', {
 });
 ```
 
-## Versioning Your Documentation
+## Custom Sidebar Ordering
 
-EmberDocs supports multiple documentation versions using Git tags:
+Control the order of items in your sidebar using the `order` field in frontmatter:
 
-```bash
-# Tag a version
-git tag v1.0.0
+```markdown
+---
+title: "Getting Started"
+slug: "getting-started"
+order: 1
+---
 
-# Create a new version
-git tag v2.0.0
-
-# Switch between versions
-git checkout v1.0.0
+# Getting Started
 ```
 
-Your build process automatically detects and displays versions.
+Items with `order` values are sorted numerically (lower numbers appear first), and items without `order` are sorted alphabetically after ordered items.
 
-### Version Configuration
+### Example Ordering
 
-```typescript
-// next.config.js
-export default {
-  async redirects() {
-    return [
-      {
-        source: '/docs/:path*',
-        destination: '/docs/v2.0.0/:path*',
-        permanent: false,
-      },
-    ];
-  },
-};
+```markdown
+---
+title: "Installation"
+order: 1
+---
+
+---
+title: "Configuration"
+order: 2
+---
+
+---
+title: "Advanced Topics"
+# No order field - will appear after ordered items, alphabetically
+---
 ```
 
 ## Dark Mode Implementation
@@ -352,7 +353,7 @@ Optimize documentation for search engines:
 ```typescript
 export const metadata: Metadata = {
   title: 'EmberDocs - Modern Documentation Framework',
-  description: 'Build beautiful documentation with Git versioning and instant search',
+  description: 'Build beautiful documentation with instant search and auto-generated navigation',
   keywords: ['documentation', 'next.js', 'typescript'],
 };
 ```

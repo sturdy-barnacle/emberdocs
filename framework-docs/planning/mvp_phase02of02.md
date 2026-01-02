@@ -26,9 +26,8 @@
 ### Documentation & User Guides
 - **Developer Docs:** Architecture deep dives, contribution guide
 - **User Docs:** Setup guide, deployment guide, configuration reference, troubleshooting
-- **Daily Progress Logs:** Continue logging in `dev-docs/progress/`
+- **Daily Progress Logs:** Continue logging in `framework-docs/progress/`
 - **Changelog:** Alpha/Beta release notes with breaking changes, new features, fixes
-- **API Reference:** REST/GraphQL endpoints (from `emberdocs-api-spec.md`)
 
 ### Deployment & CI/CD
 - GitHub Actions matrix: lint + typecheck + test + build on multiple Node versions
@@ -96,7 +95,7 @@
 
 ### D2.6: Documentation Expansion (Docs in `dev-docs/`)
 - **Developer Documentation:**
-  - `dev-docs/guides/ARCHITECTURE-DECISIONS.md` — data flow, module responsibilities, extension points
+  - `framework-docs/guides/ARCHITECTURE-DECISIONS.md` — data flow, module responsibilities, extension points
   - `AGENTS.md` — how to contribute, code style, PR process
   - API reference for `src/lib/` modules (auto-generated from JSDoc or manually curated)
 
@@ -282,8 +281,7 @@ After Phase 02 exit criteria met:
 
 ## Related Documents
 
-- **Phase 01:** `dev-docs/planning/mvp_phase01of02.md` (core engine)
-- **Technical Spec:** `dev-docs/specs/EMBERDOCS-TECHNICAL-SPEC.md` (architecture)
-- **Architecture Decisions:** `dev-docs/guides/ARCHITECTURE-DECISIONS.md` (ADL-006, ADL-007)
-- **Roadmap:** `dev-docs/specs/EMBERDOCS-ROADMAP.md` (Beta/v1.0 overview)
-- **API Spec:** `dev-docs/specs/EMBERDOCS-API-SPEC.md` (REST/GraphQL endpoints, for future documentation)
+- **Phase 01:** `framework-docs/planning/mvp_phase01of02.md` (core engine)
+- **Technical Spec:** `framework-docs/specs/EMBERDOCS-TECHNICAL-SPEC.md` (architecture)
+- **Architecture Decisions:** `framework-docs/guides/ARCHITECTURE-DECISIONS.md` (ADL-006, ADL-007)
+- **Roadmap:** `framework-docs/specs/EMBERDOCS-ROADMAP.md` (Beta/v1.0 overview)

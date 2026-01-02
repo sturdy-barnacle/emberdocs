@@ -2,13 +2,13 @@
 
 **IMPORTANT:** This file, `claude.md`, and `.cursorrules` must stay in sync. See "Sync Instructions" at bottom.
 
-**For universal development standards applicable to any project, see:** `dev-docs/guides/DEVELOPMENT-STANDARDS.md`
+**For universal development standards applicable to any project, see:** `framework-docs/guides/DEVELOPMENT-STANDARDS.md`
 
 ---
 
 ## Universal Standards (Apply to All Projects)
 
-See `dev-docs/guides/DEVELOPMENT-STANDARDS.md` for comprehensive details on:
+See `framework-docs/guides/DEVELOPMENT-STANDARDS.md` for comprehensive details on:
 - **Code Style:** TypeScript strict, Prettier, ESLint, naming conventions
 - **Testing:** Unit/integration/E2E pyramid, Jest, coverage targets ≥70%
 - **Git & Version Control:** Conventional Commits, branch strategy, semantic versioning
@@ -45,9 +45,10 @@ npm run dev
 - [ ] Repo cloned and dependencies installed
 - [ ] Dev server running at http://localhost:3000
 - [ ] All tests pass: `npm run check`
-- [ ] Read `dev-docs/Quick-Reference.md` (5 min)
-- [ ] Reviewed Phase 01 deliverables in `dev-docs/planning/mvp_phase01of02.md`
-- [ ] Checked locked decisions in `dev-docs/guides/ARCHITECTURE-DECISIONS.md`
+- [ ] Read `dev-docs/Quick-Reference.md` (5 min) - User quick reference
+- [ ] Read `framework-docs/README.md` - Framework development docs overview
+- [ ] Reviewed Phase 01 deliverables in `framework-docs/planning/mvp_phase01of02.md`
+- [ ] Checked locked decisions in `framework-docs/guides/ARCHITECTURE-DECISIONS.md`
 - [ ] Configured Git user: `git config user.name "Your Name"`
 
 ---
@@ -206,7 +207,7 @@ Describe what changed and why in 1–3 sentences.
 - [x] Manual testing in browser
 
 ## Documentation
-- [x] Progress log created: `dev-docs/progress/YYYY_MM_DD.md`
+- [x] Progress log created: `framework-docs/progress/YYYY_MM_DD.md`
 - [x] CHANGELOG.md updated under `[Unreleased]`
 - [x] User docs updated (if UI changed)
 - [x] Developer docs updated (if architecture changed)
@@ -270,7 +271,7 @@ git branch -d feature/search-indexing
 
 ### Progress Log (Required)
 
-**File:** `dev-docs/progress/YYYY_MM_DD.md` (e.g., `dev-docs/progress/2025_12_24.md`)
+**File:** `framework-docs/progress/YYYY_MM_DD.md` (e.g., `framework-docs/progress/2025_12_24.md`)
 
 **Template:**
 ```markdown
@@ -300,7 +301,7 @@ git branch -d feature/search-indexing
 **Format:**
 ```markdown
 ### Added
-- Content pipeline module with Markdown/MDX parsing (#42)
+- Content pipeline module with Markdown parsing (#42)
 - YAML frontmatter extraction and validation
 - Automatic TOC generation from headings
 
@@ -313,7 +314,7 @@ git branch -d feature/search-indexing
 
 ### Architecture Decision (If applicable)
 
-**File:** `dev-docs/guides/ARCHITECTURE-DECISIONS.md`
+**File:** `framework-docs/guides/ARCHITECTURE-DECISIONS.md`
 
 If you made a major architectural decision, create an ADL entry:
 
@@ -448,16 +449,16 @@ Use GitHub Discussions for:
 
 **Naming Conventions:**
 - **Developer docs** (`dev-docs/`): ALL CAPS with hyphens for technical docs, Title Case for user guides
-  - Technical examples: `ARCHITECTURE-DECISIONS.md` (in `dev-docs/guides/`), `EMBERDOCS-TECHNICAL-SPEC.md` (in `dev-docs/specs/`)
+  - Technical examples: `ARCHITECTURE-DECISIONS.md` (in `framework-docs/guides/`), `EMBERDOCS-TECHNICAL-SPEC.md` (in `framework-docs/specs/`)
   - User guide examples: `Setup.md`, `Deployment.md`, `Quick-Reference.md` (in `dev-docs/`)
 - **Example docs** (`docs/examples/`): kebab-case
   - Examples: `getting-started.md`, `api-reference.md`
 
 **Directory Structure:**
-- `dev-docs/specs/` - Technical specifications (EMBERDOCS-TECHNICAL-SPEC.md, EMBERDOCS-API-SPEC.md, etc.)
-- `dev-docs/guides/` - Development guides (ARCHITECTURE-DECISIONS.md, DEVELOPMENT-STANDARDS.md, etc.)
-- `dev-docs/planning/` - Phase plans and planning documents
-- `dev-docs/progress/` - Daily progress logs (format: `YYYY_MM_DD.md` or `YYYY_MM_DD_description.md`)
+- `framework-docs/specs/` - Technical specifications (EMBERDOCS-TECHNICAL-SPEC.md, etc.)
+- `framework-docs/guides/` - Development guides (ARCHITECTURE-DECISIONS.md, DEVELOPMENT-STANDARDS.md, etc.)
+- `framework-docs/planning/` - Phase plans and planning documents
+- `framework-docs/progress/` - Daily progress logs (format: `YYYY_MM_DD.md` or `YYYY_MM_DD_description.md`)
 - `dev-docs/` (root) - User guides and project overview docs (Setup.md, Deployment.md, Quick-Reference.md, PROJECT-OVERVIEW.md, etc.)
 - `docs/examples/` - Example documentation files (user-facing sample docs)
 
@@ -476,9 +477,9 @@ Use GitHub Discussions for:
 - Fixing bugs that affect user workflows
 
 **Specific documentation to update:**
-- **Technical Specs** (`dev-docs/specs/`): When architecture, API, or system design changes
-- **Architecture Decisions** (`dev-docs/guides/ARCHITECTURE-DECISIONS.md`): When making major technical decisions
-- **Progress Logs** (`dev-docs/progress/`): Daily (end of work day) - required for all work sessions
+- **Technical Specs** (`framework-docs/specs/`): When architecture, API, or system design changes
+- **Architecture Decisions** (`framework-docs/guides/ARCHITECTURE-DECISIONS.md`): When making major technical decisions
+- **Progress Logs** (`framework-docs/progress/`): Daily (end of work day) - required for all work sessions
 - **User Docs** (`dev-docs/`): When features change or new setup steps added
 - **README.md**: When project overview, quick start, or key features change
 - **DOCUMENTATION.md**: When documentation structure changes (new files, moved files, renamed files)
@@ -490,7 +491,7 @@ Use GitHub Discussions for:
 - [ ] Cross-references between documents are updated
 - [ ] Naming conventions are followed (ALL CAPS for dev docs, Title Case for user docs)
 - [ ] `DOCUMENTATION.md` is updated if structure changed
-- [ ] Progress log created if this is a work session (`dev-docs/progress/YYYY_MM_DD.md`)
+- [ ] Progress log created if this is a work session (`framework-docs/progress/YYYY_MM_DD.md`)
 - [ ] No broken links (verify with `grep` or link checker)
 - [ ] Code examples are tested and accurate
 - [ ] Screenshots/mockups are up to date (if applicable)
@@ -498,7 +499,7 @@ Use GitHub Discussions for:
 ### Cross-Reference Maintenance
 
 **Always maintain accurate cross-references:**
-- Use relative paths: `dev-docs/specs/EMBERDOCS-TECHNICAL-SPEC.md` (not absolute paths)
+- Use relative paths: `framework-docs/specs/EMBERDOCS-TECHNICAL-SPEC.md` (not absolute paths)
 - When moving files, update ALL references across the codebase
 - Use `grep` to find all references before moving/renaming files:
   ```bash
@@ -560,12 +561,12 @@ Use GitHub Discussions for:
 
 ## Quick Links
 
-- **Phase Plans:** `dev-docs/planning/mvp_phase01of02.md`, `dev-docs/planning/mvp_phase02of02.md`
-- **Architecture Decisions:** `dev-docs/guides/ARCHITECTURE-DECISIONS.md`
-- **Developer Cheat Sheet:** `dev-docs/Quick-Reference.md`
-- **Development Standards:** `dev-docs/guides/DEVELOPMENT-STANDARDS.md`
-- **Setup Guide:** `dev-docs/guides/DEV-SETUP-VERIFICATION.md`
-- **Feature Dependencies:** `dev-docs/guides/FEATURE-DEPENDENCIES.md`
+- **Phase Plans:** `framework-docs/planning/mvp_phase01of02.md`, `framework-docs/planning/mvp_phase02of02.md`
+- **Architecture Decisions:** `framework-docs/guides/ARCHITECTURE-DECISIONS.md`
+- **User Quick Reference:** `dev-docs/Quick-Reference.md`
+- **Development Standards:** `framework-docs/guides/DEVELOPMENT-STANDARDS.md`
+- **Setup Guide:** `dev-docs/Setup.md` (user-facing) or `framework-docs/guides/DEV-SETUP-VERIFICATION.md` (contributor setup)
+- **Feature Dependencies:** `framework-docs/guides/FEATURE-DEPENDENCIES.md`
 - **Changelog:** `CHANGELOG.md`
 - **PR Template:** `.github/PULL_REQUEST_TEMPLATE.md`
 
@@ -574,9 +575,9 @@ Use GitHub Discussions for:
 ## Getting Help
 
 - **Code Questions:** Check `dev-docs/Quick-Reference.md`
-- **Architecture Questions:** See `dev-docs/guides/ARCHITECTURE-DECISIONS.md`
-- **Standards Questions:** Read `dev-docs/guides/DEVELOPMENT-STANDARDS.md` or `claude.md`
-- **Setup Issues:** Follow `dev-docs/guides/DEV-SETUP-VERIFICATION.md`
+- **Architecture Questions:** See `framework-docs/guides/ARCHITECTURE-DECISIONS.md`
+- **Standards Questions:** Read `framework-docs/guides/DEVELOPMENT-STANDARDS.md` or `claude.md`
+- **Setup Issues:** Follow `framework-docs/guides/DEV-SETUP-VERIFICATION.md` (contributors) or `dev-docs/Setup.md` (users)
 - **GitHub Issues:** Open an issue for bugs or feature requests
 - **GitHub Discussions:** Ask questions or discuss design
 - **Project Board:** View progress and blockers

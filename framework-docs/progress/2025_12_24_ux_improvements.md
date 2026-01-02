@@ -552,8 +552,8 @@ b95ba68 - feat: add mobile navigation, syntax highlighting, and landing page imp
 ## References
 
 - UX Review: `~/.claude/plans/humble-wondering-metcalfe.md`
-- Architecture Decisions: `dev-docs/guides/ARCHITECTURE-DECISIONS.md`
-- Phase 01 Plan: `dev-docs/planning/mvp_phase01of02.md`
+- Architecture Decisions: `framework-docs/guides/ARCHITECTURE-DECISIONS.md`
+- Phase 01 Plan: `framework-docs/planning/mvp_phase01of02.md`
 - Style Guide: `brand/EMBERDOCS-STYLE-GUIDE.md`
 
 ---
