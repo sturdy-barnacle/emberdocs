@@ -2,7 +2,7 @@
 title: "API Reference"
 slug: "api-reference"
 
-date: "2025-01-15"
+date: "2026-01-02"
 tags: ["api", "reference"]
 published: true
 order: 7

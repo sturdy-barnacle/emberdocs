@@ -32,7 +32,7 @@ Use Next.js 16 App Router (not Pages Router) with TypeScript 5 in strict mode (`
 - ⚠️ Steeper learning curve for contributors unfamiliar with modern React patterns
 - ⚠️ Requires discipline to prevent over-component-ization
 
-**Related Docs:** `emberdocs-technical-spec.md`, `tsconfig.json`
+**Related Docs:** `dev-docs/specs/EMBERDOCS-TECHNICAL-SPEC.md`, `tsconfig.json`
 
 ---
 
@@ -91,7 +91,7 @@ Implement search using FlexSearch (JavaScript library). Pre-generate search inde
 - ⚠️ Updating search index requires full rebuild/deploy (not real-time)
 - ⚠️ Client-side search less suitable for massive doc repositories
 
-**Related Docs:** `emberdocs-technical-spec.md#search-indexing`, `mvp_phase01of02.md`
+**Related Docs:** `dev-docs/specs/EMBERDOCS-TECHNICAL-SPEC.md#search-indexing`, `dev-docs/planning/mvp_phase01of02.md`
 
 ---
 
@@ -119,7 +119,7 @@ Use PostgreSQL as the primary database (optional; can run without it). Prisma OR
 - ⚠️ Deployment requires database setup (adds complexity for "free tier" users)
 - ⚠️ Type sync between Prisma and business logic requires discipline
 
-**Related Docs:** `emberdocs-database-schema.md`, `emberdocs-technical-spec.md#database`
+**Related Docs:** `dev-docs/specs/EMBERDOCS-DATABASE-SCHEMA.md`, `dev-docs/specs/EMBERDOCS-TECHNICAL-SPEC.md#database`
 
 ---
 
@@ -147,7 +147,7 @@ Versions are defined by Git tags (e.g., `v1.0`, `v2.0`) or branch names in the d
 - ⚠️ Requires Git repo for docs; not suitable for non-code content
 - ⚠️ End users (non-developers) may find version switching less intuitive
 
-**Related Docs:** `emberdocs-technical-spec.md#versioning`, `embp_phase01of02.md`
+**Related Docs:** `dev-docs/specs/EMBERDOCS-TECHNICAL-SPEC.md#versioning`, `dev-docs/planning/mvp_phase01of02.md`
 
 ---
 
@@ -179,7 +179,7 @@ Full feature set (versioning, team accounts, analytics) deferred to Beta/v1.0.
 - ⚠️ Risk of scope creep if phases not strictly enforced
 - ⚠️ Deferred features (versioning, analytics) may feel incomplete
 
-**Related Docs:** `mvp_phase01of02.md`, `mvp_phase02of02.md`, `emberdocs-roadmap.md`
+**Related Docs:** `dev-docs/planning/mvp_phase01of02.md`, `dev-docs/planning/mvp_phase02of02.md`, `dev-docs/specs/EMBERDOCS-ROADMAP.md`
 
 ---
 
@@ -221,7 +221,7 @@ Set target at **<100ms per query on 1000 docs** with index JSON <500KB.
 - ✅ Can still optimize further if needed
 - ⚠️ Some users may see 80–100ms on very large doc sites (acceptable trade-off)
 
-**Related Docs:** `docs/planning/mvp_phase01of02.md` (D1.3), `docs/FEATURE-DEPENDENCIES.md`
+**Related Docs:** `dev-docs/planning/mvp_phase01of02.md` (D1.3), `dev-docs/guides/FEATURE-DEPENDENCIES.md`
 
 ---
 
@@ -258,7 +258,7 @@ Keep Git-tag approach for MVP. Fallback gracefully if Git unavailable:
 
 **Deferred to v1.0:** Dynamic version management (add/remove versions without rebuild), database-backed versioning.
 
-**Related Docs:** `docs/planning/mvp_phase02of02.md` (D2.5), `docs/FEATURE-DEPENDENCIES.md`
+**Related Docs:** `dev-docs/planning/mvp_phase02of02.md` (D2.5), `dev-docs/guides/FEATURE-DEPENDENCIES.md`
 
 ---
 
@@ -303,7 +303,7 @@ Use hybrid approach to balance speed and safety:
 - `src/components/` (React): ≥60%
 - Tests run in <10s; CI fails if below threshold
 
-**Related Docs:** `docs/planning/mvp_phase01of02.md` (D1.8), `docs/QUICK-REFERENCE.md` (testing tips)
+**Related Docs:** `dev-docs/planning/mvp_phase01of02.md` (D1.8), `dev-docs/Quick-Reference.md` (testing tips)
 
 ---
 
@@ -352,7 +352,7 @@ Implement **WCAG 2.1 Level AA** as MVP target. Phase 02 Week 1 (D2.2) includes 3
 
 **Legal Compliance:** Consult legal counsel if operating in regulated industry. For general SaaS, WCAG 2.1 AA is standard and defensible.
 
-**Related Docs:** `docs/planning/mvp_phase02of02.md` (D2.2), WebAIM guides, WCAG 2.1 spec
+**Related Docs:** `dev-docs/planning/mvp_phase02of02.md` (D2.2), WebAIM guides, WCAG 2.1 spec
 
 ---
 
@@ -378,7 +378,7 @@ Implement **WCAG 2.1 Level AA** as MVP target. Phase 02 Week 1 (D2.2) includes 3
 - ✅ Less risk of license messaging drift across docs and marketing
 - ⚠️ Requires clear contributor guidance on redistribution restrictions
 
-**Related Docs:** `LICENSE`, `docs/EMBERDOCS-LICENSING.md`, `NOTICES.md`
+**Related Docs:** `LICENSE`, `dev-docs/EMBERDOCS-LICENSING.md`, `NOTICES.md`
 
 ---
 

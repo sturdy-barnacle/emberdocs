@@ -2,7 +2,7 @@
 title: "Special Characters & Edge Cases"
 slug: "api-reference/special-characters"
 
-date: "2025-01-15"
+date: "2026-01-02"
 tags: ["api", "edge-cases", "special-characters"]
 published: true
 order: 10
@@ -60,27 +60,26 @@ slug: "guides/advanced-features"  # becomes /docs/guides/advanced-features
 ---
 ```
 
-### Slug Validation
+### Slug Generation
 
-Valid slugs contain only:
-- Lowercase letters (a-z)
-- Numbers (0-9)
-- Hyphens (-)
-- Forward slashes (/) for nesting
+The `generateSlug()` function creates URL-safe slugs from text:
 
 ```typescript
-// Valid
-"getting-started"
-"api-reference"
-"guides/advanced-features"
-"deep/nesting/many/levels/document"
-
-// Invalid (will be sanitized)
-"Getting Started"        // Uppercase not allowed
-"api_reference"          // Underscore converted to hyphen
-"guide with spaces"      // Spaces removed
-"@api"                   // @ removed
+// Examples
+generateSlug('Getting Started');     // "getting-started"
+generateSlug('API & Reference');    // "api-and-reference"
+generateSlug('Hello World!');       // "hello-world"
+generateSlug('Special-Chars_123');  // "special-chars123"
 ```
+
+**Behavior:**
+- Converts to lowercase
+- Replaces `&` with `and`
+- Removes special characters (keeps alphanumeric, spaces, hyphens)
+- Replaces spaces with hyphens
+- Trims leading/trailing hyphens
+
+**Note:** Frontmatter `slug` fields are used as-is in URLs. For heading IDs, `generateSlug()` is used automatically.
 
 ## Content Edge Cases
 
@@ -298,53 +297,37 @@ HTML is rendered as-is in the content.
 
 ### Script Tags
 
-Script tags in markdown are **sanitized** for security:
+Script tags in markdown are handled by `react-markdown`, which renders them as text by default. For security, you should not include script tags in markdown content.
 
-```markdown
-<script>alert('This will not execute')</script>
-```
-
-Scripts are stripped to prevent XSS attacks.
+**Note:** `react-markdown` does not execute scripts, but they may render as visible text. Avoid including script tags in documentation content.
 
 ## Performance Edge Cases
 
 ### Many Documents
 
-EmberDocs efficiently handles:
-- 100 documents
-- 1000 documents
-- 10000+ documents (tested)
+EmberDocs is designed to handle:
+- 100+ documents efficiently
+- 1000+ documents with good performance
+- Larger document sets (performance may vary based on content size)
 
 ### Large Search Index
 
-Search index grows with document count:
-- 100 docs = ~50KB index
-- 1000 docs = ~500KB index
-- 10000 docs = ~5MB index
-
-Pre-built and cached, so no runtime penalty.
+Search index size depends on document count and content:
+- Index is pre-built at build time
+- Stored as JSON in `public/search-index.json`
+- FlexSearch index is built client-side from the serialized documents
+- No runtime build penalty (index is loaded once on page load)
 
 ### Image Handling
 
-Large images should be optimized:
+Images in markdown are rendered as standard `<img>` tags:
 
 ```markdown
-![Alt text](./image.webp)  <!-- Better -->
-![Alt text](./image.png)   <!-- Works but larger -->
+![Alt text](./image.webp)
+![Alt text](./image.png)
 ```
 
-Use Next.js `<Image>` component for optimization:
-
-```typescript
-import Image from 'next/image';
-
-<Image
-  src="/docs/image.png"
-  alt="Description"
-  width={800}
-  height={600}
-/>
-```
+**Note:** For optimal performance, optimize images before including them in documentation. Large images may impact page load times.
 
 ## Troubleshooting Edge Cases
 

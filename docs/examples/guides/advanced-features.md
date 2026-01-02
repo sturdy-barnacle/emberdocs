@@ -2,7 +2,7 @@
 title: "Advanced Features"
 slug: "guides/advanced-features"
 
-date: "2025-01-15"
+date: "2026-01-02"
 tags: ["guides", "advanced"]
 published: true
 order: 5
@@ -217,12 +217,14 @@ const HeavyComponent = dynamic(() => import('./Heavy'), {
 EmberDocs optimizes at build time:
 
 ```bash
-# Analyze bundle size
-npm run build -- --profile
+# Build for production
+npm run build
 
 # Preview production build
 npm run start
 ```
+
+**Note:** For bundle size analysis, use `@next/bundle-analyzer` (install separately if needed).
 
 ## Search Keyboard Shortcuts
 
@@ -253,7 +255,7 @@ Integrate with external APIs in your documentation:
 ```typescript
 // lib/api.ts
 export async function fetchLatestVersion(): Promise<string> {
-  const response = await fetch('https://api.github.com/repos/emberdocs/emberdocs/releases/latest');
+  const response = await fetch('https://api.github.com/repos/sturdy-barnacle/emberdocs/releases/latest');
   const data = await response.json();
   return data.tag_name;
 }

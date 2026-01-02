@@ -2,7 +2,7 @@
 title: "Quick Start"
 slug: "getting-started/quick-start"
 
-date: "2025-01-15"
+date: "2026-01-02"
 tags: ["getting-started", "quick-start"]
 published: true
 order: 3
@@ -80,7 +80,7 @@ Edit `docs/examples/index.md`:
 ---
 title: "Welcome to My Documentation"
 slug: "index"
-date: "2025-01-15"
+date: "2026-01-02"
 published: true
 order: 0
 ---
@@ -134,7 +134,7 @@ Every markdown file needs YAML frontmatter at the top (between `---` delimiters)
 ---
 title: "Complete Guide to EmberDocs"
 slug: "guides/complete-guide"
-date: "2025-01-15"
+date: "2026-01-02"
 tags: ["guide", "tutorial", "advanced"]
 published: true
 order: 5
@@ -144,21 +144,7 @@ author: "Jane Smith"
 # Your content here
 ```
 
-## 4. Build the Search Index
-
-EmberDocs requires a search index to be built before running:
-
-```bash
-# Build search index manually
-npm run build:search
-
-# Or let it build automatically during production build
-npm run build
-```
-
-The search index is automatically built before production builds via the `prebuild` script. For development, you can build it manually or it will be generated on first build.
-
-## 5. Start the Development Server
+## 4. Start the Development Server
 
 ```bash
 npm run dev
@@ -168,7 +154,9 @@ Open `http://localhost:3000` in your browser. You'll see your documentation!
 
 **Note:** The root route (`/`) redirects to `/docs/index` by default. To show the EmberDocs marketing landing page instead, set `EMBERDOCS_SHOW_LANDING=true` in `.env.local`.
 
-## 6. Add More Documents
+**Search Index:** The search index is automatically built during production builds (`npm run build`). For development, you can manually build it with `npm run build:search` if needed, but it's not required to get started.
+
+## 5. Add More Documents
 
 Create additional markdown files in `docs/examples/`:
 
@@ -183,7 +171,7 @@ Edit `docs/examples/getting-started.md`:
 ---
 title: "Getting Started"
 slug: "getting-started"
-date: "2025-01-15"
+date: "2026-01-02"
 published: true
 order: 1
 ---
@@ -242,7 +230,7 @@ function greet(name: string): string {
 
 The page will automatically appear in the sidebar navigation. The URL will be `/docs/getting-started` (based on the `slug` field).
 
-## 7. Organize with Folders
+## 6. Organize with Folders
 
 Create folders to organize your documentation:
 
@@ -263,7 +251,7 @@ Edit `docs/examples/guides/index.md`:
 ---
 title: "Guides"
 slug: "guides"
-date: "2025-01-15"
+date: "2026-01-02"
 published: true
 order: 2
 ---
@@ -294,7 +282,7 @@ docs/examples/
 
 The folder structure automatically creates navigation hierarchy in the sidebar.
 
-## 8. Use Search
+## 7. Use Search
 
 Search is built-in and works automatically:
 
@@ -309,7 +297,7 @@ The search index is built from all your markdown files and includes:
 - Headings
 - Excerpts for preview
 
-## 9. Customize Sidebar Order
+## 8. Customize Sidebar Order
 
 Control the order of items in the sidebar using the `order` field in frontmatter:
 
@@ -336,7 +324,7 @@ order: 2
 - Items without `order` are sorted alphabetically after ordered items
 - Folders always appear before documents in the same parent
 
-## 10. Customize Your Branding
+## 9. Customize Your Branding
 
 ### Add Your Logo
 
@@ -667,13 +655,12 @@ npm run start
 Before deploying, optimize your build:
 
 ```bash
-# Check bundle size
-npm run build -- --analyze
-
 # Test production build locally
 npm run build
 npm run start
 ```
+
+**Note:** For bundle size analysis, you can use `@next/bundle-analyzer` (not included by default). Install it separately if needed.
 
 **Tips:**
 - Keep images optimized (use Next.js Image component)

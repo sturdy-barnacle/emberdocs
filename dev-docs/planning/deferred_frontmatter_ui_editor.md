@@ -89,8 +89,8 @@ If demand emerges, consider these alternatives:
 ## Related Documentation
 
 - Original plan: `/Users/kq/.cursor/plans/frontmatter_ui_editor_92740241.plan.md` (if still exists)
-- Frontmatter fields: `docs/QUICK-REFERENCE.md`
-- User setup: `user-docs/Setup.md`
+- Frontmatter fields: `dev-docs/Quick-Reference.md`
+- User setup: `dev-docs/Setup.md`
 
 ## Notes
 

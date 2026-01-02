@@ -2,7 +2,7 @@
 title: "Configuration Reference"
 slug: "api-reference/configuration"
 
-date: "2025-01-15"
+date: "2026-01-02"
 tags: ["api", "configuration"]
 published: true
 order: 7
@@ -14,18 +14,28 @@ Complete configuration options for EmberDocs.
 
 ## tailwind.config.ts
 
+EmberDocs uses Tailwind CSS with custom design tokens. The configuration extends default Tailwind with CSS variable-based colors:
+
 ```typescript
 import type { Config } from 'tailwindcss';
 
 const config: Config = {
   content: [
-    './src/**/*.{js,ts,jsx,tsx}',
+    './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
+    './src/components/**/*.{js,ts,jsx,tsx,mdx}',
+    './src/app/**/*.{js,ts,jsx,tsx,mdx}',
   ],
+  darkMode: ['class', '[data-theme="dark"]'],
   theme: {
     extend: {
       colors: {
-        primary: '#8B5CF6',
-        accent: '#F59E0B',
+        'ed-purple': 'var(--ed-purple)',
+        'ed-amber': 'var(--ed-amber)',
+        'ed-bg': 'var(--ed-bg)',
+        'ed-surface': 'var(--ed-surface)',
+        'ed-border': 'var(--ed-border)',
+        'ed-text': 'var(--ed-text)',
+        // ... more design tokens
       },
     },
   },
@@ -34,94 +44,84 @@ const config: Config = {
 export default config;
 ```
 
-## next.config.js
+## next.config.mjs
 
 ```javascript
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  pageExtensions: ['ts', 'tsx', 'md', 'mdx'],
-  staticPageGenerationTimeout: 300,
+  reactStrictMode: true,
+  typedRoutes: true,
+  async rewrites() {
+    const baseRoute = process.env.EMBERDOCS_BASE_ROUTE || '/docs';
+    if (baseRoute === '/docs') {
+      return [];
+    }
+    return [
+      {
+        source: `${baseRoute}/:path*`,
+        destination: '/docs/:path*',
+      },
+    ];
+  },
 };
 
-module.exports = nextConfig;
-```
-
-## Search Configuration
-
-Configure search indexing:
-
-```typescript
-interface SearchIndexOptions {
-  maxBodyWords?: number;      // Default: 500
-  titleWeight?: number;       // Default: 3
-  headingWeight?: number;     // Default: 2
-  generateExcerpts?: boolean; // Default: true
-}
+export default nextConfig;
 ```
 
 ## Environment Variables
 
+EmberDocs uses environment variables for configuration. All variables are optional and have sensible defaults.
+
 Create a `.env.local` file:
 
 ```bash
-# API Configuration
-NEXT_PUBLIC_API_URL=https://api.example.com
+# Content Configuration
+EMBERDOCS_CONTENT_DIR=docs/examples  # Directory containing markdown files
+EMBERDOCS_BASE_ROUTE=/docs           # URL prefix for documentation pages
 
-# Feature flags
-NEXT_PUBLIC_ENABLE_SEARCH=true
-NEXT_PUBLIC_ENABLE_ANALYTICS=false
+# Branding
+EMBERDOCS_PRODUCT_NAME=EmberDocs
+EMBERDOCS_COMPANY_NAME=
+EMBERDOCS_DEFAULT_AUTHOR=
 
-# Analytics
-NEXT_PUBLIC_GA_ID=UA-XXXXXXXXX-X
+# Navigation
+EMBERDOCS_HEADER_LINKS={"Docs": "/docs", "GitHub": "https://github.com/yourorg"}
+EMBERDOCS_FOOTER_LINKS={"Privacy": "/privacy", "Terms": "/terms"}
+
+# Theme
+EMBERDOCS_THEME=dark  # Options: dark, light, monochrome
+
+# Landing Page (framework repo only)
+EMBERDOCS_SHOW_LANDING=false  # Set to true to show marketing landing page
 ```
 
 Access in your code:
 
 ```typescript
-const apiUrl = process.env.NEXT_PUBLIC_API_URL;
-```
-
-## Metadata Configuration
-
-Configure global metadata in `layout.tsx`:
-
-```typescript
-export const metadata: Metadata = {
-  title: 'EmberDocs',
-  description: 'Modern documentation framework',
-  keywords: ['documentation', 'next.js'],
-  openGraph: {
-    type: 'website',
-    locale: 'en_US',
-    url: 'https://example.com',
-    title: 'EmberDocs',
-    description: 'Modern documentation framework',
-  },
-};
+import { EMBERDOCS_CONTENT_DIR, EMBERDOCS_BASE_ROUTE } from '@/lib/config';
 ```
 
 ## Build Configuration
 
 ### Search Index Build
 
-Configure in `scripts/build-search-index.ts`:
+The search index is automatically built during production builds. To build manually:
 
 ```typescript
-const index = await buildSearchIndex('./docs', {
-  maxBodyWords: 500,
-  titleWeight: 3,
-  headingWeight: 2,
-});
+import { buildSearchIndex, saveIndexToFile } from '@/lib/search';
+
+const index = await buildSearchIndex('./docs');
+await saveIndexToFile('./public/search-index.json', index);
 ```
 
 ### Static Generation
 
+Static params are automatically generated from the file structure in `src/app/docs/[...slug]/page.tsx`:
+
 ```typescript
 export async function generateStaticParams() {
-  const docs = getDocuments();
-  return docs.map(doc => ({
-    slug: doc.path.split('/'),
-  }));
+  // Automatically discovers all markdown files in EMBERDOCS_CONTENT_DIR
+  // Returns array of { slug: string[] } for Next.js static generation
 }
 ```
 
@@ -222,9 +222,8 @@ npm run start
 
 | Setting | Default | Type |
 |---------|---------|------|
-| Search max body words | 500 | number |
-| Title weight | 3 | number |
-| Heading weight | 2 | number |
-| Generate excerpts | true | boolean |
+| Content directory | `docs/examples` | string |
+| Base route | `/docs` | string |
+| Theme | `dark` | 'dark' \| 'light' \| 'monochrome' |
+| Show landing | `false` | boolean |
 | Dev port | 3000 | number |
-| Build timeout | 60s | number |

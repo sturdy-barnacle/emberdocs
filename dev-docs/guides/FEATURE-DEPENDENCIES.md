@@ -294,8 +294,8 @@ When planning a new feature, ask:
 
 ## Related Documents
 
-- **Phase 01 Plan:** `docs/planning/mvp_phase01of02.md` (detailed deliverables D1.1–D1.9)
-- **Phase 02 Plan:** `docs/planning/mvp_phase02of02.md` (detailed deliverables D2.1–D2.9)
-- **Architecture Decisions:** `docs/ARCHITECTURE-DECISIONS.md` (why we chose these features)
-- **Quick Reference:** `docs/QUICK-REFERENCE.md` (developer cheat sheet)
+- **Phase 01 Plan:** `dev-docs/planning/mvp_phase01of02.md` (detailed deliverables D1.1–D1.9)
+- **Phase 02 Plan:** `dev-docs/planning/mvp_phase02of02.md` (detailed deliverables D2.1–D2.9)
+- **Architecture Decisions:** `dev-docs/guides/ARCHITECTURE-DECISIONS.md` (why we chose these features)
+- **Quick Reference:** `dev-docs/Quick-Reference.md` (developer cheat sheet)
 

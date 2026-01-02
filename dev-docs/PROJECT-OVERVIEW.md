@@ -17,13 +17,28 @@ This folder contains everything you need to build EmberDocs, a modern documentat
 ```
 emberdocs-complete/
 ├── README.md                          # This file - start here
-├── docs/                              # Technical specifications
-│   ├── emberdocs-technical-spec.md
-│   ├── emberdocs-database-schema.md
-│   ├── emberdocs-api-spec.md
-│   ├── emberdocs-roadmap.md
-│   ├── EMBERDOCS-LICENSING.md
-│   └── LICENSING-UPDATE-SUMMARY.md
+├── docs/                              # Example documentation (user-facing)
+│   └── examples/                     # Sample docs for testing/demonstration
+├── dev-docs/                          # Developer documentation
+│   ├── specs/                        # Technical specifications
+│   │   ├── EMBERDOCS-TECHNICAL-SPEC.md
+│   │   ├── EMBERDOCS-DATABASE-SCHEMA.md
+│   │   ├── EMBERDOCS-API-SPEC.md
+│   │   └── EMBERDOCS-ROADMAP.md
+│   ├── guides/                       # Development guides
+│   │   ├── ARCHITECTURE-DECISIONS.md
+│   │   ├── DEVELOPMENT-STANDARDS.md
+│   │   ├── DEV-SETUP-VERIFICATION.md
+│   │   └── FEATURE-DEPENDENCIES.md
+│   ├── planning/                     # Phase plans
+│   ├── progress/                     # Daily progress logs
+│   ├── PROJECT-OVERVIEW.md           # This file
+│   ├── USER-STORIES.md                # User personas
+│   ├── EMBERDOCS-LICENSING.md        # Licensing model
+│   ├── ACCESSIBILITY-AUDIT.md        # Accessibility audit
+│   ├── Setup.md                      # Installation guide
+│   ├── Deployment.md                 # Deployment guide
+│   └── Quick-Reference.md            # Developer cheat sheet
 ├── brand/                             # Brand identity & design system
 │   ├── emberdocs-brand-guidelines.md
 │   └── EMBERDOCS-STYLE-GUIDE.md
@@ -57,9 +72,9 @@ Start with the technical spec to understand what you're building.
 
 ### 2. Review Technical Architecture
 Read in this order:
-1. `docs/emberdocs-technical-spec.md` - Complete technical overview
-2. `docs/emberdocs-database-schema.md` - Data models and storage
-3. `docs/emberdocs-api-spec.md` - API endpoints and contracts
+1. `dev-docs/specs/EMBERDOCS-TECHNICAL-SPEC.md` - Complete technical overview
+2. `dev-docs/specs/EMBERDOCS-DATABASE-SCHEMA.md` - Data models and storage
+3. `dev-docs/specs/EMBERDOCS-API-SPEC.md` - API endpoints and contracts
 
 ### 3. Understand the Design
 1. `brand/EMBERDOCS-STYLE-GUIDE.md` - Colors, typography, components
@@ -67,8 +82,8 @@ Read in this order:
 3. Open the HTML mockups in your browser to see the UI
 
 ### 4. Plan Development
-1. `docs/emberdocs-roadmap.md` - 16-week development timeline
-2. `docs/EMBERDOCS-LICENSING.md` - Licensing model details
+1. `dev-docs/specs/EMBERDOCS-ROADMAP.md` - 16-week development timeline
+2. `dev-docs/EMBERDOCS-LICENSING.md` - Licensing model details
 
 ### 5. Start Building
 Use the mockups and technical specs to begin implementation.
@@ -77,9 +92,9 @@ Use the mockups and technical specs to begin implementation.
 
 ## 📋 Complete Document Index
 
-### Technical Documentation (`/docs`)
+### Technical Documentation (`/dev-docs`)
 
-**emberdocs-technical-spec.md** (28KB)
+**specs/EMBERDOCS-TECHNICAL-SPEC.md** (28KB)
 - Product overview and philosophy
 - Core features and capabilities
 - Technology stack (Next.js, TypeScript, PostgreSQL, FlexSearch)
@@ -88,21 +103,21 @@ Use the mockups and technical specs to begin implementation.
 - CLI tool design
 - Performance targets (<50ms search, <1s builds)
 
-**emberdocs-database-schema.md** (26KB)
+**specs/EMBERDOCS-DATABASE-SCHEMA.md** (26KB)
 - PostgreSQL schema with Prisma ORM
 - Multi-tenancy support
 - Privacy-first analytics
 - Complete table definitions
 - Indexes and relationships
 
-**emberdocs-api-spec.md** (17KB)
+**specs/EMBERDOCS-API-SPEC.md** (17KB)
 - REST and GraphQL endpoints
 - Authentication (API keys, JWT)
 - Content management APIs
 - Search API integration
 - Webhook system
 
-**emberdocs-roadmap.md** (18KB)
+**specs/EMBERDOCS-ROADMAP.md** (18KB)
 - 16-week development timeline
 - Phase 1: Core Framework (Weeks 1-4)
 - Phase 2: Search & Navigation (Weeks 5-8)
@@ -113,11 +128,6 @@ Use the mockups and technical specs to begin implementation.
 - Core: proprietary source-available license (see `LICENSE`)
 - What users CAN and CANNOT do
 - FAQ and use cases
-
-**LICENSING-UPDATE-SUMMARY.md** (8KB)
-- Summary of licensing changes
-- Marketing messaging updates
-- Competitive positioning
 
 ---
 
@@ -223,7 +233,7 @@ Use the mockups and technical specs to begin implementation.
 - **Instant Search** - <50ms FlexSearch with keyboard shortcuts
 - **Dark Theme** - Developer-focused dark UI
 - **Mobile-First** - Touch-optimized responsive design
-- **Zero Config** - 30-second setup time
+- **Zero Config** - 2-minute setup time
 - **Privacy-First** - No third-party trackers
 - **Free Forever** - Core framework free to self-host
 
@@ -279,9 +289,9 @@ Use the mockups and technical specs to begin implementation.
 
 ## 🎯 Next Steps
 
-1. Read `docs/emberdocs-technical-spec.md`
+1. Read `dev-docs/specs/EMBERDOCS-TECHNICAL-SPEC.md`
 2. Browse UI mockups in `mockups/ui/`
-3. Review `docs/emberdocs-roadmap.md`
+3. Review `dev-docs/specs/EMBERDOCS-ROADMAP.md`
 4. Start building!
 
 ---

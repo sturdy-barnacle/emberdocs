@@ -11,25 +11,26 @@
 
 ## 🚀 Quick Start
 
+Get up and running in typically 2 minutes (with Node.js 18+ installed):
+
 ```bash
 # Clone the repository
 git clone https://github.com/sturdy-barnacle/emberdocs.git
 cd emberdocs
 
-# Install dependencies
+# Install dependencies (~1-2 minutes)
 npm install
 
-# Set up environment variables (optional)
+# Configure (optional - EmberDocs works with defaults)
 cp .env.example .env.local
 
-# Build search index
-npm run build:search
-
-# Run development server
+# Start development server
 npm run dev
 ```
 
 Visit `http://localhost:3000` to see your documentation site.
+
+**Note:** The search index is automatically built during production builds (`npm run build`). For development, you can manually build it with `npm run build:search` if needed, but it's not required to get started.
 
 **Note:** By default, the root route (`/`) redirects to your documentation index. To show the EmberDocs framework marketing landing page, set `EMBERDOCS_SHOW_LANDING=true` in `.env.local`.
 
@@ -69,13 +70,14 @@ EMBERDOCS_BASE_ROUTE=/documentation        # URLs at /documentation/*
 
 EmberDocs is a modern documentation framework designed for developers who want:
 
-- **Git-Native Versioning** - Automatic version detection from Git tags
-- **Instant Search** - <50ms FlexSearch with ⌘K shortcuts
+- **Git-Native Versioning** - Version detection from Git tags (routing planned for Phase 02)
+- **Instant Search** - <50ms for typical queries (FlexSearch with ⌘K shortcuts)
 - **Dark Theme First** - Developer-focused dark UI with light mode support
 - **Mobile Optimized** - Touch-optimized responsive design
-- **Zero Config** - 30-second setup time
+- **Zero Config** - Typically 2-minute setup time (with Node.js 18+ installed)
 - **Privacy First** - No third-party trackers
 - **Free Forever** - Core framework free to self-host
+- **Theme Options** - Choose between dark (default), light, or monochrome theme via `EMBERDOCS_THEME`
 
 ---
 
@@ -85,9 +87,7 @@ EmberDocs is a modern documentation framework designed for developers who want:
 |-------|-----------|
 | **Frontend** | Next.js 16+, React 18+, TypeScript 5+ |
 | **Styling** | Tailwind CSS 3+ |
-| **Database** | PostgreSQL 14+, Prisma ORM |
 | **Search** | FlexSearch (client-side) |
-| **Cache** | Redis (optional) |
 | **Deployment** | Vercel, Netlify, or self-hosted |
 
 ---
@@ -96,16 +96,28 @@ EmberDocs is a modern documentation framework designed for developers who want:
 
 ```
 emberdocs/
-├── docs/                          # 📋 Project documentation
-│   ├── PROJECT-OVERVIEW.md        # Complete package overview
-│   ├── emberdocs-technical-spec.md
-│   ├── emberdocs-database-schema.md
-│   ├── emberdocs-api-spec.md
-│   ├── emberdocs-roadmap.md
+├── docs/                          # 📋 Example documentation (user-facing)
+│   └── examples/                  # Sample docs for testing/demonstration
+├── dev-docs/                      # 💻 Developer documentation
+│   ├── specs/                    # Technical specifications
+│   │   ├── EMBERDOCS-TECHNICAL-SPEC.md
+│   │   ├── EMBERDOCS-DATABASE-SCHEMA.md
+│   │   ├── EMBERDOCS-API-SPEC.md
+│   │   └── EMBERDOCS-ROADMAP.md
+│   ├── guides/                   # Development guides
+│   │   ├── ARCHITECTURE-DECISIONS.md
+│   │   ├── DEVELOPMENT-STANDARDS.md
+│   │   ├── DEV-SETUP-VERIFICATION.md
+│   │   └── FEATURE-DEPENDENCIES.md
 │   ├── planning/                  # Phase plans (e.g., mvp_phase01of02.md)
 │   ├── progress/                  # Daily progress logs
+│   ├── PROJECT-OVERVIEW.md        # Complete package overview
 │   ├── USER-STORIES.md            # User stories & personas
-│   └── EMBERDOCS-LICENSING.md
+│   ├── EMBERDOCS-LICENSING.md     # Licensing model
+│   ├── ACCESSIBILITY-AUDIT.md     # Accessibility audit results
+│   ├── Setup.md                   # Installation guide
+│   ├── Deployment.md              # Deployment guide
+│   └── Quick-Reference.md          # Developer cheat sheet
 ├── brand/                         # 🎨 Brand & design system
 │   ├── emberdocs-brand-guidelines.md
 │   └── EMBERDOCS-STYLE-GUIDE.md
@@ -113,7 +125,7 @@ emberdocs/
 │   ├── landing/                   # Landing page variations
 │   └── ui/                        # Application UI screens
 ├── logos/                         # 🔥 Logo assets
-└── src/                          # 💻 Source code (coming soon)
+└── src/                          # 💻 Source code
 ```
 
 ---
@@ -122,11 +134,11 @@ emberdocs/
 
 ### For Developers
 
-- **[Technical Specification](docs/emberdocs-technical-spec.md)** - Complete technical overview
-- **[Database Schema](docs/emberdocs-database-schema.md)** - Data models and storage
-- **[API Specification](docs/emberdocs-api-spec.md)** - REST and GraphQL endpoints
-- **[Roadmap](docs/emberdocs-roadmap.md)** - Phased development plan
-- **[User Stories](docs/USER-STORIES.md)** - User personas and stories
+- **[Technical Specification](dev-docs/specs/EMBERDOCS-TECHNICAL-SPEC.md)** - Complete technical overview
+- **[Database Schema](dev-docs/specs/EMBERDOCS-DATABASE-SCHEMA.md)** - Data models and storage
+- **[API Specification](dev-docs/specs/EMBERDOCS-API-SPEC.md)** - REST and GraphQL endpoints
+- **[Roadmap](dev-docs/specs/EMBERDOCS-ROADMAP.md)** - Phased development plan
+- **[User Stories](dev-docs/USER-STORIES.md)** - User personas and stories
 
 ### For Designers
 
@@ -137,8 +149,8 @@ emberdocs/
 
 ### For Contributors
 
-- **[Development Roadmap](docs/emberdocs-roadmap.md)** - 16-week development timeline
-- **[Licensing](docs/EMBERDOCS-LICENSING.md)** - Proprietary core license (source-available)
+- **[Development Roadmap](dev-docs/specs/EMBERDOCS-ROADMAP.md)** - 16-week development timeline
+- **[Licensing](dev-docs/EMBERDOCS-LICENSING.md)** - Proprietary core license (source-available)
 
 ---
 
@@ -147,7 +159,7 @@ emberdocs/
 ### Core Features
 - ✅ Markdown & MDX support
 - ✅ Git-based versioning
-- ✅ Full-text search (<50ms)
+- ✅ Full-text search (<50ms for typical queries)
 - ✅ Dark/light themes
 - ✅ Mobile responsive
 - ✅ Code syntax highlighting
@@ -164,12 +176,12 @@ emberdocs/
 
 ## 📊 Performance Targets
 
-| Metric | Target |
-|--------|--------|
-| Search Response | <50ms |
-| Initial Load (TTI) | <1s |
-| Build Time | <1s per page |
-| Lighthouse Score | 100/100/100/100 |
+| Metric | Target | Current |
+|--------|--------|---------|
+| Search Response | <50ms (typical) | <50ms for typical queries |
+| Initial Load (TTI) | <1s | - |
+| Build Time | <1s per page | ~30s for 1000 docs |
+| Lighthouse Score | 100/100/100/100 | ~90 accessibility, ~85 performance |
 
 ---
 
@@ -182,9 +194,9 @@ Core documentation engine with markdown parsing, basic search, and dark mode.
 Multi-version support, advanced search, mobile navigation, and CLI tool.
 
 ### **v1.0** (Weeks 13-16)
-Performance optimization, component library, and hosted service.
+Performance optimization and hosted service.
 
-👉 **[View Detailed Roadmap](docs/emberdocs-roadmap.md)**
+👉 **[View Detailed Roadmap](dev-docs/specs/EMBERDOCS-ROADMAP.md)**
 
 ---
 
@@ -193,27 +205,26 @@ Performance optimization, component library, and hosted service.
 - **Core Framework:** Proprietary source-available license (free to use and self-host; redistribution is not permitted)
 - **Hosted Service:** Proprietary (optional premium offering)
 
-See **[EMBERDOCS-LICENSING.md](docs/EMBERDOCS-LICENSING.md)** for details.
+See **[EMBERDOCS-LICENSING.md](dev-docs/EMBERDOCS-LICENSING.md)** for details.
 
 ---
 
 ## 🤝 Contributing
 
-We welcome contributions! Here's how to get started:
+We welcome your feedback and bug reports! The best way to contribute is by submitting Issues:
 
-1. **Read the docs** - Start with [PROJECT-OVERVIEW.md](docs/PROJECT-OVERVIEW.md)
-2. **Review the roadmap** - Check [emberdocs-roadmap.md](docs/emberdocs-roadmap.md)
-3. **Pick a user story** - See [USER-STORIES.md](docs/USER-STORIES.md)
-4. **Fork & submit PR** - Follow our coding standards
+- **Bug Reports** - Found a bug? [Open an issue](https://github.com/sturdy-barnacle/emberdocs/issues/new?template=bug_report.md)
+- **Feature Requests** - Have an idea? [Suggest a feature](https://github.com/sturdy-barnacle/emberdocs/issues/new?template=feature_request.md)
+- **Documentation** - Found an error or have a suggestion? [Report it](https://github.com/sturdy-barnacle/emberdocs/issues/new)
+- **Questions** - Use [GitHub Discussions](https://github.com/sturdy-barnacle/emberdocs/discussions) for questions and community discussion
 
 ### Development Setup
+
+If you'd like to contribute code, here's how to set up your development environment:
 
 ```bash
 # Install dependencies
 npm install
-
-# Set up database
-npm run db:setup
 
 # Run tests
 npm test
@@ -221,6 +232,8 @@ npm test
 # Start development
 npm run dev
 ```
+
+**Note:** By submitting code contributions, you grant us a license to use your contribution as part of EmberDocs under our proprietary license. See [LICENSE](LICENSE) section 4 for details.
 
 ---
 
@@ -248,7 +261,6 @@ Built with:
 - [Next.js](https://nextjs.org/) - React framework
 - [Tailwind CSS](https://tailwindcss.com/) - Utility-first CSS
 - [FlexSearch](https://github.com/nextapps-de/flexsearch) - Full-text search
-- [Prisma](https://www.prisma.io/) - Database ORM
 
 ---
 

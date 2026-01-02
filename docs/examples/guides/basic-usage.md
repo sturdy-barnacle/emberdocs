@@ -2,7 +2,7 @@
 title: "Basic Usage"
 slug: "guides/basic-usage"
 
-date: "2025-01-15"
+date: "2026-01-02"
 tags: ["guides", "usage"]
 published: true
 order: 4
@@ -21,7 +21,7 @@ Every document is a Markdown file with a YAML frontmatter block at the top:
 title: "My Document"
 slug: "my-document"
 published: true
-date: "2025-01-15"
+date: "2026-01-02"
 tags: ["example", "documentation"]
 ---
 

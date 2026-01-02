@@ -3,13 +3,26 @@
 import { useEffect, useState } from 'react';
 
 export function ThemeToggle(): JSX.Element {
-  const [theme, setTheme] = useState<'light' | 'dark'>('light');
+  const [theme, setTheme] = useState<'light' | 'dark' | 'monochrome'>('light');
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     setMounted(true);
 
-    // Check localStorage for saved preference
+    // Check if server-side theme is already set (from EMBERDOCS_THEME env var)
+    const serverTheme = document.documentElement.getAttribute('data-theme') as 'light' | 'dark' | 'monochrome' | null;
+    
+    // If server-side theme is set, respect it and don't override
+    if (serverTheme) {
+      setTheme(serverTheme);
+      // Don't allow toggling if monochrome is set via env var
+      if (serverTheme === 'monochrome') {
+        return;
+      }
+      return;
+    }
+
+    // Only use localStorage/system preference if no server-side theme is set
     const stored = localStorage.getItem('theme') as 'light' | 'dark' | null;
 
     // Check system preference
@@ -23,6 +36,12 @@ export function ThemeToggle(): JSX.Element {
   }, []);
 
   const toggle = () => {
+    // Don't toggle if monochrome theme is set via server
+    const currentServerTheme = document.documentElement.getAttribute('data-theme');
+    if (currentServerTheme === 'monochrome') {
+      return;
+    }
+
     const next = theme === 'light' ? 'dark' : 'light';
     setTheme(next);
     document.documentElement.setAttribute('data-theme', next);
@@ -31,6 +50,11 @@ export function ThemeToggle(): JSX.Element {
 
   // Prevent hydration mismatch by not rendering until mounted
   if (!mounted) {
+    return <div className="w-10 h-10" />;
+  }
+
+  // Don't show toggle button if monochrome theme is set
+  if (theme === 'monochrome') {
     return <div className="w-10 h-10" />;
   }
 

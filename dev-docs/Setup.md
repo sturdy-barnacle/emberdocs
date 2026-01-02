@@ -9,10 +9,11 @@ Goal: get a runnable EmberDocs instance locally in minutes.
 ## Install & Configure
 ```bash
 npm install
-cp .env.example .env.local  # add required secrets/keys
+cp .env.example .env.local  # optional - customize branding/config
 ```
 - Keep `.env.local` private; never commit it.
-- Toggle optional integrations (analytics, semantic search) via env flags—defaults should work offline.
+- All environment variables are optional - EmberDocs works with sensible defaults.
+- See `.env.example` for all available configuration options.
 
 ## Homepage Behavior
 
@@ -28,20 +29,38 @@ By default, the root route (`/`) redirects to your documentation index (`index.m
 
 ## Configuration Options
 
+### Theme Selection
+
+Choose the visual theme for your documentation site:
+
+```bash
+# Theme options: dark (default), light
+EMBERDOCS_THEME=light
+```
+
+**Available themes:**
+- **dark** (default): Developer-focused dark theme with terminal-style code blocks
+- **light**: Minimal, clean light theme with simple code blocks and feature cards
+- **monochrome**: Pure black-and-white minimalist theme with high contrast, no brand colors
+
+The theme applies to both the landing page (if enabled) and all documentation pages. The default theme is `dark` if not specified.
+
+**Note:** Theme selection is set via environment variable and applies site-wide. Users can still toggle between light/dark using the theme toggle button in the header (if available), but the initial/default theme is controlled by this setting.
+
 ### Branding & Metadata
 
 EmberDocs supports environment variables to customize branding and metadata throughout your documentation site:
 
 ```bash
 # Default author name (used when document frontmatter doesn't specify an author)
-EMBERDOCS_DEFAULT_AUTHOR=Your Company Name
+EMBERDOCS_DEFAULT_AUTHOR="Your Company Name"
 
 # Company or organization name (used in headers, metadata, and page titles)
-EMBERDOCS_COMPANY_NAME=Your Company, Inc.
+EMBERDOCS_COMPANY_NAME="Your Company, Inc."
 
 # Product name (used in headers, metadata, and page titles)
 # Default: EmberDocs
-EMBERDOCS_PRODUCT_NAME=Your Product Name
+EMBERDOCS_PRODUCT_NAME="Your Product Name"
 
 # Primary URL for your company/product (used in links and metadata)
 EMBERDOCS_PRIMARY_URL=https://example.com
@@ -70,7 +89,7 @@ EMBERDOCS_LOGO_PATH=/logos/your-logo.png
 
 **Tips:** Logo displays at 28x28 pixels. SVG format works best. If not set, the default gradient logo mark is used.
 
-**See also:** [Customization Guide](/docs/guides/customization) for detailed logo setup instructions.
+**See also:** See `brand/EMBERDOCS-STYLE-GUIDE.md` for detailed logo setup instructions.
 
 ### Navigation Links Configuration
 
@@ -86,7 +105,7 @@ EMBERDOCS_HEADER_LINKS={"Docs": "/docs", "Features": "/#features", "GitHub": "ht
 
 **Default:** If not set, EmberDocs uses: "Docs", "Features", and "GitHub"
 
-**See also:** [Customization Guide](/docs/guides/customization) for detailed examples and troubleshooting.
+**See also:** See `brand/EMBERDOCS-STYLE-GUIDE.md` for detailed examples and troubleshooting.
 
 ### Footer Configuration
 
@@ -102,7 +121,7 @@ EMBERDOCS_FOOTER_LINKS={"Privacy": "/privacy", "Terms": "/terms", "Contact": "/c
 
 **Note:** If both `EMBERDOCS_FOOTER_TEXT` and `EMBERDOCS_FOOTER_LINKS` are empty, no footer is displayed.
 
-**See also:** [Customization Guide](/docs/guides/customization) for detailed examples and troubleshooting.
+**See also:** See `brand/EMBERDOCS-STYLE-GUIDE.md` for detailed examples and troubleshooting.
 
 ### Custom Documentation Path
 
@@ -126,7 +145,7 @@ npm run build:search
 The folder structure you choose becomes your documentation structure:
 - `docs/examples/getting-started/intro.md` → `/docs/getting-started/intro`
 - `docs/content/tutorials/basics.md` → `/docs/tutorials/basics`
-- `content/guides/advanced.md` → `/docs/guides/advanced`
+- `content/guides/advanced.md` → `/dev-docs/guides/advanced`
 
 Navigation automatically reflects your folder structure.
 
@@ -202,10 +221,12 @@ npm run lint && npm run typecheck && npm run test
 - App will serve on `http://localhost:3000` once `src/` is populated per the technical spec.
 
 ## Structure to Know
-- `docs/`: developer docs/specs; align new features with these.
-- `user-docs/`: user-facing guides (this file).
-- `docs/planning/`: phase plans (e.g., `mvp_phase01of02.md`).
-- `docs/progress/`: daily logs (`YYYY_MM_DD_progress.md`).
+- `dev-docs/`: all developer documentation (specs, guides, planning, progress, and user guides)
+- `dev-docs/specs/`: technical specifications
+- `dev-docs/guides/`: development guides
+- `dev-docs/planning/`: phase plans (e.g., `mvp_phase01of02.md`)
+- `dev-docs/progress/`: daily logs (`YYYY_MM_DD_progress.md`)
+- `docs/examples/`: example documentation files (user-facing sample docs)
 
 ## Troubleshooting
 - Missing dependencies? Run `npm install`.
