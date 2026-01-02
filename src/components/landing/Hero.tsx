@@ -79,12 +79,12 @@ export function Hero({ theme }: HeroProps): JSX.Element {
           <div className="hero-content">
             <h1>
               Build docs that<br/>
-              <span className="gradient-text">developers actually use</span>
+              <span className="gradient-text">developers won't mind using</span>
             </h1>
             <p>
-              Zero-config documentation framework for indie developers.
+              Zero-config documentation framework for indie developers and product marketers
               Beautiful, fast, and maintainable. Clone, install, run.
-              Customize when you need to.
+              Customize when you need to. (or not)
             </p>
             <a href="/docs/getting-started/introduction" className="btn btn-primary">Get Started →</a>
 
