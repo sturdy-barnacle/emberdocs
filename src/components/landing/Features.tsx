@@ -53,7 +53,7 @@ export function Features({ theme }: FeaturesProps): JSX.Element {
             <div className="feature-card">
               <div className="feature-icon">🔓</div>
               <h3>No Lock-in</h3>
-              <p>Your markdown files are portable. Export anytime. Source-available core framework.</p>
+              <p>Your markdown files are portable. Export anytime. Open source core framework.</p>
             </div>
           </div>
         </div>
@@ -102,7 +102,7 @@ export function Features({ theme }: FeaturesProps): JSX.Element {
             <div className="feature-card">
               <div className="feature-icon"></div>
               <h3>Actually Free</h3>
-              <p>Full-featured, free to self-host. Unlimited pages, unlimited users. Source-available core framework.</p>
+              <p>Full-featured, free to self-host. Unlimited pages, unlimited users. Open source core framework.</p>
             </div>
           </div>
         </div>

@@ -359,7 +359,7 @@ Implement **WCAG 2.1 Level AA** as MVP target. Phase 02 Week 1 (D2.2) includes 3
 ## ADL-013: Proprietary Core License (Source-Available)
 
 **Date:** 2025-12-28  
-**Status:** Accepted
+**Status:** Superseded by ADL-014
 **Context:**
 - EmberDocs core is intended to be free to use and self-host while restricting redistribution of the core framework.
 - Documentation and marketing must reflect the license model accurately to avoid confusion.
@@ -377,6 +377,33 @@ Implement **WCAG 2.1 Level AA** as MVP target. Phase 02 Week 1 (D2.2) includes 3
 - ✅ Free-to-self-host core remains available to users
 - ✅ Less risk of license messaging drift across docs and marketing
 - ⚠️ Requires clear contributor guidance on redistribution restrictions
+
+**Related Docs:** `LICENSE`, `framework-docs/EMBERDOCS-LICENSING.md`, `NOTICES.md`
+
+---
+
+## ADL-014: MIT License for the Core Framework
+
+**Date:** 2027-01-01
+**Status:** Accepted (supersedes ADL-013)
+**Context:**
+- The proprietary license blocked redistribution, which limits adoption and contributions.
+- People need to be able to inspect, run, and share the tools without asking permission.
+
+**Decision:**
+- **Core framework:** MIT License, including the renderer and future command-line tools.
+- **Hosted service:** a separate, proprietary product.
+- The EmberDocs name and logos are not covered by the MIT License.
+
+**Alternatives Considered:**
+- Keep the proprietary license: protects against copies, but discourages use.
+- AGPL-3.0: many teams avoid it, and it complicates a proprietary hosted service.
+
+**Consequences:**
+- ✅ Anyone can use, change, and share the core framework
+- ✅ "Open source" is now accurate in docs and marketing
+- ⚠️ Others can offer their own hosted version
+- ⚠️ Released versions stay MIT, even if the license changes later
 
 **Related Docs:** `LICENSE`, `framework-docs/EMBERDOCS-LICENSING.md`, `NOTICES.md`
 

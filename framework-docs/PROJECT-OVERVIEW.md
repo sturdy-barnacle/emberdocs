@@ -2,7 +2,7 @@
 
 **Created:** December 2025  
 **Status:** Ready for Development  
-**License:** Core (proprietary, source-available)
+**License:** MIT (core framework)
 
 ---
 
@@ -107,7 +107,7 @@ Use the mockups and technical specs to begin implementation.
 - Phase 4: Polish & Launch (Weeks 13-16)
 
 **EMBERDOCS-LICENSING.md** (11KB)
-- Core: proprietary source-available license (see `LICENSE`)
+- Core: MIT License (see `LICENSE`)
 - What users CAN and CANNOT do
 - FAQ and use cases
 
@@ -241,7 +241,7 @@ Use the mockups and technical specs to begin implementation.
 
 ## 🔐 Licensing
 
-**Core Framework:** Proprietary source-available license (see `LICENSE`)  
+**Core Framework:** MIT License (see `LICENSE`)  
 **Hosted Service:** Proprietary (optional premium offering)
 
 ---

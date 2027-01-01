@@ -628,19 +628,17 @@ Thick:   2.5px (for emphasis)
 **Correct terminology:**
 - "Free to use forever"
 - "Free to self-host"
-- "Source-available"
+- "Open source" (core framework, MIT License)
 - "Self-host on your infrastructure"
 - "Free self-hosted version"
-- "View and study the code"
-- "Proprietary core license"
+- "View, change, and share the code"
 
 **Avoid:**
-- "Open source" (core framework is proprietary)
-- "AGPL-3.0" for the core framework
-- "Fork and redistribute" (core redistribution is not permitted)
+- "Source-available" or "proprietary" for the core framework
+- "Open source" for the hosted service
 
 **License structure:**
-- Core: proprietary source-available license
+- Core: MIT License
 - Hosted/SaaS: Proprietary (optional premium offering)
 
 ### Examples

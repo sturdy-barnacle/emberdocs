@@ -733,28 +733,25 @@ https://emberdocs.com/brand/logos.zip
 **Use these terms:**
 - "Free to use forever"
 - "Free to self-host"
-- "Source-available"
-- "View and study the code"
-- "Proprietary core license"
-- "Redistribution not permitted" (core framework)
+- "Open source" (core framework, MIT License)
+- "View, change, and share the code"
 
 **Avoid these terms:**
-- "Open source" (core framework is proprietary)
-- "AGPL-3.0" for the core framework
-- "Fork and redistribute" (core redistribution is not permitted)
+- "Source-available" or "proprietary" for the core framework
+- "Open source" for the hosted service
 
 ### Approved Messaging
 
 **Homepage/Marketing:**
 - "EmberDocs is free to self-host on your infrastructure"
-- "Source code is available for viewing and study"
+- "Open source under the MIT License"
 - "No limits. No fees. Free forever."
 
 **Footer:**
 - "EmberDocs • Free self-hosted documentation framework"
 
 **Licensing Details:**
-- "Core: proprietary source-available license"
+- "Core: MIT License"
 - "Hosted Service: Proprietary (optional premium offering)"
 - "Full licensing details at emberdocs.com/licensing"
 
