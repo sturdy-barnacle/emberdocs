@@ -216,7 +216,7 @@ Use the mockups and technical specs to begin implementation.
 - **Dark Theme** - Developer-focused dark UI
 - **Mobile-First** - Touch-optimized responsive design
 - **Zero Config** - 2-minute setup time
-- **Privacy-First** - No third-party trackers
+- **Privacy-First** - No trackers, cookies, or third-party requests by default
 - **Free Forever** - Core framework free to self-host
 
 ---

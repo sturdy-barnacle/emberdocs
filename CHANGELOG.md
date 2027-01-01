@@ -23,6 +23,8 @@ All notable changes to EmberDocs are documented in this file. The format follows
 - Improved CodeBlock component to support optional syntax highlighting
 - Header component now accepts optional versions prop for VersionSwitcher
 - Updated doc page component to use shared parseMarkdown from lib instead of duplicate logic
+- Inter and JetBrains Mono are now served from the site itself instead of Google Fonts
+- Corrected privacy claims on the landing page and README, and removed the privacy row from the comparison table
 - Search palette open state is managed by the docs layout; `SearchPalette` now accepts `isOpen`, `onClose`, and `onToggle` props
 
 ### Fixed
@@ -34,6 +36,7 @@ All notable changes to EmberDocs are documented in this file. The format follows
 - Improved test coverage from 50.57% to 64.11% overall
 
 ### Security
+- Upgraded Next.js from 16.1.1 to 16.5.3 and patched other packages, leaving no known advisories in production dependencies
 - Eliminated XSS vulnerability by replacing unsafe custom HTML renderer with react-markdown
 - Removed duplicate markdown parsing that could diverge from tested implementation
 - All markdown content now properly sanitized through react-markdown component

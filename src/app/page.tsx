@@ -64,12 +64,6 @@ export default function HomePage() {
                 <div className="comparison-cell cross">✗</div>
               </div>
               <div className="comparison-row">
-                <div className="comparison-cell">Privacy-first</div>
-                <div className="comparison-cell check">✓</div>
-                <div className="comparison-cell cross">✗</div>
-                <div className="comparison-cell cross">✗</div>
-              </div>
-              <div className="comparison-row">
                 <div className="comparison-cell">Easy deployment</div>
                 <div className="comparison-cell check">✓</div>
                 <div className="comparison-cell cross">✗</div>
