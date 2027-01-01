@@ -1,11 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
-
 /* Note: CSS variables are defined in globals.css, not here */
 /* This file only contains landing-page-specific styles */
 
 /* Base code snippet styles */
 .code-snippet {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--ed-font-mono);
   font-size: 14px;
   line-height: 1.8;
 }
@@ -15,11 +13,11 @@
 }
 
 .code-preview {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--ed-font-mono);
 }
 
 .code-content {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--ed-font-mono);
 }
 
 .code-line {
@@ -220,7 +218,7 @@
 
 .terminal-body {
   padding: 24px;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--ed-font-mono);
   font-size: 14px;
   line-height: 1.8;
 }
@@ -414,7 +412,7 @@
   max-width: 600px;
   margin: 0 auto;
   text-align: left;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--ed-font-mono);
   font-size: 14px;
   line-height: 1.8;
   border: 1px solid #334155;
@@ -567,7 +565,7 @@
 }
 
 [data-theme='monochrome'] .code-content {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--ed-font-mono);
   font-size: 14px;
   line-height: 1.8;
   color: var(--gray-300);

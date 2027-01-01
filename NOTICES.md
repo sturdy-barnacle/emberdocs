@@ -55,6 +55,10 @@ LGPL-3.0 License text: https://www.gnu.org/licenses/lgpl-3.0.html
 - **CC0-1.0** - Creative Commons Zero (public domain dedication)
 - **Python-2.0** - Python Software Foundation License (argparse)
 
+## Fonts
+
+- **Inter** and **JetBrains Mono** - SIL Open Font License 1.1. Downloaded at build time and served with the site.
+
 ## License Compatibility
 
 Third-party dependencies are used under their respective licenses. This project enforces an allowlist of dependency licenses via `npm run license-check` (included in `npm run check`).

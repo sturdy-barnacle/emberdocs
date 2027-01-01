@@ -78,7 +78,7 @@ export function Features({ theme }: FeaturesProps): JSX.Element {
             <div className="feature-card">
               <div className="feature-icon"></div>
               <h3>Instant Search</h3>
-              <p>Client-side search returns results in under 50ms for typical queries. No tracking, no external services, works offline.</p>
+              <p>Client-side search returns results in under 50ms for typical queries. Queries run in the browser and are never sent to a server.</p>
             </div>
 
             <div className="feature-card">
@@ -90,7 +90,7 @@ export function Features({ theme }: FeaturesProps): JSX.Element {
             <div className="feature-card">
               <div className="feature-icon"></div>
               <h3>Privacy First</h3>
-              <p>No analytics by default. No cookies. No tracking. Privacy-first architecture (no external services).</p>
+              <p>No analytics, no cookies, and no third-party requests by default. Your theme and recent searches stay in your browser.</p>
             </div>
 
             <div className="feature-card">

@@ -1,6 +1,15 @@
 import './globals.css';
 import type { Metadata } from 'next/types';
+import { Inter, JetBrains_Mono } from 'next/font/google';
 import { EMBERDOCS_PRODUCT_NAME, EMBERDOCS_COMPANY_NAME, EMBERDOCS_THEME } from '@/lib/config';
+
+// Downloaded at build time and served from our own domain, so visitors never contact Google
+const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-inter' });
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-jetbrains-mono',
+});
 
 const productName = EMBERDOCS_PRODUCT_NAME;
 const companyName = EMBERDOCS_COMPANY_NAME;
@@ -29,15 +38,11 @@ export default function RootLayout({
   const theme = EMBERDOCS_THEME === 'light' ? 'light' : EMBERDOCS_THEME === 'monochrome' ? 'monochrome' : 'dark';
   
   return (
-    <html lang="en" data-theme={theme}>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html
+      lang="en"
+      data-theme={theme}
+      className={`${inter.variable} ${jetbrainsMono.variable}`}
+    >
       <body>
         <a href="#main-content" className="skip-link">
           Skip to main content

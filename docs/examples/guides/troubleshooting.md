@@ -71,7 +71,7 @@ export default {
 ### Fonts not loading
 
 **Solution:**
-1. Check Google Fonts links in `layout.tsx`
+1. Check the `next/font` setup in `src/app/layout.tsx`. Fonts download at build time, so the build needs internet access
 2. Verify network requests in browser DevTools
 3. Check `font-family` in CSS
 

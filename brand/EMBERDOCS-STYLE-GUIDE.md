@@ -209,11 +209,7 @@ background: linear-gradient(180deg, #0F172A 0%, #1E293B 100%);
 - Free and open source
 
 **Source:**
-```html
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-```
+Loaded with `next/font` in `src/app/layout.tsx` and served from our own domain. Don't link to Google Fonts directly.
 
 **Weights to load:**
 - Regular (400) - Body text
@@ -237,9 +233,7 @@ font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
 - Professional and modern
 
 **Source:**
-```html
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-```
+Loaded with `next/font` in `src/app/layout.tsx`, like Inter.
 
 **Weights to load:**
 - Regular (400) - Code blocks

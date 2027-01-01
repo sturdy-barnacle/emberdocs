@@ -74,7 +74,7 @@ EmberDocs is a modern documentation framework designed for developers who want:
 - **Dark Theme First** - Developer-focused dark UI with light mode support
 - **Mobile Optimized** - Touch-optimized responsive design
 - **Zero Config** - Typically 2-minute setup time (with Node.js 18+ installed)
-- **Privacy First** - No third-party trackers
+- **Privacy First** - No trackers, cookies, or third-party requests by default
 - **Free Forever** - Core framework free to self-host
 - **Theme Options** - Choose between dark (default), light, or monochrome theme via `EMBERDOCS_THEME`
 
