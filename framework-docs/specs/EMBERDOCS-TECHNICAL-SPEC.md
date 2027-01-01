@@ -8,7 +8,7 @@
 
 ## Executive Summary
 
-EmberDocs is a source-available documentation framework designed for indie developers who need simple, extensible, and beautiful documentation without the complexity of enterprise solutions. The product addresses two core problems: documentation is annoying to maintain for developers and difficult to navigate for users.
+EmberDocs is an open source documentation framework designed for indie developers who need simple, extensible, and beautiful documentation without the complexity of enterprise solutions. The product addresses two core problems: documentation is annoying to maintain for developers and difficult to navigate for users.
 
 **Mission:** Provide drop-in documentation that works in 30 seconds, grows with your needs, and respects user privacy.
 

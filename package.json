@@ -2,7 +2,7 @@
   "name": "emberdocs",
   "version": "0.0.0",
   "private": true,
-  "license": "SEE LICENSE IN LICENSE",
+  "license": "MIT",
   "scripts": {
     "dev": "next dev",
     "prebuild": "tsx scripts/build-search-index.ts",

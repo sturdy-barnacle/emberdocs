@@ -2,7 +2,7 @@
 
 > Modern documentation framework with instant search and developer-focused design.
 
-[![License](https://img.shields.io/badge/License-Source%20Available-lightgrey.svg)](LICENSE)
+[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Status](https://img.shields.io/badge/Status-In%20Development-yellow.svg)]()
 [![Next.js](https://img.shields.io/badge/Next.js-16+-black.svg)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5+-blue.svg)](https://www.typescriptlang.org/)
@@ -139,7 +139,7 @@ emberdocs/
 
 ## 🔐 License
 
-- **Core Framework:** Proprietary source-available license (free to use and self-host; redistribution is not permitted)
+- **Core Framework:** Open source under the [MIT License](LICENSE)
 - **Hosted Service:** Proprietary (optional premium offering - coming soon)
 
 See **[EMBERDOCS-LICENSING.md](framework-docs/EMBERDOCS-LICENSING.md)** for details.
@@ -161,7 +161,7 @@ See **[EMBERDOCS-LICENSING.md](framework-docs/EMBERDOCS-LICENSING.md)** for deta
 2. **Developer First** - Built by developers, for developers
 3. **Privacy Matters** - No tracking, no data collection
 4. **Performance Obsessed** - Every millisecond counts
-5. **Open & Transparent** - Source-available core
+5. **Open & Transparent** - Open source core
 
 ---
 

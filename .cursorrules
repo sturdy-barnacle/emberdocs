@@ -89,7 +89,7 @@ Every PR must include:
 - Validate all user input; sanitize HTML outputs
 
 ### License Compliance
-- ✅ Core framework is licensed under a proprietary source-available license (see `LICENSE`)
+- ✅ Core framework is open source under the MIT License (see `LICENSE`)
 - ✅ All dependencies are license-compliant with the project's allowlist
 - ✅ NOTICES.md file documents all third-party licenses
 - ✅ Automated license checking via `npm run license-check`

@@ -236,7 +236,7 @@ cp .env.example .env.local
 ### License Compliance & Third-Party Notices
 
 **Current Status:**
-- ✅ Core framework is licensed under the EmberDocs Core Proprietary License (source-available). See `LICENSE`.
+- ✅ Core framework is open source under the MIT License. See `LICENSE`.
 - ✅ NOTICES.md file documents third-party licenses
 - ✅ Automated license checking via `npm run license-check`
 - ✅ License check integrated into `npm run check` command

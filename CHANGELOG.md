@@ -18,6 +18,7 @@ All notable changes to EmberDocs are documented in this file. The format follows
 - React-markdown integration for Markdown rendering with GitHub-flavored Markdown support
 
 ### Changed
+- The core framework is now open source under the MIT License, replacing the proprietary source-available license (ADL-014)
 - Refactored doc page layout from 2-column to 3-column grid (sidebar + content + TOC)
 - Migrated markdown rendering from custom regex-based logic to react-markdown
 - Improved CodeBlock component to support optional syntax highlighting

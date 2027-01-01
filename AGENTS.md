@@ -155,6 +155,8 @@ Closes #42"
 
 ### License Compliance
 
+The core framework is open source under the MIT License. See `LICENSE`.
+
 **Before adding new dependencies:**
 1. Check the dependency's license
 2. Ensure the license is allowed by our dependency allowlist (run `npm run license-check`)

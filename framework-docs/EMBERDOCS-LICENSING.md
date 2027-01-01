@@ -1,40 +1,29 @@
-# EmberDocs Licensing
+# EmberDocs licensing
 
-**Last Updated:** 2025-12-28  
+**Last updated:** 2027-01-01
 **Status:** Official
 
 ## Overview
 
-EmberDocs core is licensed under the EmberDocs Core Proprietary License (source-available). See `LICENSE`.
+The code in this repository is open source under the MIT License. See `LICENSE`.
 
-Third-party dependencies are licensed under their respective licenses. See `NOTICES.md`.
+Third-party dependencies are licensed under their own licenses. See `NOTICES.md`.
 
-This document is a human-readable summary. The license texts are the source of truth.
+This document is a summary. The license texts are the source of truth.
 
-## Core framework license (summary)
+## What you can do
 
-You may:
+You may use, copy, modify, distribute, and sell the software, including in commercial products. Keep the copyright and license notice with any copy.
 
-- Use and run the core framework for any lawful purpose.
-- Copy the core framework for internal use (for example, backups and deployments).
-- Modify the core framework for your own use.
-- Deploy the core framework to serve documentation content for your products, services, or organization (including serving documentation to the public).
+## What isn't covered
 
-You may not, without prior written permission from the licensor:
-
-- Distribute, publish, or otherwise make available the core framework (or any modified version of it) to any third party, in source or binary form.
-- Sell, sublicense, rent, lease, or otherwise transfer rights to the core framework.
-- Provide the core framework as a hosted or managed service to third parties where the primary value is providing access to EmberDocs itself (for example, an \"EmberDocs-as-a-service\" offering).
-
-For full details, see `LICENSE`.
+- **Name and logos:** the MIT License doesn't grant trademark rights. Please don't use the EmberDocs name or logos in a way that suggests your project is EmberDocs.
+- **Hosted service:** any hosted EmberDocs service is a separate, proprietary product.
 
 ## Contributions
 
-If you submit a contribution to this repository, your contribution is governed by the contribution terms described in `LICENSE`.
+Contributions to this repository are accepted under the MIT License.
 
-## Where to find license texts
+## Earlier versions
 
-- Core license: `LICENSE`
-- Third-party notices: `NOTICES.md`
-
-
+Versions published before January 1, 2027 used the EmberDocs Core Proprietary License. See ADL-014 in `framework-docs/guides/ARCHITECTURE-DECISIONS.md`.

@@ -1,9 +1,10 @@
-# Progress: 2027-01-01, dependencies and site claims
+# Progress: 2027-01-01, dependencies, site claims, and license
 
 ## Summary
 - ✅ Cleared all known advisories in production dependencies
 - ✅ Stopped loading fonts from Google
 - ✅ Corrected the privacy claims
+- ✅ Switched the core framework to the MIT License (ADL-014)
 
 ## Work done
 - Upgraded Next.js from 16.1.1 to 16.5.3
