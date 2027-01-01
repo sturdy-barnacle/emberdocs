@@ -409,6 +409,33 @@ Implement **WCAG 2.1 Level AA** as MVP target. Phase 02 Week 1 (D2.2) includes 3
 
 ---
 
+## ADL-015: Fact Checks Are Text Patterns That Run Locally
+
+**Date:** 2027-01-01
+**Status:** Accepted
+**Context:**
+- Help articles go out of date when the code changes, and nobody is told.
+- Checks will run on pull requests, so they must be fast, repeatable, and safe to run on private code.
+
+**Decision:**
+- Facts live in `.emberdocs/checks.yml`, and each one ties a statement to a pattern in one file.
+- Checks use the RE2 engine (`re2js`), with no AI or network calls, and can't read outside the repo.
+- Results are warnings unless `--strict` is set.
+
+**Alternatives Considered:**
+- Ask an AI model on every change: slower, costs money, and can give different answers each time.
+- JavaScript patterns: support lookaheads, but a bad pattern can hang.
+- Flag an article whenever a related file changes: too many false alarms.
+
+**Consequences:**
+- ✅ Same result every time, and code stays on the user's machine
+- ⚠️ Renaming code can set off a check while the article is still right
+- ⚠️ Patterns can't use lookaheads
+
+**Related Docs:** `packages/cli/README.md`
+
+---
+
 ## Decisions in Review / Under Consideration
 
 - **API Versioning:** Strategy for backward compatibility once public API ships. To be decided in Beta phase.

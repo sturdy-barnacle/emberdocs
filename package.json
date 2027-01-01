@@ -1,18 +1,22 @@
 {
-  "name": "emberdocs",
+  "name": "emberdocs-site",
   "version": "0.0.0",
   "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
   "license": "MIT",
   "scripts": {
     "dev": "next dev",
     "prebuild": "tsx scripts/build-search-index.ts",
     "build": "next build",
+    "build:cli": "npm run build --workspace emberdocs",
     "build:search": "tsx scripts/build-search-index.ts",
     "start": "next start",
     "lint": "eslint .",
     "format": "prettier --write \"**/*.{js,jsx,ts,tsx,md,mdx,json,css}\"",
     "typecheck": "tsc --noEmit",
-    "test": "jest --passWithNoTests",
+    "test": "jest --passWithNoTests && npm test --workspace emberdocs",
     "license-check": "license-checker --onlyAllow 'MIT;Apache-2.0;BSD-2-Clause;BSD-3-Clause;0BSD;ISC;LGPL-3.0-or-later;MPL-2.0;CC-BY-3.0;CC-BY-4.0;CC0-1.0;Python-2.0' --excludePrivatePackages",
     "check": "npm run lint && npm run typecheck && npm run test && npm run license-check",
     "db:setup": "echo \"Add database setup steps in scripts/db-setup.sh\""

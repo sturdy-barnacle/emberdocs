@@ -1,0 +1,29 @@
+{
+  "name": "emberdocs",
+  "version": "0.1.0",
+  "description": "Checks the facts in your help articles against your code",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sturdy-barnacle/emberdocs.git",
+    "directory": "packages/cli"
+  },
+  "bin": {
+    "emberdocs": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "jest",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.1",
+    "re2js": "^2.13.1"
+  }
+}

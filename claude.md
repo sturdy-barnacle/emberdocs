@@ -45,6 +45,7 @@ src/
 ├── components/       # React components (common, layout, features)
 └── styles/           # Global CSS, design tokens, Tailwind config
 
+packages/cli/         # Command line tool (`emberdocs check`), published separately from the site
 docs/                 # Example documentation (docs/examples/ only)
 dev-docs/            # User-facing documentation (Setup.md, Deployment.md, Quick-Reference.md)
 framework-docs/      # Framework development documentation (specs/, guides/, planning/, progress/)

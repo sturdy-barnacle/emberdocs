@@ -34,6 +34,7 @@ See `docs/guides/DEVELOPMENT-STANDARDS.md` for complete details on:
 - `src/app/` — Next.js routes, layouts, pages (App Router)
 - `src/lib/` — Utilities, business logic, content parsing
 - `src/components/` — Reusable React components
+- `packages/cli/` — Command line tool (`emberdocs check`), published separately from the site
 - `docs/` — Developer documentation, planning, progress
 - `user-docs/` — User guides (setup, deployment, troubleshooting)
 - `brand/` — Design assets, style guide, logos
