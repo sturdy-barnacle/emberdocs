@@ -110,6 +110,7 @@ Project overview and contributor guidelines at repository root.
 | [AGENTS.md](AGENTS.md) | Contributing guidelines and workflow | Contributors |
 | [claude.md](claude.md) | Detailed contributor guidelines | Contributors |
 | [CHANGELOG.md](CHANGELOG.md) | Version history and changes | Everyone |
+| [packages/cli/README.md](packages/cli/README.md) | Command line tool that checks articles against code | Developers |
 | [NOTICES.md](NOTICES.md) | Third-party license notices | Legal/Compliance |
 | [LICENSE](LICENSE) | Core framework license | Everyone |
 

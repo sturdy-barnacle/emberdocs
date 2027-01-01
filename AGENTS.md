@@ -98,7 +98,7 @@ npm run typecheck
 
 **Code organization:**
 - Keep changes focused (one feature per branch)
-- Put code in `src/app/` or `src/lib/`
+- Put code in `src/app/` or `src/lib/`. The command line tool lives in `packages/cli/`
 - Create tests in `__tests__/` or as `*.test.ts` files
 - Update relevant docs (progress, architecture, user guides)
 

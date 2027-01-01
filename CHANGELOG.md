@@ -9,6 +9,7 @@ All notable changes to EmberDocs are documented in this file. The format follows
 ## [Unreleased]
 
 ### Added
+- `emberdocs check` command, which checks facts in help articles against the code (`packages/cli`, not yet on npm)
 - Sidebar navigation component with nested expand/collapse and active page indicators
 - VersionSwitcher modal component for Git-tag based version selection
 - NavigationFooter component with prev/next document links
