@@ -215,20 +215,34 @@ This would mean:
 ## Run Locally
 ```bash
 npm run dev
-# or for CI parity
-npm run lint && npm run typecheck && npm run test
 ```
-- App will serve on `http://localhost:3000` once `src/` is populated per the technical spec.
 
-## Structure to Know
-- `dev-docs/`: all developer documentation (specs, guides, planning, progress, and user guides)
-- `dev-docs/specs/`: technical specifications
-- `dev-docs/guides/`: development guides
-- `dev-docs/planning/`: phase plans (e.g., `mvp_phase01of02.md`)
-- `dev-docs/progress/`: daily logs (`YYYY_MM_DD_progress.md`)
-- `docs/examples/`: example documentation files (user-facing sample docs)
+The app will serve on `http://localhost:3000`. Visit that URL to see your documentation site.
 
 ## Troubleshooting
-- Missing dependencies? Run `npm install`.
-- Failing lint/typecheck? Ensure files follow Prettier/ESLint/TS settings in repo.
-- Env errors? Confirm `.env.local` exists and required keys are set.
+
+**Missing dependencies?**
+```bash
+npm install
+```
+
+**Search not working?**
+Rebuild the search index:
+```bash
+npm run build:search
+```
+
+**Environment variable not working?**
+- Confirm `.env.local` exists (copy from `.env.example` if needed)
+- Restart the dev server after changing environment variables
+- Check that variable names match exactly (case-sensitive)
+
+**Documentation not appearing?**
+- Verify your markdown files are in the correct directory (default: `docs/examples/`)
+- Check that files have valid frontmatter with `title` and `slug` fields
+- Ensure files have `.md` extension
+
+**Build errors?**
+- Run `npm run build` to see detailed error messages
+- Check that all required environment variables are set (if any)
+- Verify Node.js version is 18 or higher: `node --version`

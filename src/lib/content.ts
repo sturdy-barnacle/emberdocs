@@ -1,6 +1,6 @@
 /**
  * Content Pipeline Module (D1.1)
- * Parses markdown/MDX files with YAML frontmatter and generates table of contents
+ * Parses markdown files with YAML frontmatter and generates table of contents
  */
 
 import yaml from 'js-yaml';

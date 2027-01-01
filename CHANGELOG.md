@@ -82,7 +82,7 @@ This is the first alpha release containing core authoring, navigation, and searc
 
 ### Added
 - **Next.js 16 App Router:** TypeScript-first, strict mode, path aliases (`@/*` → `src/*`)
-- **Content Pipeline:** Markdown/MDX parsing with YAML frontmatter, TOC generation, syntax highlighting (Shiki/Prism)
+- **Content Pipeline:** Markdown parsing with YAML frontmatter, TOC generation, syntax highlighting (Shiki/Prism)
 - **Navigation Generation:** Auto-generated sidebar from file structure with breadcrumb support
 - **Client-Side Search:** FlexSearch index pre-built at build time, <50ms query performance, ⌘K command palette
 - **Theming:** Dark theme-first with light theme opt-in, CSS variables, Tailwind CSS configuration

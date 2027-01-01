@@ -22,8 +22,6 @@ emberdocs-complete/
 ├── dev-docs/                          # Developer documentation
 │   ├── specs/                        # Technical specifications
 │   │   ├── EMBERDOCS-TECHNICAL-SPEC.md
-│   │   ├── EMBERDOCS-DATABASE-SCHEMA.md
-│   │   ├── EMBERDOCS-API-SPEC.md
 │   │   └── EMBERDOCS-ROADMAP.md
 │   ├── guides/                       # Development guides
 │   │   ├── ARCHITECTURE-DECISIONS.md
@@ -72,9 +70,7 @@ Start with the technical spec to understand what you're building.
 
 ### 2. Review Technical Architecture
 Read in this order:
-1. `dev-docs/specs/EMBERDOCS-TECHNICAL-SPEC.md` - Complete technical overview
-2. `dev-docs/specs/EMBERDOCS-DATABASE-SCHEMA.md` - Data models and storage
-3. `dev-docs/specs/EMBERDOCS-API-SPEC.md` - API endpoints and contracts
+1. `framework-docs/specs/EMBERDOCS-TECHNICAL-SPEC.md` - Complete technical overview
 
 ### 3. Understand the Design
 1. `brand/EMBERDOCS-STYLE-GUIDE.md` - Colors, typography, components
@@ -82,8 +78,8 @@ Read in this order:
 3. Open the HTML mockups in your browser to see the UI
 
 ### 4. Plan Development
-1. `dev-docs/specs/EMBERDOCS-ROADMAP.md` - 16-week development timeline
-2. `dev-docs/EMBERDOCS-LICENSING.md` - Licensing model details
+1. `framework-docs/specs/EMBERDOCS-ROADMAP.md` - 16-week development timeline
+2. `framework-docs/EMBERDOCS-LICENSING.md` - Licensing model details
 
 ### 5. Start Building
 Use the mockups and technical specs to begin implementation.
@@ -102,20 +98,6 @@ Use the mockups and technical specs to begin implementation.
 - File structure and organization
 - CLI tool design
 - Performance targets (<50ms search, <1s builds)
-
-**specs/EMBERDOCS-DATABASE-SCHEMA.md** (26KB)
-- PostgreSQL schema with Prisma ORM
-- Multi-tenancy support
-- Privacy-first analytics
-- Complete table definitions
-- Indexes and relationships
-
-**specs/EMBERDOCS-API-SPEC.md** (17KB)
-- REST and GraphQL endpoints
-- Authentication (API keys, JWT)
-- Content management APIs
-- Search API integration
-- Webhook system
 
 **specs/EMBERDOCS-ROADMAP.md** (18KB)
 - 16-week development timeline
@@ -289,9 +271,9 @@ Use the mockups and technical specs to begin implementation.
 
 ## 🎯 Next Steps
 
-1. Read `dev-docs/specs/EMBERDOCS-TECHNICAL-SPEC.md`
+1. Read `framework-docs/specs/EMBERDOCS-TECHNICAL-SPEC.md`
 2. Browse UI mockups in `mockups/ui/`
-3. Review `dev-docs/specs/EMBERDOCS-ROADMAP.md`
+3. Review `framework-docs/specs/EMBERDOCS-ROADMAP.md`
 4. Start building!
 
 ---

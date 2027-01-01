@@ -14,68 +14,70 @@
 
 ---
 
-## Developer Documentation
+## Framework Development Documentation
 
-Located in `dev-docs/` - All developer-facing documentation including technical specs, guides, planning, and progress logs.
+Located in `framework-docs/` - Documentation for **developing the EmberDocs framework itself** (for contributors).
 
-### Technical Specifications (`dev-docs/specs/`)
+**For users installing EmberDocs**, see [User Documentation](#user-documentation) below.
+
+### Technical Specifications (`framework-docs/specs/`)
 
 | Document | Description | Size |
 |----------|-------------|------|
-| [EMBERDOCS-TECHNICAL-SPEC.md](dev-docs/specs/EMBERDOCS-TECHNICAL-SPEC.md) | Complete technical overview, architecture, and system design | ~28KB |
-| [EMBERDOCS-API-SPEC.md](dev-docs/specs/EMBERDOCS-API-SPEC.md) | REST and GraphQL API endpoints and contracts | ~17KB |
-| [EMBERDOCS-DATABASE-SCHEMA.md](dev-docs/specs/EMBERDOCS-DATABASE-SCHEMA.md) | PostgreSQL schema with Prisma ORM (for premium features) | ~26KB |
-| [EMBERDOCS-ROADMAP.md](dev-docs/specs/EMBERDOCS-ROADMAP.md) | 16-week development timeline and phased plan | ~18KB |
+| [EMBERDOCS-TECHNICAL-SPEC.md](framework-docs/specs/EMBERDOCS-TECHNICAL-SPEC.md) | Complete technical overview, architecture, and system design | ~28KB |
+| [EMBERDOCS-ROADMAP.md](framework-docs/specs/EMBERDOCS-ROADMAP.md) | 16-week development timeline and phased plan | ~18KB |
 
-### Development Guides (`dev-docs/guides/`)
+### Development Guides (`framework-docs/guides/`)
 
 | Document | Description | Purpose |
 |----------|-------------|---------|
-| [ARCHITECTURE-DECISIONS.md](dev-docs/guides/ARCHITECTURE-DECISIONS.md) | Architecture Decision Log (ADL) - "Why" behind major technical choices | Reference locked decisions |
-| [DEVELOPMENT-STANDARDS.md](dev-docs/guides/DEVELOPMENT-STANDARDS.md) | Universal development standards (code style, testing, Git workflow) | Coding guidelines |
-| [DEV-SETUP-VERIFICATION.md](dev-docs/guides/DEV-SETUP-VERIFICATION.md) | Local environment setup checklist and verification steps | Onboarding |
-| [FEATURE-DEPENDENCIES.md](dev-docs/guides/FEATURE-DEPENDENCIES.md) | Dependency graphs, critical path analysis, risk matrix | Planning |
+| [ARCHITECTURE-DECISIONS.md](framework-docs/guides/ARCHITECTURE-DECISIONS.md) | Architecture Decision Log (ADL) - "Why" behind major technical choices | Reference locked decisions |
+| [DEVELOPMENT-STANDARDS.md](framework-docs/guides/DEVELOPMENT-STANDARDS.md) | Universal development standards (code style, testing, Git workflow) | Coding guidelines |
+| [DEV-SETUP-VERIFICATION.md](framework-docs/guides/DEV-SETUP-VERIFICATION.md) | Local environment setup checklist and verification steps | Onboarding |
+| [FEATURE-DEPENDENCIES.md](framework-docs/guides/FEATURE-DEPENDENCIES.md) | Dependency graphs, critical path analysis, risk matrix | Planning |
 
-### Planning Documents (`dev-docs/planning/`)
+### Planning Documents (`framework-docs/planning/`)
 
 | Document | Description |
 |----------|-------------|
-| [mvp_phase01of02.md](dev-docs/planning/mvp_phase01of02.md) | Phase 01 detailed deliverables (D1.1-D1.9) |
-| [mvp_phase02of02.md](dev-docs/planning/mvp_phase02of02.md) | Phase 02 detailed deliverables (D2.1-D2.9) |
-| [cli_tool_implementation.md](dev-docs/planning/cli_tool_implementation.md) | CLI tool design and implementation plan |
-| [deferred_frontmatter_ui_editor.md](dev-docs/planning/deferred_frontmatter_ui_editor.md) | Deferred feature documentation |
+| [mvp_phase01of02.md](framework-docs/planning/mvp_phase01of02.md) | Phase 01 detailed deliverables (D1.1-D1.9) |
+| [mvp_phase02of02.md](framework-docs/planning/mvp_phase02of02.md) | Phase 02 detailed deliverables (D2.1-D2.9) |
+| [cli_tool_implementation.md](framework-docs/planning/cli_tool_implementation.md) | CLI tool design and implementation plan |
+| [deferred_frontmatter_ui_editor.md](framework-docs/planning/deferred_frontmatter_ui_editor.md) | Deferred feature documentation |
 
-### Progress Logs (`dev-docs/progress/`)
+### Progress Logs (`framework-docs/progress/`)
 
 Daily work logs following format: `YYYY_MM_DD.md` or `YYYY_MM_DD_description.md`
 
 **Recent logs:**
-- [2025_12_27.md](dev-docs/progress/2025_12_27.md)
-- [2025_12_24.md](dev-docs/progress/2025_12_24.md)
-- [2025_12_24_ux_improvements.md](dev-docs/progress/2025_12_24_ux_improvements.md)
-- [2025_12_23_progress.md](dev-docs/progress/2025_12_23_progress.md)
+- [2025_12_27.md](framework-docs/progress/2025_12_27.md)
+- [2025_12_24.md](framework-docs/progress/2025_12_24.md)
+- [2025_12_24_ux_improvements.md](framework-docs/progress/2025_12_24_ux_improvements.md)
+- [2025_12_23_progress.md](framework-docs/progress/2025_12_23_progress.md)
 
-### Other Developer Docs (`dev-docs/`)
+### Other Framework Docs (`framework-docs/`)
 
 | Document | Description |
 |----------|-------------|
-| [PROJECT-OVERVIEW.md](dev-docs/PROJECT-OVERVIEW.md) | Complete package overview and quick start guide |
-| [USER-STORIES.md](dev-docs/USER-STORIES.md) | User personas and stories |
-| [EMBERDOCS-LICENSING.md](dev-docs/EMBERDOCS-LICENSING.md) | Licensing model and terms |
-| [ACCESSIBILITY-AUDIT.md](dev-docs/ACCESSIBILITY-AUDIT.md) | Accessibility audit results and compliance |
-| [Setup.md](dev-docs/Setup.md) | Installation and initial configuration |
-| [Deployment.md](dev-docs/Deployment.md) | Production deployment instructions |
-| [Quick-Reference.md](dev-docs/Quick-Reference.md) | Developer cheat sheet (common commands, patterns, FAQ) |
+| [README.md](framework-docs/README.md) | Overview of framework development documentation |
+| [PROJECT-OVERVIEW.md](framework-docs/PROJECT-OVERVIEW.md) | Complete package overview and framework architecture |
+| [USER-STORIES.md](framework-docs/USER-STORIES.md) | User personas and stories for framework planning |
+| [EMBERDOCS-LICENSING.md](framework-docs/EMBERDOCS-LICENSING.md) | Licensing model and terms |
+| [ACCESSIBILITY-AUDIT.md](framework-docs/ACCESSIBILITY-AUDIT.md) | Accessibility audit results and compliance |
 
 ---
 
 ## User Documentation
 
-Located in `dev-docs/` - Setup, deployment, and usage guides for developers and end users.
+Located in `dev-docs/` - Setup, deployment, and usage guides for **users installing and using EmberDocs**.
 
-**Note:** User documentation is now located in `dev-docs/` alongside developer documentation. The distinction is:
-- **Developer docs** (specs/, guides/, planning/, progress/): Technical documentation for contributors
-- **User docs** (Setup.md, Deployment.md, Quick-Reference.md): Guides for using and deploying EmberDocs
+**Note:** This is separate from framework development documentation (see [Framework Development Documentation](#framework-development-documentation) above).
+
+| Document | Description |
+|----------|-------------|
+| [Setup.md](dev-docs/Setup.md) | Installation and initial configuration |
+| [Deployment.md](dev-docs/Deployment.md) | Production deployment instructions |
+| [Quick-Reference.md](dev-docs/Quick-Reference.md) | User quick reference (common commands, troubleshooting) |
 
 **Naming Convention:** Title Case (e.g., `Setup.md`, `Deployment.md`, `Quick-Reference.md`)
 
@@ -138,20 +140,19 @@ See [UI-MOCKUPS-GUIDE.md](mockups/ui/UI-MOCKUPS-GUIDE.md) and [LANDING-MOCKUPS-G
 
 ## Naming Conventions
 
-### Developer Documentation (`dev-docs/`)
+### Framework Development Documentation (`framework-docs/`)
 
 **Format:** ALL CAPS with hyphens  
 **Examples:**
 - `ARCHITECTURE-DECISIONS.md`
 - `DEVELOPMENT-STANDARDS.md`
 - `EMBERDOCS-TECHNICAL-SPEC.md`
-- `EMBERDOCS-API-SPEC.md`
 
 **Organization:**
-- `dev-docs/specs/` - Technical specifications
-- `dev-docs/guides/` - Development guides
-- `dev-docs/planning/` - Phase plans and planning docs
-- `dev-docs/progress/` - Daily progress logs
+- `framework-docs/specs/` - Technical specifications
+- `framework-docs/guides/` - Development guides
+- `framework-docs/planning/` - Phase plans and planning docs
+- `framework-docs/progress/` - Daily progress logs
 
 ### User Documentation (`dev-docs/`)
 
@@ -176,24 +177,22 @@ See [UI-MOCKUPS-GUIDE.md](mockups/ui/UI-MOCKUPS-GUIDE.md) and [LANDING-MOCKUPS-G
 ### By Purpose
 
 **Getting Started:**
-1. [README.md](README.md) - Project overview
-2. [dev-docs/Setup.md](dev-docs/Setup.md) - Installation
-3. [dev-docs/Quick-Reference.md](dev-docs/Quick-Reference.md) - Common commands
+1. [README.md](README.md) - Project overview and quick start
+2. [dev-docs/Setup.md](dev-docs/Setup.md) - Installation and configuration
+3. [dev-docs/Quick-Reference.md](dev-docs/Quick-Reference.md) - Common commands and troubleshooting
 
-**Understanding Architecture:**
-1. [dev-docs/specs/EMBERDOCS-TECHNICAL-SPEC.md](dev-docs/specs/EMBERDOCS-TECHNICAL-SPEC.md) - System design
-2. [dev-docs/guides/ARCHITECTURE-DECISIONS.md](dev-docs/guides/ARCHITECTURE-DECISIONS.md) - Decision log
-3. [dev-docs/specs/EMBERDOCS-API-SPEC.md](dev-docs/specs/EMBERDOCS-API-SPEC.md) - API design
+**Deploying:**
+1. [dev-docs/Deployment.md](dev-docs/Deployment.md) - Deploy to Vercel, Netlify, or self-hosted
 
-**Contributing:**
+**Customizing:**
+1. [brand/EMBERDOCS-STYLE-GUIDE.md](brand/EMBERDOCS-STYLE-GUIDE.md) - Themes, colors, and branding
+2. [brand/emberdocs-brand-guidelines.md](brand/emberdocs-brand-guidelines.md) - Logo usage
+
+**Contributing (for framework contributors):**
 1. [AGENTS.md](AGENTS.md) - Contributing workflow
-2. [dev-docs/guides/DEVELOPMENT-STANDARDS.md](dev-docs/guides/DEVELOPMENT-STANDARDS.md) - Coding standards
-3. [dev-docs/guides/DEV-SETUP-VERIFICATION.md](dev-docs/guides/DEV-SETUP-VERIFICATION.md) - Setup verification
-
-**Planning:**
-1. [dev-docs/specs/EMBERDOCS-ROADMAP.md](dev-docs/specs/EMBERDOCS-ROADMAP.md) - Development timeline
-2. [dev-docs/planning/mvp_phase01of02.md](dev-docs/planning/mvp_phase01of02.md) - Phase 01 plan
-3. [dev-docs/guides/FEATURE-DEPENDENCIES.md](dev-docs/guides/FEATURE-DEPENDENCIES.md) - Dependency analysis
+2. [framework-docs/README.md](framework-docs/README.md) - Framework development docs overview
+3. [framework-docs/guides/DEVELOPMENT-STANDARDS.md](framework-docs/guides/DEVELOPMENT-STANDARDS.md) - Coding standards
+4. [framework-docs/guides/DEV-SETUP-VERIFICATION.md](framework-docs/guides/DEV-SETUP-VERIFICATION.md) - Development setup
 
 ---
 
@@ -201,18 +200,20 @@ See [UI-MOCKUPS-GUIDE.md](mockups/ui/UI-MOCKUPS-GUIDE.md) and [LANDING-MOCKUPS-G
 
 ### When to Update
 
-- **Technical Specs** (`dev-docs/specs/`): When architecture or API changes
-- **Architecture Decisions** (`dev-docs/guides/ARCHITECTURE-DECISIONS.md`): When making major technical decisions
-- **Progress Logs** (`dev-docs/progress/`): Daily (end of work day)
+- **Framework Development Docs** (`framework-docs/`): When developing the framework itself
+  - Technical Specs (`framework-docs/specs/`): When architecture or API changes
+  - Architecture Decisions (`framework-docs/guides/ARCHITECTURE-DECISIONS.md`): When making major technical decisions
+  - Progress Logs (`framework-docs/progress/`): Daily (end of work day)
 - **User Docs** (`dev-docs/`): When features change or new setup steps added
 - **README.md**: When project overview or quick start changes
 
 ### Cross-References
 
 All documentation should cross-reference related documents. Use relative paths:
-- `dev-docs/specs/EMBERDOCS-TECHNICAL-SPEC.md`
-- `dev-docs/guides/ARCHITECTURE-DECISIONS.md`
-- `dev-docs/Quick-Reference.md`
+- `framework-docs/specs/EMBERDOCS-TECHNICAL-SPEC.md` (framework development)
+- `framework-docs/guides/ARCHITECTURE-DECISIONS.md` (framework development)
+- `dev-docs/Setup.md` (user-facing)
+- `dev-docs/Quick-Reference.md` (user-facing)
 
 ---
 
@@ -220,15 +221,20 @@ All documentation should cross-reference related documents. Use relative paths:
 
 **Most Frequently Used:**
 - [README.md](README.md) - Start here
-- [dev-docs/Quick-Reference.md](dev-docs/Quick-Reference.md) - Developer cheat sheet
-- [dev-docs/guides/ARCHITECTURE-DECISIONS.md](dev-docs/guides/ARCHITECTURE-DECISIONS.md) - Locked decisions
-- [AGENTS.md](AGENTS.md) - Contributing guidelines
+- [dev-docs/Setup.md](dev-docs/Setup.md) - Installation and configuration
+- [dev-docs/Quick-Reference.md](dev-docs/Quick-Reference.md) - Common commands and troubleshooting
+- [dev-docs/Deployment.md](dev-docs/Deployment.md) - Deployment guide
 
-**For New Contributors:**
-1. Read [README.md](README.md)
-2. Follow [dev-docs/guides/DEV-SETUP-VERIFICATION.md](dev-docs/guides/DEV-SETUP-VERIFICATION.md)
-3. Review [AGENTS.md](AGENTS.md)
-4. Bookmark [dev-docs/Quick-Reference.md](dev-docs/Quick-Reference.md)
+**For New Users:**
+1. Read [README.md](README.md) for overview
+2. Follow [dev-docs/Setup.md](dev-docs/Setup.md) for installation
+3. Bookmark [dev-docs/Quick-Reference.md](dev-docs/Quick-Reference.md) for common tasks
+4. See [dev-docs/Deployment.md](dev-docs/Deployment.md) when ready to deploy
+
+**For Contributors:**
+1. Read [AGENTS.md](AGENTS.md) for contributing guidelines
+2. See [framework-docs/README.md](framework-docs/README.md) for framework development docs
+3. Follow [framework-docs/guides/DEV-SETUP-VERIFICATION.md](framework-docs/guides/DEV-SETUP-VERIFICATION.md) for development setup
 
 ---
 

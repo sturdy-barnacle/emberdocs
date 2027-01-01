@@ -20,8 +20,8 @@ Primary personas and outcome-driven stories for EmberDocs. Use these to guide pl
   - Milestone: MVP Phase 02 — git tag parser, versioned routes, selector UI, fallback logic.
 
 - Contributor preview
-  - Acceptance: PR automatically builds preview with MDX changes; links posted to PR; build fails on lint/test errors.
-  - Milestone: MVP Phase 02 — CI preview pipeline, lint/test gates, MDX render checks.
+  - Acceptance: PR automatically builds preview with markdown changes; links posted to PR; build fails on lint/test errors.
+  - Milestone: MVP Phase 02 — CI preview pipeline, lint/test gates, markdown render checks.
 
 - Reader search
   - Acceptance: ⌘K/ctrl+k opens modal; search hits titles/headings/code; p50 <50ms on sample corpus; keyboard navigation works.
@@ -40,7 +40,7 @@ Primary personas and outcome-driven stories for EmberDocs. Use these to guide pl
   - Milestone: MVP Phase 02 — env guards, safe fallbacks, docs in `dev-docs/`.
 
 - Developer visibility
-  - Acceptance: each workday has `dev-docs/progress/YYYY_MM_DD_progress.md`; phase plans live in `dev-docs/planning/`; links referenced in PRs.
+  - Acceptance: each workday has `framework-docs/progress/YYYY_MM_DD_progress.md`; phase plans live in `framework-docs/planning/`; links referenced in PRs.
   - Milestone: Ongoing — process enforced from first sprint; tracked in PR template.
 
 - User deployment guides

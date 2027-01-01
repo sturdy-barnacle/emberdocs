@@ -411,7 +411,7 @@ Once setup is verified:
 
 1. **Read the docs:**
    - Start with `dev-docs/Quick-Reference.md` for common commands
-   - Read `dev-docs/planning/mvp_phase01of02.md` to understand Phase 01 scope
+   - Read `framework-docs/planning/mvp_phase01of02.md` to understand Phase 01 scope
 
 2. **Explore the codebase:**
    - `src/app/page.tsx` — homepage (great starting point)
@@ -429,7 +429,7 @@ Once setup is verified:
    - Run `npm run check` to verify all tests pass
 
 5. **Create a progress log:**
-   - Create `dev-docs/progress/YYYY_MM_DD_progress.md`
+   - Create `framework-docs/progress/YYYY_MM_DD_progress.md`
    - Document what you did and what you'll do next
 
 ---

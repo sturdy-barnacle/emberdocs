@@ -2,14 +2,12 @@
 
 Goal: deploy EmberDocs with predictable, repeatable steps.
 
-## Build & Test Before Deploy
+## Build Before Deploy
 ```bash
-npm run lint
-npm run typecheck
-npm run test
 npm run build
 ```
-- Resolve failures locally before shipping.
+- This creates an optimized production build
+- Resolve any build errors before deploying
 
 ## Environment Configuration
 - Copy `.env.example` to `.env.local` for local runs and to your platform’s env settings for deploys.
@@ -22,10 +20,11 @@ npm run build
 - Self-host: build once, then `npm run start` behind a reverse proxy (TLS, caching as needed).
 
 ## Versioning & Releases
-- Tag releases with `vX.Y.Z` to align with git-native versioning and doc routing once implemented.
-- Keep `dev-docs/planning/` and `dev-docs/progress/` updated; link the relevant entries in your release notes/PR.
+- Tag releases with `vX.Y.Z` to align with git-native versioning (when implemented)
+- Use semantic versioning: `v1.0.0`, `v1.1.0`, `v2.0.0`, etc.
 
 ## Post-Deploy Checks
-- Smoke-test navigation, search, and version selector (if enabled).
-- Verify env-flagged integrations behave correctly when missing or disabled.
-- Record deploy outcomes and any incidents in `dev-docs/progress/` for the deployment day.
+- Test navigation and search functionality
+- Verify all pages load correctly
+- Check that environment variables are set correctly on your hosting platform
+- Test on mobile devices to ensure responsive design works

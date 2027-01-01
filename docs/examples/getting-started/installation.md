@@ -46,7 +46,7 @@ EmberDocs works with zero configuration, but you can customize branding and beha
 cp .env.example .env.local
 
 # Edit .env.local to customize your site
-# See user-docs/Setup.md for all available options
+# See dev-docs/Setup.md for all available options
 ```
 
 **Note:** If you skip this step, EmberDocs will use sensible defaults. You can always add `.env.local` later.

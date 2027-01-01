@@ -2,13 +2,13 @@
 
 **IMPORTANT:** This file, `.cursorrules`, and `AGENTS.md` must stay in sync. See "Sync Instructions" at bottom.
 
-**For universal development standards applicable to any project, see:** `dev-docs/guides/DEVELOPMENT-STANDARDS.md`
+**For universal development standards applicable to any project, see:** `framework-docs/guides/DEVELOPMENT-STANDARDS.md`
 
 ---
 
 ## Universal Standards (Apply to All Projects)
 
-See `dev-docs/guides/DEVELOPMENT-STANDARDS.md` for comprehensive details on:
+See `framework-docs/guides/DEVELOPMENT-STANDARDS.md` for comprehensive details on:
 - **Philosophy & Principles:** Clarity over cleverness, DRY, YAGNI, fail fast, documentation as code
 - **Code Organization:** Directory structure, module organization, functional cohesion
 - **Coding Style:** TypeScript strict mode, naming conventions (PascalCase/camelCase/kebab-case), formatting (Prettier, ESLint)
@@ -30,7 +30,7 @@ See `dev-docs/guides/DEVELOPMENT-STANDARDS.md` for comprehensive details on:
 ### Project Overview
 
 EmberDocs is a documentation platform built with Next.js 16, TypeScript, and Tailwind CSS. It features:
-- **Fast Content Pipeline:** Markdown/MDX parsing with YAML frontmatter
+- **Fast Content Pipeline:** Markdown parsing with YAML frontmatter
 - **Auto-Generated Navigation:** Sidebar built from file structure
 - **Client-Side Search:** FlexSearch pre-built at build time, <100ms queries
 - **Dark-First Theme:** CSS variables with light theme opt-in
@@ -46,7 +46,8 @@ src/
 └── styles/           # Global CSS, design tokens, Tailwind config
 
 docs/                 # Example documentation (docs/examples/ only)
-dev-docs/            # Developer documentation (specs/, guides/, planning/, progress/, and user guides)
+dev-docs/            # User-facing documentation (Setup.md, Deployment.md, Quick-Reference.md)
+framework-docs/      # Framework development documentation (specs/, guides/, planning/, progress/)
 brand/                # Design assets, logos, style guide
 ```
 
@@ -55,15 +56,16 @@ brand/                # Design assets, logos, style guide
 - `src/lib/navigation.ts` — Navigation generator
 - `src/lib/search.ts` — Search indexing
 - `src/app/docs/[...slug]/page.tsx` — Doc page renderer
-- `dev-docs/guides/ARCHITECTURE-DECISIONS.md` — Locked decisions (ADL-001 through ADL-012)
-- `dev-docs/Quick-Reference.md` — Developer cheat sheet
+- `framework-docs/guides/ARCHITECTURE-DECISIONS.md` — Locked decisions (ADL-001 through ADL-012)
+- `dev-docs/Quick-Reference.md` — User quick reference
 
 ### Development Workflow
 
 **Before starting work:**
-1. Read `dev-docs/Quick-Reference.md` (5 min overview)
-2. Understand Phase 01 deliverables in `dev-docs/planning/mvp_phase01of02.md`
-3. Check `dev-docs/guides/ARCHITECTURE-DECISIONS.md` for locked decisions
+1. Read `dev-docs/Quick-Reference.md` (5 min overview) - User quick reference
+2. Read `framework-docs/README.md` - Framework development docs overview
+3. Understand Phase 01 deliverables in `framework-docs/planning/mvp_phase01of02.md`
+4. Check `framework-docs/guides/ARCHITECTURE-DECISIONS.md` for locked decisions
 
 **While coding:**
 ```bash
@@ -124,7 +126,7 @@ export function parse(x: any): any {
 
 Each PR must include:
 
-1. **Progress Log** — Create `dev-docs/progress/YYYY_MM_DD.md`
+1. **Progress Log** — Create `framework-docs/progress/YYYY_MM_DD.md`
    ```markdown
    # Progress: 2025-12-24
    ## Summary
@@ -146,12 +148,12 @@ Each PR must include:
 2. **Changelog Update** — Add to `CHANGELOG.md` under `[Unreleased]`
    ```markdown
    ### Added
-   - Content pipeline module with Markdown/MDX parsing (#PR)
+   - Content pipeline module with Markdown parsing (#PR)
    - YAML frontmatter extraction and validation
    - Automatic TOC generation from headings
    ```
 
-3. **Architecture Decision** — If major decision made, create ADL entry in `dev-docs/guides/ARCHITECTURE-DECISIONS.md`
+3. **Architecture Decision** — If major decision made, create ADL entry in `framework-docs/guides/ARCHITECTURE-DECISIONS.md`
    ```markdown
    ## ADL-XXX: [Decision Title]
    **Date:** YYYY-MM-DD
@@ -259,7 +261,7 @@ These decisions are fixed for Phase 01–02. Follow them:
 - **ADL-011:** Hybrid testing (TDD for D1.1; implement-then-test for D1.2–D1.4)
 - **ADL-012:** WCAG 2.1 Level AA accessibility (US ADA + EU compliance)
 
-See `dev-docs/guides/ARCHITECTURE-DECISIONS.md` for full context.
+See `framework-docs/guides/ARCHITECTURE-DECISIONS.md` for full context.
 
 ### Design & Branding
 
@@ -281,10 +283,10 @@ See `dev-docs/guides/ARCHITECTURE-DECISIONS.md` for full context.
 - **Example docs** (`docs/examples/`): kebab-case (e.g., `getting-started.md`, `api-reference.md`)
 
 **Directory Structure:**
-- `dev-docs/specs/` - Technical specifications (EMBERDOCS-TECHNICAL-SPEC.md, EMBERDOCS-API-SPEC.md, etc.)
-- `dev-docs/guides/` - Development guides (ARCHITECTURE-DECISIONS.md, DEVELOPMENT-STANDARDS.md, etc.)
-- `dev-docs/planning/` - Phase plans and planning documents
-- `dev-docs/progress/` - Daily progress logs (YYYY_MM_DD.md format)
+- `framework-docs/specs/` - Technical specifications (EMBERDOCS-TECHNICAL-SPEC.md, etc.)
+- `framework-docs/guides/` - Development guides (ARCHITECTURE-DECISIONS.md, DEVELOPMENT-STANDARDS.md, etc.)
+- `framework-docs/planning/` - Phase plans and planning documents
+- `framework-docs/progress/` - Daily progress logs (YYYY_MM_DD.md format)
 - `dev-docs/` (root) - User guides and project overview docs (Setup.md, Deployment.md, Quick-Reference.md, PROJECT-OVERVIEW.md, etc.)
 - `docs/examples/` - Example documentation files (user-facing sample docs)
 
@@ -296,16 +298,16 @@ See `dev-docs/guides/ARCHITECTURE-DECISIONS.md` for full context.
 
 **Always update when:**
 - Adding new features or changing existing functionality
-- Making architectural decisions (create ADL entry in `dev-docs/guides/ARCHITECTURE-DECISIONS.md`)
+- Making architectural decisions (create ADL entry in `framework-docs/guides/ARCHITECTURE-DECISIONS.md`)
 - Changing setup or deployment processes
 - Updating dependencies or tools
 - Completing deliverables (update progress logs)
 - Fixing bugs that affect user workflows
 
 **Update specific docs:**
-- **Technical Specs** (`dev-docs/specs/`): When architecture, API, or system design changes
-- **Architecture Decisions** (`dev-docs/guides/ARCHITECTURE-DECISIONS.md`): When making major technical decisions
-- **Progress Logs** (`dev-docs/progress/`): Daily (end of work day) - use format `YYYY_MM_DD.md`
+- **Technical Specs** (`framework-docs/specs/`): When architecture, API, or system design changes
+- **Architecture Decisions** (`framework-docs/guides/ARCHITECTURE-DECISIONS.md`): When making major technical decisions
+- **Progress Logs** (`framework-docs/progress/`): Daily (end of work day) - use format `YYYY_MM_DD.md`
 - **User Docs** (`dev-docs/`): When features change or new setup steps added
 - **README.md**: When project overview, quick start, or key features change
 - **DOCUMENTATION.md**: When documentation structure changes (new files, moved files, renamed files)
@@ -325,7 +327,7 @@ Before committing documentation changes:
 ### Cross-Reference Maintenance
 
 **Always maintain accurate cross-references:**
-- Use relative paths: `dev-docs/specs/EMBERDOCS-TECHNICAL-SPEC.md` (not absolute paths)
+- Use relative paths: `framework-docs/specs/EMBERDOCS-TECHNICAL-SPEC.md` (not absolute paths)
 - When moving files, update ALL references across the codebase
 - Use `grep` to find all references before moving/renaming files:
   ```bash
@@ -365,9 +367,9 @@ Before committing documentation changes:
 - Include sync instructions in each file
 
 **Changes requiring sync:**
-- New coding style rule → add to all three + dev-docs/guides/DEVELOPMENT-STANDARDS.md
+- New coding style rule → add to all three + framework-docs/guides/DEVELOPMENT-STANDARDS.md
 - New tool/dependency → add to all three
 - New documentation requirement → add to all three
-- Architecture decision locked → create ADL entry + update all three + dev-docs/guides/DEVELOPMENT-STANDARDS.md
+- Architecture decision locked → create ADL entry + update all three + framework-docs/guides/DEVELOPMENT-STANDARDS.md
 - Phase plan updated → reflect in all three
 - Documentation structure/organization changed → update all three + DOCUMENTATION.md

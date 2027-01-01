@@ -19,7 +19,7 @@ EmberDocs is a documentation framework that combines the best of modern web deve
 - **Fast performance** - Static generation for near-instant page loads
 - **Great DX** - Simple Markdown syntax with type-safe components
 - **Search-first** - Full-text search that feels like magic
-- **Flexible versioning** - Support for multiple documentation versions
+- **Auto-generated navigation** - Sidebar automatically built from your file structure
 
 ## Core Concepts
 
@@ -51,7 +51,7 @@ The search index is built at compile time and served as a static JSON file. This
 
 - Focus on content, not infrastructure
 - Simple Markdown syntax
-- Built-in versioning support
+- Automatic table of contents generation
 
 ### For Developers
 

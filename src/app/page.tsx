@@ -52,12 +52,6 @@ export default function HomePage() {
                 <div className="comparison-cell">The one that starts with a "G"</div>
               </div>
               <div className="comparison-row">
-                <div className="comparison-cell">Setup time</div>
-                <div className="comparison-cell">Typically 2 minutes</div>
-                <div className="comparison-cell">15 minutes</div>
-                <div className="comparison-cell">5 minutes</div>
-              </div>
-              <div className="comparison-row">
                 <div className="comparison-cell">Zero config</div>
                 <div className="comparison-cell check">✓</div>
                 <div className="comparison-cell cross">✗</div>
