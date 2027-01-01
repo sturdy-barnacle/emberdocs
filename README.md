@@ -1,5 +1,7 @@
 # EmberDocs
 
+> **Status: TBD.** The direction of this project is being decided, so features and docs may change.
+
 > Modern documentation framework with instant search and developer-focused design.
 
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
